@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardia · Inicio</title>
+  <!-- Atkinson Hyperlegible (baja visión). Sin internet, se usa Segoe UI: el prototipo sigue andando. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Barra superior: misma en las 3 pantallas (consistencia) -->
+  <header class="barra">
+    <div class="contenedor">
+      <a href="index.html" class="logo" aria-label="Guardia, ir al inicio">
+        <span class="logo-icono">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 6.2A8.5 8.5 0 1 0 20.5 12H15.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="nombre">Guardia</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="dashboard.html">Panel</a>
+        <a href="seccion.html">Medicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Propuesta de valor + acción principal (7 columnas) y prueba concreta (5 columnas) -->
+    <section class="portada grilla-12">
+      <div class="col-7">
+        <h1>Cuidar a mamá entre todos, aunque nadie viva con ella.</h1>
+        <p class="bajada">Remedios del día, turnos médicos y a quién le toca esta semana. En una sola pantalla para toda la familia.</p>
+        <div class="portada-acciones">
+          <a href="seccion.html" class="btn btn-primario btn-grande">Cargar hoy</a>
+          <a href="dashboard.html" class="btn btn-secundario btn-grande">Ver el panel</a>
+        </div>
+      </div>
+
+      <!-- Vista previa real: los mismos datos que el Panel, no una ilustración -->
+      <aside class="col-5 tarjeta vista-previa" aria-labelledby="t-previa">
+        <div class="bloque-cab">
+          <h2 id="t-previa" class="chico">Hoy, con Marta</h2>
+          <span class="chip" id="estado-general"></span>
+        </div>
+        <p class="resumen-num"><span class="dato-grande" id="resumen-tomas">3 de 4</span><span class="chico">tomas hechas</span></p>
+        <ul class="lista-tomas aire-arriba" id="lista-tomas"></ul>
+      </aside>
+    </section>
+
+    <!-- Qué resuelve: 3 bloques, uno por tarea -->
+    <section class="resuelve" aria-labelledby="t-resuelve">
+      <h2 class="grupo-titulo" id="t-resuelve">Qué resuelve</h2>
+      <div class="grilla-12">
+        <div class="col-4 tarjeta">
+          <span class="icono-redondo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg>
+          </span>
+          <div>
+            <h3>¿Ya tomó el remedio?</h3>
+            <p>Quién se lo dio y a qué hora.</p>
+          </div>
+        </div>
+        <div class="col-4 tarjeta">
+          <span class="icono-redondo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <div>
+            <h3>¿Cuándo es el turno?</h3>
+            <p>Fecha, médico y quién la acompaña.</p>
+          </div>
+        </div>
+        <div class="col-4 tarjeta">
+          <span class="icono-redondo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          <div>
+            <h3>¿A quién le toca?</h3>
+            <p>La semana de cada uno, sin discutir por WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie chico">
+    <p>Guardia · Prototipo académico · Diseño y Arquitectura de Software 2026</p>
+    <div class="demo">
+      <label for="hora-demo">Demo · hora:</label>
+      <select id="hora-demo">
+        <option value="19:40">19:40</option>
+        <option value="21:45">21:45 (toma atrasada)</option>
+      </select>
+      <button id="reiniciar-demo" type="button">Reiniciar demo</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">
+    <span id="toast-texto"></span>
+    <button id="toast-accion" type="button" hidden></button>
+    <button id="toast-cerrar" type="button">Entendido</button>
+  </div>
+  <p class="solo-lector" id="anuncio" role="status"></p>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

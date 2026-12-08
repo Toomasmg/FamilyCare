@@ -1,0 +1,7 @@
+# Fines de línea uniformes entre Windows, Mac y Linux
+* text=auto eol=lf
+
+# Archivos binarios: git no debe tocarlos
+*.png binary
+*.jpg binary
+*.pdf binary

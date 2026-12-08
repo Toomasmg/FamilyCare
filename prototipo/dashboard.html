@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardia · Panel de Marta</title>
+  <!-- Atkinson Hyperlegible (baja visión). Sin internet, se usa Segoe UI: el prototipo sigue andando. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Barra superior: misma en las 3 pantallas (consistencia) -->
+  <header class="barra">
+    <div class="contenedor">
+      <a href="index.html" class="logo" aria-label="Guardia, ir al inicio">
+        <span class="logo-icono">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 6.2A8.5 8.5 0 1 0 20.5 12H15.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="nombre">Guardia</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="dashboard.html" aria-current="page">Panel</a>
+        <a href="seccion.html">Medicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <div class="contenedor">
+
+      <!-- Saludo + contexto: quién, qué día, estado general en una línea (lo completa app.js) -->
+      <div class="saludo">
+        <div>
+          <p data-fecha>Miércoles 9 de diciembre</p>
+          <h1>Hola, Tomy. <span id="saludo-estado">Marta está bien hoy.</span></h1>
+        </div>
+        <span class="chip chip-aviso" id="estado-general"><span class="punto"></span>1 toma pendiente</span>
+      </div>
+
+      <!-- GRUPO 1: acciones rápidas (4 controles grandes, 3 columnas de 12 cada uno) -->
+      <h2 class="grupo-titulo">Acciones rápidas</h2>
+      <div class="grilla-12 acciones-rapidas">
+        <a href="seccion.html" class="accion destacada col-3">
+          <span class="icono-redondo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          Registrar toma
+        </a>
+        <button class="accion col-3" data-aviso="Anotar visita: lo sumamos en la próxima versión.">
+          <span class="icono-redondo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          Anotar visita
+        </button>
+        <button class="accion col-3" data-aviso="Agendar turno: lo sumamos en la próxima versión.">
+          <span class="icono-redondo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          Agendar turno
+        </button>
+        <button class="accion col-3" data-aviso="Listo: le avisamos a la familia por WhatsApp (simulado).">
+          <span class="icono-redondo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>
+          </span>
+          Avisar a la familia
+        </button>
+      </div>
+
+      <!-- GRUPO 2: estado de hoy (5 bloques, máx. 5–7 por grupo) -->
+      <h2 class="grupo-titulo">Estado de hoy</h2>
+      <div class="grilla-12">
+
+        <!-- Bloque 1: medicación (el más importante: 8 de 12 columnas) -->
+        <section class="tarjeta col-8" aria-labelledby="t-med">
+          <div class="bloque-cab">
+            <h3 id="t-med">
+              <span class="icono-redondo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg>
+              </span>
+              Medicación
+            </h3>
+            <a href="seccion.html" class="link-ver">Ver todo →</a>
+          </div>
+          <div class="resumen-num"><span class="dato-grande" id="resumen-tomas">3 de 4</span><span class="chico">tomas hechas</span></div>
+          <div class="barra-prog" id="barra-tomas" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de tomas del día"><div></div></div>
+          <!-- Las 4 tomas salen de app.js (misma lista que la Sección) -->
+          <ul class="lista-tomas" id="lista-tomas"></ul>
+        </section>
+
+        <!-- Bloque 2: quién está a cargo -->
+        <section class="tarjeta col-4 altura-propia" aria-labelledby="t-cargo">
+          <div class="bloque-cab"><h3 id="t-cargo">A cargo esta semana</h3></div>
+          <div class="persona">
+            <span class="avatar" aria-hidden="true">L</span>
+            <div>
+              <strong>Lucía (hija)</strong>
+              <p class="chico">Del lunes 7 al domingo 13</p>
+            </div>
+          </div>
+          <p class="chico aire-arriba">Próxima semana: <strong>Tomy</strong></p>
+        </section>
+
+        <!-- Bloque 3: próximo turno -->
+        <section class="tarjeta col-4" aria-labelledby="t-turno">
+          <div class="bloque-cab">
+            <h3 id="t-turno">Próximo turno</h3>
+            <span class="chip chip-lila">En 2 días</span>
+          </div>
+          <p class="dato-grande">Vie 11 · 10:30</p>
+          <p class="chico aire-chico">Cardiología · Dr. Ruiz<br>Lo acompaña: Lucía</p>
+        </section>
+
+        <!-- Bloque 4: última visita -->
+        <section class="tarjeta col-4" aria-labelledby="t-visita">
+          <div class="bloque-cab">
+            <h3 id="t-visita">Última visita</h3>
+            <span class="chip chip-ok"><span class="punto"></span>Todo bien</span>
+          </div>
+          <p class="dato-grande">Ayer</p>
+          <p class="chico aire-chico">Mateo · 18:00 a 20:00<br>"Comió bien, salimos a caminar."</p>
+        </section>
+
+        <!-- Bloque 5: cambios de medicación (rojo a propósito: sistema_visual.md, punto 3) -->
+        <section class="tarjeta col-4" aria-labelledby="t-cambios">
+          <div class="bloque-cab">
+            <h3 id="t-cambios">Cambios recientes</h3>
+            <span class="chip chip-alerta"><span class="punto"></span>1 nuevo</span>
+          </div>
+          <ul class="actividad">
+            <li><div><strong>Atorvastatina pasa a la noche</strong><div class="cuando">Indicó el Dr. Ruiz · hace 3 días</div></div></li>
+            <li><div>Se agregó vitamina D (sábados)<div class="cuando">hace 1 semana</div></div></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie chico">
+    <p>Guardia · Prototipo académico · Diseño y Arquitectura de Software 2026</p>
+    <div class="demo">
+      <label for="hora-demo">Demo · hora:</label>
+      <select id="hora-demo">
+        <option value="19:40">19:40</option>
+        <option value="21:45">21:45 (toma atrasada)</option>
+      </select>
+      <button id="reiniciar-demo" type="button">Reiniciar demo</button>
+    </div>
+  </footer>
+
+  <!-- Aviso de confirmación (visibilidad del estado del sistema) -->
+  <div class="toast" id="toast">
+    <span id="toast-texto"></span>
+    <button id="toast-accion" type="button" hidden></button>
+    <button id="toast-cerrar" type="button">Entendido</button>
+  </div>
+  <p class="solo-lector" id="anuncio" role="status"></p>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardia · Medicación de hoy</title>
+  <!-- Atkinson Hyperlegible (baja visión). Sin internet, se usa Segoe UI: el prototipo sigue andando. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Barra superior: misma en las 3 pantallas (consistencia) -->
+  <header class="barra">
+    <div class="contenedor">
+      <a href="index.html" class="logo" aria-label="Guardia, ir al inicio">
+        <span class="logo-icono">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 6.2A8.5 8.5 0 1 0 20.5 12H15.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="nombre">Guardia</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="dashboard.html">Panel</a>
+        <a href="seccion.html" aria-current="page">Medicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <div class="contenedor grilla-12">
+      <div class="col-12">
+
+        <!-- Cabecera: qué es esta pantalla, de qué día, y cuánto falta -->
+        <div class="seccion-cab">
+          <div>
+            <p><span data-fecha>Miércoles 9 de diciembre</span> · Marta</p>
+            <h1>Medicación de hoy</h1>
+            <p class="resumen-num aire-chico"><span class="dato-grande" id="resumen-tomas">3 de 4</span><span class="chico">tomas hechas</span></p>
+          </div>
+          <div class="letra" role="group" aria-label="Tamaño de letra">
+            <button type="button" data-escala="-1" aria-label="Achicar letra">A−</button>
+            <button type="button" data-escala="1" aria-label="Agrandar letra">A+</button>
+          </div>
+        </div>
+        <div class="barra-prog" id="barra-tomas" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de tomas del día"><div></div></div>
+
+        <h2 class="grupo-titulo">Tomas del día</h2>
+        <!-- Las 4 tarjetas salen de app.js (misma lista que el Panel) -->
+        <ul class="lista-remedios" id="lista-remedios"></ul>
+
+        <p class="aire-arriba"><a href="dashboard.html" class="btn btn-secundario">← Volver al panel</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie chico">
+    <p>Guardia · Prototipo académico · Diseño y Arquitectura de Software 2026</p>
+    <div class="demo">
+      <label for="hora-demo">Demo · hora:</label>
+      <select id="hora-demo">
+        <option value="19:40">19:40</option>
+        <option value="21:45">21:45 (toma atrasada)</option>
+      </select>
+      <button id="reiniciar-demo" type="button">Reiniciar demo</button>
+    </div>
+  </footer>
+
+  <!-- Confirmación si se registra mucho antes de hora (prevención de errores) -->
+  <dialog class="modal" id="confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog">
+      <h2 id="confirmar-titulo">¿Registrar antes de hora?</h2>
+      <p id="confirmar-texto"></p>
+      <div class="acciones">
+        <button class="btn btn-secundario" value="no">Todavía no</button>
+        <button class="btn btn-primario" value="si">Sí, ya la tomó</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast">
+    <span id="toast-texto"></span>
+    <button id="toast-accion" type="button" hidden></button>
+    <button id="toast-cerrar" type="button">Entendido</button>
+  </div>
+  <p class="solo-lector" id="anuncio" role="status"></p>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
