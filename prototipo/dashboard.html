@@ -3,160 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- Tema: sigue al sistema; si elegiste otro con el sol/luna, se aplica antes de pintar (sin parpadeo) -->
+  <!-- Tema y menú: se aplican antes de pintar (sin parpadeo). Sin elegir nada, el tema sigue al sistema. -->
   <meta name="color-scheme" content="light dark">
-  <script>try { const t = localStorage.getItem('guardia-tema'); if (t === 'light' || t === 'dark') document.querySelector('meta[name="color-scheme"]').content = t; } catch (e) {}</script>
+  <script>try {
+    const t = localStorage.getItem('guardia-tema');
+    if (t === 'light' || t === 'dark') document.querySelector('meta[name="color-scheme"]').content = t;
+    const e = document.documentElement;
+    e.dataset.modo = (t === 'light' || t === 'dark') ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (localStorage.getItem('guardia-menu-min') === 'true') e.classList.add('menu-min');
+  } catch (e) {}</script>
   <title>Guardia · Panel de Marta</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <!-- Atkinson Hyperlegible (baja visión). Sin internet se usa Segoe UI y todo sigue andando. -->
+  <!-- Bricolage Grotesque (títulos) y Figtree (texto). Sin internet se usa Segoe UI y todo sigue andando. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Barra superior: misma en las 3 pantallas. En celular el menú baja a la zona del pulgar. -->
-  <header class="barra">
-    <div class="contenedor">
-      <a href="index.html" class="logo" aria-label="Guardia, ir al inicio">
-        <img class="logo-icono" src="img/logo-simbolo.png" alt="" width="40" height="40">
-        <span class="nombre">Guardia</span>
+  <div class="app">
+    <!-- Menú lateral: el mismo en las 3 pantallas. En celular queda arriba (logo y tema) y las pestañas abajo. -->
+    <aside class="lateral">
+      <a href="index.html" class="marca" aria-label="Guardia, ir al inicio">
+        <span class="marca-placa"><img src="img/logo-simbolo.png" alt="" width="36" height="36"></span>
+        <span class="et">Guardia</span>
       </a>
+      <button class="lat-item lat-plegar" type="button" data-plegar aria-expanded="true" aria-label="Ocultar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span class="et" data-plegar-texto>Ocultar</span></button>
       <nav class="nav" aria-label="Navegación principal">
-        <a href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
-          Inicio
-        </a>
-        <a href="dashboard.html" aria-current="page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-          Panel
-        </a>
-        <a href="seccion.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg>
-          Medicación
-        </a>
+        <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span class="et">Inicio</span></a>
+        <a href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="et">Panel</span></a>
+        <a href="seccion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></svg><span class="et">Medicación</span></a>
       </nav>
       <button class="tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro" data-tema>
         <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
         <span class="tema-perilla" aria-hidden="true"></span>
       </button>
-    </div>
-  </header>
-
-  <main class="pagina">
-    <div class="contenedor">
-
-      <!-- Quién, qué día y cómo está Marta, en una frase -->
-      <header class="cabecera">
-        <p class="fecha" data-fecha>Miércoles 9 de diciembre</p>
-        <h1>Hola, Tomy.</h1>
-        <p class="bajada" id="saludo-estado">Marta está bien hoy.</p>
-      </header>
-
-      <!-- Acciones secundarias: a mano, pero por debajo de la principal -->
-      <div class="acciones" role="group" aria-label="Acciones rápidas">
-        <button class="accion" type="button" data-aviso="Anotar visita: llega en la próxima versión.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>
-          Anotar visita
-        </button>
-        <button class="accion" type="button" data-aviso="Agendar turno: llega en la próxima versión.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          Agendar turno
-        </button>
-        <button class="accion" type="button" data-aviso="Listo: le avisamos a la familia por WhatsApp (simulado).">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>
-          Avisar a la familia
-        </button>
+      <div class="usuario">
+        <span class="avatar" aria-hidden="true">T</span>
+        <span class="et"><strong>Tomy</strong><small>Familia de Marta</small></span>
       </div>
+    </aside>
 
-      <div class="grilla-12 pagina-cuerpo">
-        <div class="col-8">
-          <!-- AHORA: la única acción principal de la pantalla (la completa app.js) -->
-          <section class="zona ahora" id="ahora" aria-label="Próxima toma"></section>
+    <main class="principal">
+      <div class="principal-in">
+        <div class="contenido">
 
-          <!-- El día completo como línea de tiempo -->
-          <section class="zona bloque" aria-labelledby="t-tomas">
-            <div class="zona-cab">
-              <h2 id="t-tomas">Tomas de hoy</h2>
-              <a href="seccion.html" class="link">Ver detalle
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+          <!-- Quién, qué día y cómo está Marta, en una frase -->
+          <header class="cabecera rise">
+            <p class="fecha" data-fecha>Miércoles 9 de diciembre</p>
+            <h1>Hola, Tomy.</h1>
+            <p class="bajada" id="saludo-estado">Marta está bien hoy.</p>
+            <!-- Acciones secundarias: a mano, pero por debajo de la principal -->
+            <div class="acciones" role="group" aria-label="Acciones rápidas">
+              <button class="accion" type="button" data-abrir="visita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Anotar visita</button>
+              <button class="accion" type="button" data-abrir="turno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar turno</button>
+              <button class="accion" type="button" data-abrir="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>Avisar a la familia</button>
             </div>
-            <ol class="linea linea-compacta" data-linea="compacta" aria-label="Tomas de hoy"></ol>
-          </section>
+          </header>
+
+          <div class="panel-grilla">
+            <div class="panel-izq">
+              <!-- AHORA: la única acción principal de la pantalla (la completa app.js) -->
+              <section class="ahora rise" id="ahora" aria-label="Próximo remedio"></section>
+
+              <section class="zona rise" aria-labelledby="t-tomas">
+                <div class="zona-cab">
+                  <div class="con-anillo">
+                    <div class="anillo" role="progressbar" aria-label="Remedios dados" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="pista" cx="32" cy="32" r="27"/><circle class="avance" cx="32" cy="32" r="27"/></svg>
+              <span class="anillo-texto" aria-hidden="true">2/4</span>
+            </div>
+                    <div><h2 id="t-tomas">Remedios de hoy</h2><p class="sub" data-resumen>2 de 4 remedios dados</p></div>
+                  </div>
+                  <a href="seccion.html" class="link">Ver detalle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <ol class="filas" data-linea="filas" aria-label="Remedios de hoy"></ol>
+              </section>
+            </div>
+
+            <!-- Familia y agenda: filtro por tipo y paginado de a 3 (la lista la arma app.js) -->
+            <section class="zona familia rise" aria-labelledby="t-familia">
+              <div class="zona-cab"><h2 id="t-familia">Familia y agenda</h2></div>
+              <div class="filtro-campo">
+                <label for="fam-filtro">Mostrar</label>
+                <select id="fam-filtro">
+                  <option value="todos">Todo</option>
+                  <option value="turno">Turnos</option>
+                  <option value="visita">Visitas</option>
+                  <option value="aviso">Avisos</option>
+                  <option value="medicacion">Cambios de medicación</option>
+                </select>
+              </div>
+              <ul id="familia-lista"></ul>
+              <nav class="paginado" aria-label="Paginar familia y agenda">
+                <button type="button" id="fam-ant" aria-label="Ver los anteriores">‹</button>
+                <span id="fam-cuenta" aria-live="polite"></span>
+                <button type="button" id="fam-sig" aria-label="Ver los siguientes">›</button>
+              </nav>
+            </section>
+          </div>
         </div>
-
-        <!-- Familia y agenda: una lista agrupada en vez de cuatro tarjetas sueltas -->
-        <section class="col-4 zona familia" aria-labelledby="t-familia">
-          <div class="zona-cab"><h2 id="t-familia">Familia y agenda</h2></div>
-          <ul>
-            <li class="fila-info">
-              <span class="icono" aria-hidden="true">L</span>
-              <div>
-                <p class="rotulo">A cargo esta semana</p>
-                <strong>Lucía (hija)</strong>
-                <p>Del lunes 7 al domingo 13. Después sigue Tomy.</p>
-              </div>
-            </li>
-            <li class="fila-info">
-              <span class="fecha-turno" aria-hidden="true"><span>Vie</span><b>11</b></span>
-              <div>
-                <p class="rotulo">Próximo turno · en 2 días</p>
-                <strong>Cardiología · Dr. Ruiz</strong>
-                <p>Viernes 11, 10:30. Lo acompaña Lucía.</p>
-              </div>
-            </li>
-            <li class="fila-info">
-              <span class="icono" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>
-              </span>
-              <div>
-                <p class="rotulo">Última visita · ayer</p>
-                <strong>Mateo, de 18 a 20 h</strong>
-                <p>"Comió bien, salimos a caminar."</p>
-                <span class="estado estado-ok">Todo bien</span>
-              </div>
-            </li>
-            <li class="fila-info">
-              <span class="icono icono-alerta" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-              </span>
-              <div>
-                <p class="rotulo">Cambio de medicación · hace 3 días</p>
-                <strong>Atorvastatina pasa a la noche</strong>
-                <p>Indicó el Dr. Ruiz.</p>
-                <span class="estado estado-alerta">Nuevo</span>
-              </div>
-            </li>
-          </ul>
-        </section>
+        <footer class="pie">
+          <p>Guardia · Prototipo académico · Diseño y Arquitectura de Software 2026</p>
+        </footer>
       </div>
-    </div>
-  </main>
+    </main>
+  </div>
 
-  <footer class="pie chico">
-    <div class="contenedor">
-      <p>Guardia · Prototipo académico · Diseño y Arquitectura de Software 2026</p>
-      <div class="demo">
-        <label for="hora-demo">Demo · hora:</label>
-        <select id="hora-demo">
-          <option value="19:40">19:40</option>
-          <option value="21:45">21:45 (toma atrasada)</option>
+  <!-- Formularios de Familia y agenda (los abre el botón correspondiente) -->
+  <dialog class="modal" id="dlg-visita" aria-labelledby="dlg-visita-titulo">
+    <form method="dialog" class="formulario">
+      <h2 id="dlg-visita-titulo">Anotar visita</h2>
+      <p>Queda en el historial para que toda la familia sepa cómo estuvo.</p>
+      <div class="campo">
+        <label for="v-quien">Quién visitó</label>
+        <select id="v-quien" name="quien" required>
+          <option>Lucía</option><option>Mateo</option><option>Tomy</option>
         </select>
-        <button id="reiniciar-demo" type="button">Reiniciar demo</button>
       </div>
-    </div>
-  </footer>
+      <div class="campo">
+        <label for="v-fecha">Fecha</label>
+        <input id="v-fecha" name="fecha" type="date" value="2026-12-09" required>
+      </div>
+      <div class="campo-doble">
+        <div class="campo"><label for="v-desde">Desde</label><input id="v-desde" name="desde" type="time" value="09:00" required></div>
+        <div class="campo"><label for="v-hasta">Hasta</label><input id="v-hasta" name="hasta" type="time" value="10:00" required></div>
+      </div>
+      <div class="campo">
+        <label for="v-nota">Cómo estuvo (opcional)</label>
+        <textarea id="v-nota" name="nota" rows="3" maxlength="160" placeholder="Ej.: Comió bien, salieron a caminar"></textarea>
+      </div>
+      <div class="botones">
+        <button class="boton boton-secundario" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="boton boton-primario" value="guardar">Guardar visita</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="dlg-turno" aria-labelledby="dlg-turno-titulo">
+    <form method="dialog" class="formulario">
+      <h2 id="dlg-turno-titulo">Agendar turno</h2>
+      <p>Se suma a la agenda de la familia.</p>
+      <div class="campo">
+        <label for="t-medico">Médico o especialidad</label>
+        <input id="t-medico" name="medico" type="text" maxlength="60" placeholder="Ej.: Oftalmología · Dra. Gómez" required>
+      </div>
+      <div class="campo-doble">
+        <div class="campo"><label for="t-fecha">Fecha</label><input id="t-fecha" name="fecha" type="date" value="2026-12-11" required></div>
+        <div class="campo"><label for="t-hora">Hora</label><input id="t-hora" name="hora" type="time" value="10:30" required></div>
+      </div>
+      <div class="campo">
+        <label for="t-lugar">Lugar (opcional)</label>
+        <input id="t-lugar" name="lugar" type="text" maxlength="60" placeholder="Ej.: Clínica Sur">
+      </div>
+      <div class="campo">
+        <label for="t-acompana">Quién la acompaña</label>
+        <select id="t-acompana" name="acompana">
+          <option>Lucía</option><option>Mateo</option><option>Tomy</option><option>Nadie</option>
+        </select>
+      </div>
+      <div class="botones">
+        <button class="boton boton-secundario" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="boton boton-primario" value="guardar">Guardar turno</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="dlg-aviso" aria-labelledby="dlg-aviso-titulo">
+    <form method="dialog" class="formulario">
+      <h2 id="dlg-aviso-titulo">Avisar a la familia</h2>
+      <p>Un mensaje corto para que todos se enteren.</p>
+      <div class="campo-doble">
+        <div class="campo">
+          <label for="a-para">Para quién</label>
+          <select id="a-para" name="para">
+            <option>toda la familia</option><option>Lucía</option><option>Mateo</option><option>Tomy</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="a-urgencia">Importancia</label>
+          <select id="a-urgencia" name="urgencia"><option>Normal</option><option>Urgente</option></select>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="a-texto">Mensaje</label>
+        <textarea id="a-texto" name="texto" rows="3" maxlength="160" placeholder="Ej.: Mañana no hay enfermera, la cuida Tomy." required></textarea>
+      </div>
+      <div class="botones">
+        <button class="boton boton-secundario" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="boton boton-primario" value="guardar">Enviar aviso</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Confirmación si se registra mucho antes de hora (prevención de errores) -->
   <dialog class="modal" id="confirmar" aria-labelledby="confirmar-titulo">
     <form method="dialog">
-      <h2 id="confirmar-titulo">¿Registrar antes de hora?</h2>
+      <h2 id="confirmar-titulo">¿Marcar antes de la hora?</h2>
       <p id="confirmar-texto"></p>
       <div class="botones">
-        <button class="boton boton-secundario" value="no">Todavía no</button>
-        <button class="boton boton-primario" value="si">Sí, ya la tomó</button>
+        <button class="boton boton-secundario" value="no">No, todavía no</button>
+        <button class="boton boton-primario" value="si">Sí, marcar como dado</button>
       </div>
     </form>
   </dialog>
