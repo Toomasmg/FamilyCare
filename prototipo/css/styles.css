@@ -520,29 +520,33 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
 @media (max-width: 47.99em) {
   html { font-size: 100%; }
   h1, .cabecera-med h1 { font-size: 2rem; }
-  .app { display: block; }
-  .lateral {
-    position: sticky; top: 0; z-index: 30; height: auto; width: auto; flex: none; overflow: visible;
-    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    padding: .625rem 1rem 0; gap: .5rem var(--e-3); view-transition-name: none;
+  /* La pantalla se arma en 3 filas: barra de arriba · contenido que se desplaza · pestañas abajo.
+     Las pestañas son parte de la estructura (no flotan), así que siempre están a la vista. */
+  .app {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100dvh; min-height: 0;
   }
+  .app::before { content: ""; grid-area: 1 / 1 / 2 / 3; background: var(--lateral); }
+  .lateral { display: contents; }   /* sus hijos pasan a ser celdas de la grilla de .app */
+  .marca { grid-area: 1 / 1; padding: .625rem 0 .625rem 1rem; color: #fff; }
   .marca-placa { width: 2.5rem; height: 2.5rem; }
   .marca-placa img { width: 2rem; height: 2rem; }
   .marca .et { font-size: 1.05rem; }
   .lat-plegar, .usuario { display: none; }
-  .tema { height: 2.75rem; margin-top: 0; }
+  .tema { grid-area: 1 / 2; align-self: center; margin: 0 1rem 0 0; height: 2.75rem; }
 
   .nav {
-    order: 3; flex: 1 1 100%; margin-inline: -1rem; gap: 0;
+    grid-area: 3 / 1 / 4 / 3; gap: 0; background: var(--lateral); z-index: 5;
+    padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid rgba(255, 255, 255, .12);
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); view-transition-name: tabs;
   }
   .nav a { flex-direction: column; justify-content: center; gap: .125rem; min-height: 3.75rem; padding: 0; border-radius: 0; font-size: .8125rem; }
-  .nav a[aria-current="page"] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 -3px 0 var(--azul-claro); }
+  .nav a[aria-current="page"] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 3px 0 var(--azul-claro); }
 
-  .principal { padding: 1.25rem 1rem 1.25rem; }
+  .principal { grid-area: 2 / 1 / 3 / 3; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1rem 1.25rem; }
   .principal-in { min-height: 0; }
-  .toast { bottom: calc(var(--e-3) + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(3.75rem + var(--e-3) + env(safe-area-inset-bottom)); }
 
   .zona-cab, .zona-pie, .semana, .bloque-cuerpo { padding-inline: 1.125rem; }
   .linea { padding: .75rem 1.125rem; }
