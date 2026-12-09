@@ -13,8 +13,8 @@ Tomy ya hizo: Brief, Moodboard y la pantalla Dashboard (Panel).
 Todo está en **`docs/sistema_visual.md`**: concepto, logo y su significado, qué significa cada color, tipografía (Atkinson Hyperlegible, pensada para baja visión), grilla, íconos y una lista de cosas para que **no se vea hecho con IA**. Cada decisión que tomes en tus pantallas tiene que poder justificarse con eso.
 
 Resumen rápido:
-- Logo: una "G" abierta que abraza un punto (el punto es la persona cuidada y el arco, la familia que la rodea a distancia).
-- Violeta `#6D4AE0` = cuidado: solo para lo que se toca. Lila = contención. Verde = tranquilidad. Ámbar = atención sin pánico. Rojo = **solo** alertas reales.
+- Logo: una "G" con una cruz adentro y una persona a su lado (la G es la familia que la contiene; la cruz, la salud). Archivos en `docs/marca/`.
+- Azul `#0172BF` = cuidado: solo para lo que se toca. Marino `#031D4C` = títulos. Celeste = contención. Verde = tranquilidad. Ámbar = atención sin pánico. Rojo = **solo** alertas reales.
 - Nada de degradados, emojis ni textos de relleno. Usá datos concretos del caso de Marta.
 
 ## Para que todo quede coherente

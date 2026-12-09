@@ -19,47 +19,48 @@ Personalidad: cálida, tranquila, confiable y concreta. **No** clínica, **no** 
 
 ## 2. Logo
 
-Es una **"G" abierta que abraza un punto**.
+Es una **"G" con una cruz adentro y una persona a su lado**, en degradado de azul claro a marino, con un tramo plateado. Abajo, la palabra **GUARDIA** en mayúsculas espaciadas.
 
 | Elemento | Qué significa |
 |---|---|
-| El punto del centro | La persona cuidada (Marta). Es el centro de todo. |
-| El arco de la G | La familia que la rodea y la contiene. |
-| La abertura del arco | La distancia: la familia no vive con ella, pero el círculo sigue ahí. |
-| La barra que entra hacia el punto | "Llegar" a ella aunque estés lejos. Es lo que hace la app. |
+| La G | Guardia: la familia que rodea y contiene a quien cuida. |
+| La cruz dentro de la G | La salud: remedios y turnos médicos, lo que la app ordena. |
+| La persona (punto y trazo) unida al arco | La persona cuidada, abrazada por la G: nunca queda sola aunque la familia esté lejos. |
+| El degradado de azul claro a marino | De la calma a la responsabilidad: el cuidado que se reparte. |
+| El tramo plateado | La tecnología que acompaña, discreta. |
 
-- Trazo redondeado y grosor parejo: transmite suavidad, nada agresivo.
-- Versiones: blanco sobre cuadrado violeta (ícono de app y barra superior) y violeta sobre fondo claro.
-- SVG (24×24):
-```html
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M18.5 6.2A8.5 8.5 0 1 0 20.5 12H15.5"/>
-  <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
-</svg>
-```
-- Mínimo: 24px. Hay que dejarle aire alrededor de al menos la mitad del ancho del ícono.
+- Archivos (en `docs/marca/` el original; en `prototipo/img/` los recortes para la web):
+  - `logo-guardia-original.png`: logo completo, fondo blanco.
+  - `logo-guardia-transparente.png`: logo completo, fondo transparente.
+  - `logo-simbolo.png`: solo el símbolo (barra superior). `favicon.png`: ícono de la pestaña.
+- En la barra superior va el símbolo + la palabra GUARDIA en marino, mayúsculas y espaciada (como en el logo).
+- Mínimo: 24px. Dejarle aire alrededor de al menos la mitad del ancho del símbolo.
+- El degradado es **solo del logo**: la interfaz usa colores planos.
 
 ---
 
 ## 3. Colores y qué significa cada uno
 
-Regla general: **un solo color fuerte (violeta) para lo que se toca**. El resto acompaña.
+Todos los colores salen del logo. Regla general: **un solo color fuerte (azul) para lo que se toca**. El resto acompaña.
 
 | Color | Hex | Nombre | Qué significa | Dónde se usa |
 |---|---|---|---|---|
-| Violeta | `#6D4AE0` | Cuidado | El violeta mezcla azul (calma, confianza) con rojo (cariño, cercanía). Es justo lo que es cuidar a un familiar. Además se aleja del azul/verde "de hospital". | Botones principales, links, logo, acción destacada |
-| Violeta oscuro | `#4B2FB0` | Responsabilidad | La parte firme del cuidado: alguien está a cargo. | Títulos, hover, texto sobre lila |
-| Lila | `#EEE8FF` | Contención | Un fondo suave que "abraza" el contenido, como el arco del logo. | Fondos de íconos, ítem activo del menú, selecciones |
-| Fondo | `#FAF9FE` | Calma | Blanco con un toque de lila. Menos frío que el blanco puro de un consultorio. | Fondo general |
-| Texto | `#24213A` | Claridad | Casi negro con un tinte violeta: se lee perfecto (14.8:1) sin la dureza del negro puro. | Texto principal |
-| Texto suave | `#5E5A75` | — | Para lo secundario, así no compite con lo principal. | Fechas, detalles |
+| Azul | `#0172BF` | Cuidado | El azul medio del logo: calma y confianza. Blanco encima: 5.05:1. | Botones principales, links, acción destacada, foco |
+| Azul cruz | `#01589C` | — | El azul de la cruz. | Hover de botones (7.3:1) |
+| Azul claro | `#038EDB` | Luz | La parte más clara del arco. **No alcanza para texto** (3.56:1 con blanco). | Solo acentos sin texto: barra de progreso |
+| Marino | `#031D4C` | Responsabilidad | El arco oscuro y la palabra GUARDIA: alguien está a cargo. | Títulos, texto sobre celeste, logo en texto |
+| Plata | `#BFC4CC` | Tecnología discreta | El tramo plateado de la G. | Borde de botones secundarios |
+| Celeste | `#E6F2FC` | Contención | Un fondo suave que "abraza" el contenido, como la G a la persona. | Fondos de íconos, ítem activo del menú, selecciones |
+| Fondo | `#F6F9FC` | Calma | Blanco con un toque de azul. Menos frío que el blanco puro de un consultorio. | Fondo general |
+| Texto | `#0E1F40` | Claridad | Casi negro con tinte marino: se lee perfecto (15.4:1) sin la dureza del negro puro. | Texto principal |
+| Texto suave | `#4E5B73` | — | Para lo secundario, así no compite con lo principal (6.5:1). | Fechas, detalles |
 | Verde | `#17704A` sobre `#E3F6EC` | Tranquilidad | "Está hecho, quedate tranquilo." | Toma hecha, visita ok |
 | Ámbar | `#8A5100` sobre `#FFF2DC` | Atención sin pánico | Falta algo, pero no es una emergencia. | Pendientes |
 | Rojo | `#C2374A` sobre `#FDE7EA` | Importante | **Solo** para cambios de medicación o alertas reales. Si se usa poco, cuando aparece se nota. | Cambios recientes, alertas |
 
 - Los estados **siempre llevan texto** ("Hecha", "Pendiente"), no solo color. Así es accesible para personas daltónicas (WCAG).
 - Todos los pares de texto y fondo superan un contraste de 4.5:1.
-- **Prohibido**: degradados violeta-azul, neón, colores nuevos sin justificar.
+- **Prohibido**: degradados en la interfaz (solo el logo los tiene), neón, colores nuevos sin justificar.
 
 ---
 
@@ -96,7 +97,7 @@ Regla general: **un solo color fuerte (violeta) para lo que se toca**. El resto 
 
 - Estilo **de línea**, trazo de 2px, puntas redondeadas (igual que el logo).
 - Siempre **acompañados de texto**. Nunca un ícono solo.
-- Van dentro de un cuadrado lila de 42px con bordes de 12px.
+- Van dentro de un cuadrado celeste de 42px con bordes de 12px.
 - Set usado: tilde (registrar), casa (visita), calendario (turno), globo de chat (avisar), pastilla (medicación).
 - **Nada de emojis.**
 
@@ -104,10 +105,10 @@ Regla general: **un solo color fuerte (violeta) para lo que se toca**. El resto 
 
 ## 7. Componentes base (ya están en `prototipo/css/styles.css`)
 
-- **Botón principal** `.btn-primario`: violeta, 52px de alto mínimo (más fácil de tocar, ley de Fitts).
-- **Botón secundario** `.btn-secundario`: blanco con borde lila.
+- **Botón principal** `.btn-primario`: azul, 52px de alto mínimo (más fácil de tocar, ley de Fitts).
+- **Botón secundario** `.btn-secundario`: blanco con borde plateado.
 - **Tarjeta** `.tarjeta`: blanca, borde de 16px y sombra casi invisible.
-- **Etiquetas de estado** `.chip-ok`, `.chip-aviso`, `.chip-alerta`, `.chip-lila`.
+- **Etiquetas de estado** `.chip-ok`, `.chip-aviso`, `.chip-alerta`, `.chip-celeste`.
 - **Aviso** `.toast`: confirma cada acción ("Toma registrada · Deshacer").
 
 ---
@@ -116,7 +117,7 @@ Regla general: **un solo color fuerte (violeta) para lo que se toca**. El resto 
 
 - **Textos reales y concretos**: "Marta está bien hoy", "Atorvastatina pasa a la noche". Nada de "Potenciá tu experiencia de cuidado".
 - **Datos de un caso real** (Marta, Lucía, horarios y remedios reales), no "Usuario 1" ni lorem ipsum.
-- **Sin degradados de moda** violeta-azul, sin brillos, sin ilustraciones 3D genéricas ni gente sonriendo de banco de imágenes.
+- **Sin degradados de moda** en la interfaz, sin brillos, sin ilustraciones 3D genéricas ni gente sonriendo de banco de imágenes.
 - **Sin emojis** como íconos.
 - **Jerarquía con intención**: no todas las tarjetas iguales. Lo más importante es más grande (Medicación ocupa 2 columnas).
 - **Pocos elementos**: si algo no ayuda a una tarea, se saca.

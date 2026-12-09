@@ -15,9 +15,11 @@ No necesita instalar nada. Hacé **doble clic en [`prototipo/index.html`](protot
 
 | Pantalla | Archivo | Qué hace |
 |---|---|---|
-| **Inicio** | `prototipo/index.html` | Propuesta de valor, botón principal **Cargar hoy** y vista previa del día de Marta |
-| **Panel** | `prototipo/dashboard.html` | Acciones rápidas y 5 bloques de estado: medicación, a cargo, turno, visita y cambios |
-| **Medicación de hoy** | `prototipo/seccion.html` | Las 4 tomas del día con **Registrar toma**, deshacer y letra ajustable (A− / A+) |
+| **Inicio** | `prototipo/index.html` | Propuesta de valor, botón principal **Cargar hoy** y el día de Marta como línea de tiempo |
+| **Panel** | `prototipo/dashboard.html` | **Ahora** (próxima toma con su botón), línea de tiempo del día y "Familia y agenda" |
+| **Medicación de hoy** | `prototipo/seccion.html` | Las 4 tomas con **Registrar toma**, deshacer, anillo de progreso y letra ajustable (A− / A+) |
+
+Modo **claro y oscuro** con el interruptor sol/luna de la barra superior (arranca con la preferencia del sistema).
 
 Estados de cada toma: **Tomada** (verde), **Pendiente** (ámbar) y **Atrasada** (rojo, pasados 30 min de la hora).
 
@@ -35,12 +37,14 @@ Guardia-Arq/
 │   ├── index.html             Inicio
 │   ├── dashboard.html         Panel
 │   ├── seccion.html           Medicación de hoy
-│   ├── css/styles.css         Colores, tipografía, grilla de 12 columnas y componentes
+│   ├── css/styles.css         Colores (salen del logo), tipografía, grilla de 12 columnas y componentes
+│   ├── img/                   Símbolo del logo y favicon
 │   └── js/app.js              Datos de Marta, estados de las tomas, avisos y demo
 └── docs/
     ├── sistema_visual.md      Concepto, logo, colores, tipografía, grilla e íconos (con su porqué)
     ├── decisiones-de-diseno.md  Decisiones de UX/UI del prototipo y su justificación
     ├── LEEME_Mateo.md         Reparto de tareas del equipo
+    ├── marca/                 Logo original y versión con fondo transparente
     └── entrega/
         ├── documentacion.html Fuente de la documentación (se exporta a PDF con Ctrl+P)
         ├── img/               Capturas usadas en la documentación
@@ -60,5 +64,6 @@ Ver [`docs/sistema_visual.md`](docs/sistema_visual.md) y [`docs/decisiones-de-di
 
 - [ ] Storyboard y wireframes en grises de las 3 pantallas.
 - [ ] Completar las secciones de Mateo en `docs/entrega/documentacion.html` y volver a exportar el PDF.
-- [ ] Actualizar las capturas de `docs/entrega/img/` (cambiaron el logo, la tipografía y las fechas).
+- [ ] Actualizar las capturas de `docs/entrega/img/` (cambiaron el logo, los colores, la tipografía y las fechas).
+- [ ] Pasar la paleta azul del logo a la sección de colores de `docs/entrega/documentacion.html` (todavía describe el violeta).
 - [ ] "Anotar visita" y "Agendar turno" todavía son simulados.
