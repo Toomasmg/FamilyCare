@@ -22,14 +22,14 @@ Consigna: recorrido guiado por la situación problemática mostrando **qué** de
 ## 2:00 – 3:00 · Storyboard y wireframes (Mateo)
 
 - Mostrar en el PDF el diagrama del recorrido: **Inicio → Panel → Medicación**, más el atajo «Cargar hoy».
-- > "El orden sigue las preguntas de Lucía: ¿qué es esto?, ¿cómo está mamá?, ¿qué tengo que hacer? Es **divulgación progresiva**: cada pantalla muestra solo lo que hace falta en ese paso."
+- Decir: "El orden sigue las preguntas de Lucía: ¿qué es esto?, ¿cómo está mamá?, ¿qué tengo que hacer? Es **divulgación progresiva**: cada pantalla muestra solo lo que hace falta en ese paso."
 - Wireframes en grises: separan **navegación, contenido y acción**. Mostrar la tabla «Qué sacamos»: menú lateral, carrusel, fotos de banco, texto libre. **Nielsen 8, minimalismo; Hick: menos opciones, decisión más rápida.**
 
 ## 3:00 – 4:00 · Pantalla Inicio (Mateo) · *en vivo*
 
 - Señalar **la frase de valor**: dice para quién es, qué resuelve y qué se gana. Es el título más grande de la app (jerarquía).
 - **Una sola acción fuerte: Cargar hoy** (azul, 60 px, Fitts). «Ver el panel» es un link para que no compitan (Hick).
-- **Texto e imagen:** a la izquierda el mensaje (7 columnas), a la derecha la imagen del producto, el día real de Marta (5 columnas). > "No usamos una foto de banco: la imagen **prueba** lo que dice el texto."
+- **Texto e imagen:** a la izquierda el mensaje (7 columnas), a la derecha la imagen del producto, el día real de Marta (5 columnas). Decir: "No usamos una foto de banco: la imagen **prueba** lo que dice el texto."
 - Hacer clic en **Ver el panel**.
 
 ## 4:00 – 5:30 · Pantalla Dashboard (Tomy) · *en vivo*
@@ -37,7 +37,7 @@ Consigna: recorrido guiado por la situación problemática mostrando **qué** de
 - «Hola, Tomy» y la frase de estado: **lo primero que se lee es cómo está Marta** (Nielsen 1).
 - Bloque **Ahora**: la próxima toma con su botón, la única acción fuerte (Nielsen 7: se resuelve ahí mismo).
 - Grupos: 3 acciones · 1 próxima · 4 tomas · 4 datos de familia. **Máximo de 5 a 7 por grupo (Miller)**; «Familia y agenda» es una sola lista (**Gestalt, proximidad**).
-- Cambiar **Demo · hora → 21:45**: «Ahora» se pone **rojo** y dice «Toma atrasada». > "Lectura rápida de estados: color y palabra."
+- Cambiar **Demo · hora → 21:45**: «Ahora» se pone **rojo** y dice «Toma atrasada». Decir: "Lectura rápida de estados: color y palabra."
 - Volver a 19:40 y hacer clic en **Ver detalle**.
 
 ## 5:30 – 7:00 · Pantalla Sección «Medicación de hoy» (Mateo) · *en vivo*
@@ -45,15 +45,15 @@ Consigna: recorrido guiado por la situación problemática mostrando **qué** de
 - **Jerarquía tipográfica:** título 36 px, hora 21 px, remedio 19 px y dosis 16 px. Nunca menos de 16 px en un dato de salud.
 - **Escalas adaptables:** hacer clic en **A+** dos veces. Toda la escala sube junta (todo está en rem) y se recuerda en las 3 pantallas. Volver con A−.
 - Cada fila sigue el orden en que se busca: **hora → remedio → dosis → estado → acción**.
-- Hacer clic en **Registrar toma** en Atorvastatina. Aparece la **confirmación**: > "Faltan más de 1 hora, así que pedimos confirmar. Es **fricción intencional**: en salud, prevenir el error (Nielsen 5) vale más que un toque extra." Elegir **Sí, ya la tomó**.
+- Hacer clic en **Registrar toma** en Atorvastatina. Aparece la **confirmación**: decir "Faltan más de 1 hora, así que pedimos confirmar. Es **fricción intencional**: en salud, prevenir el error (Nielsen 5) vale más que un toque extra." Elegir **Sí, ya la tomó**.
 - Feedback inmediato: tilde, fila verde, anillo en **4/4** y el aviso con **Deshacer** (Norman; Nielsen 3, control y libertad).
 - **Comunicación transparente:** cada toma dice **quién y a qué hora** («Tomada · Lucía 07:05»).
 
 ## 7:00 – 8:00 · Cómo está construido (Mateo) · *en vivo*
 
-- Pasar a la **otra pestaña** (el Panel): ya dice **«Ya tomó todo»** sin recargar. > "Esa es la propuesta de valor: lo que registra uno lo ve toda la familia."
-- > "Lo logramos con una arquitectura **MVC** y cuatro patrones. Un **Repository** es el único lugar que sabe dónde se guardan los datos. El **Observer** avisa a todas las pantallas cuando algo cambia, incluso entre pestañas. Con **State**, cada estado sabe su color y su botón. Y con **Command**, cada acción sabe deshacerse. Si mañana hay un servidor, cambiamos solo el Repository."
-- Cierre: > "Cada color, tamaño y botón responde a una pregunta: **¿le sirve a Lucía para saber en 5 segundos si su mamá está bien?** Si no, lo sacamos."
+- Pasar a la **otra pestaña** (el Panel): ya dice **«Ya tomó todo»** sin recargar. Decir: "Esa es la propuesta de valor: lo que registra uno lo ve toda la familia."
+- Decir: "Lo logramos con una arquitectura **MVC** y cuatro patrones. Un **Repository** es el único lugar que sabe dónde se guardan los datos. El **Observer** avisa a todas las pantallas cuando algo cambia, incluso entre pestañas. Con **State**, cada estado sabe su color y su botón. Y con **Command**, cada acción sabe deshacerse. Si mañana hay un servidor, cambiamos solo el Repository."
+- Cierre: decir "Cada color, tamaño y botón responde a una pregunta: **¿le sirve a Lucía para saber en 5 segundos si su mamá está bien?** Si no, lo sacamos."
 
 ---
 
