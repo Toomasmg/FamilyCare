@@ -67,5 +67,5 @@ Ver [`docs/sistema_visual.md`](docs/sistema_visual.md) y [`docs/decisiones-de-di
 - [x] Storyboard y wireframes en grises de las 3 pantallas.
 - [x] Completar las secciones de Mateo en `docs/entrega/documentacion.html` y volver a exportar el PDF.
 - [x] Actualizar las capturas de `docs/entrega/img/` (cambiaron el logo, los colores, la tipografía y las fechas).
-- [ ] Pasar la paleta azul del logo a la sección de colores de `docs/entrega/documentacion.html` (todavía describe el violeta).
+- [x] Pasar la paleta azul del logo a la sección de colores de `docs/entrega/documentacion.html`.
 - [ ] "Anotar visita" y "Agendar turno" todavía son simulados.
