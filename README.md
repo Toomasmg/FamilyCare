@@ -43,6 +43,7 @@ Guardia-Arq/
 └── docs/
     ├── sistema_visual.md      Concepto, logo, colores, tipografía, grilla e íconos (con su porqué)
     ├── decisiones-de-diseno.md  Decisiones de UX/UI del prototipo y su justificación
+    ├── arquitectura.md        Capas MVC y patrones (Repository, State, Observer, Command)
     ├── LEEME_Mateo.md         Reparto de tareas del equipo
     ├── marca/                 Logo original y versión con fondo transparente
     └── entrega/
@@ -56,14 +57,15 @@ Guardia-Arq/
 - **Una sola fuente de datos.** Los 4 remedios están definidos una vez en `js/app.js` (`REMEDIOS`). Inicio, Panel y Medicación los leen de ahí, así nunca quedan distintos.
 - **Un solo archivo de estilos.** Todos los colores son variables en `:root` de `css/styles.css`; no hay colores sueltos en el HTML.
 - **Grilla de 12 columnas** (`.grilla-12` + `.col-N`), ancho máximo 1120px. En tablet pasa a 2 columnas y en celular a 1.
-- **Memoria del navegador** (`localStorage`) para que una toma registrada en Medicación se vea en el Panel.
+- **Memoria del navegador** (`localStorage`) para que una toma registrada en Medicación se vea en el Panel, incluso en otra pestaña abierta.
+- **MVC con patrones** Repository, State, Observer y Command: ver [`docs/arquitectura.md`](docs/arquitectura.md).
 
 Ver [`docs/sistema_visual.md`](docs/sistema_visual.md) y [`docs/decisiones-de-diseno.md`](docs/decisiones-de-diseno.md) para el porqué de cada decisión.
 
 ## Pendiente
 
-- [ ] Storyboard y wireframes en grises de las 3 pantallas.
-- [ ] Completar las secciones de Mateo en `docs/entrega/documentacion.html` y volver a exportar el PDF.
-- [ ] Actualizar las capturas de `docs/entrega/img/` (cambiaron el logo, los colores, la tipografía y las fechas).
+- [x] Storyboard y wireframes en grises de las 3 pantallas.
+- [x] Completar las secciones de Mateo en `docs/entrega/documentacion.html` y volver a exportar el PDF.
+- [x] Actualizar las capturas de `docs/entrega/img/` (cambiaron el logo, los colores, la tipografía y las fechas).
 - [ ] Pasar la paleta azul del logo a la sección de colores de `docs/entrega/documentacion.html` (todavía describe el violeta).
 - [ ] "Anotar visita" y "Agendar turno" todavía son simulados.
