@@ -9,7 +9,7 @@ Prototipo navegable del trabajo final de la Tecnicatura · *Diseño y Arquitectu
 No necesita instalar nada. Hacé **doble clic en [`prototipo/index.html`](prototipo/index.html)** y recorré las pantallas desde el menú de arriba.
 
 > Usá Chrome o Edge: guardan las tomas registradas entre pantallas aunque el archivo se abra con doble clic.
-> La tipografía Atkinson Hyperlegible se baja de Google Fonts; sin internet se usa Segoe UI y todo sigue funcionando.
+> Las tipografías (Bricolage Grotesque y Figtree) se bajan de Google Fonts; sin internet se usa Segoe UI y todo sigue funcionando.
 
 ## Pantallas
 
@@ -17,17 +17,11 @@ No necesita instalar nada. Hacé **doble clic en [`prototipo/index.html`](protot
 |---|---|---|
 | **Inicio** | `prototipo/index.html` | Propuesta de valor, botón principal **Cargar hoy** y el día de Marta como línea de tiempo |
 | **Panel** | `prototipo/dashboard.html` | **Ahora** (próxima toma con su botón), línea de tiempo del día y "Familia y agenda" |
-| **Medicación de hoy** | `prototipo/seccion.html` | Las 4 tomas con **Registrar toma**, deshacer, anillo de progreso y letra ajustable (A− / A+) |
+| **Medicación** | `prototipo/seccion.html` | El horario de la semana: elegís un día, ves o agendás medicamentos (hoy o más adelante), marcás las tomas, deshacer y anillo de progreso |
 
-Modo **claro y oscuro** con el interruptor sol/luna de la barra superior (arranca con la preferencia del sistema).
+Modo **claro y oscuro** con el interruptor sol/luna del menú lateral (arranca con la preferencia del sistema). El menú se puede ocultar a solo íconos.
 
 Estados de cada toma: **Tomada** (verde), **Pendiente** (ámbar) y **Atrasada** (rojo, pasados 30 min de la hora).
-
-### Controles de la demo
-
-En el pie de cada pantalla:
-- **Demo · hora**: cambia la hora de la historia (19:40 o 21:45) para mostrar la toma pendiente o atrasada.
-- **Reiniciar demo**: borra las tomas registradas durante la prueba.
 
 ## Estructura
 
