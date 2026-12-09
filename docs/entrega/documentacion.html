@@ -6,48 +6,89 @@
 <style>
   @page { size: A4; margin: 18mm 16mm; }
   * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #24213A; font-size: 10.5pt; line-height: 1.5; margin: 0; }
-  h1 { font-size: 30pt; margin: 0; color: #4B2FB0; }
-  h2 { font-size: 17pt; color: #4B2FB0; margin: 0 0 4px; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #0E1F40; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 30pt; margin: 0; color: #031D4C; }
+  h2 { font-size: 17pt; color: #031D4C; margin: 0 0 4px; }
   h3 { font-size: 12pt; margin: 12px 0 5px; }
   p { margin: 0 0 8px; }
   ul { margin: 0 0 8px; padding-left: 18px; }
   li { margin-bottom: 3px; }
   .pagina { page-break-after: always; }
   .pagina:last-child { page-break-after: auto; }
-  .etq { display: inline-block; font-size: 8.5pt; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #EEE8FF; color: #4B2FB0; margin-bottom: 10px; }
+  .etq { display: inline-block; font-size: 8.5pt; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #E6F2FC; color: #031D4C; margin-bottom: 10px; }
   .etq.mateo { background: #FFF2DC; color: #8A5100; }
-  .suave { color: #5E5A75; }
+  .suave { color: #4E5B73; }
   table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
-  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #E4E0F2; vertical-align: top; }
-  th { background: #EEE8FF; color: #4B2FB0; }
-  .caja { border: 1px solid #E4E0F2; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #FAF9FE; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #DCE5EF; vertical-align: top; }
+  th { background: #E6F2FC; color: #031D4C; }
+  .caja { border: 1px solid #DCE5EF; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #F4F7FB; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .portada { display: flex; flex-direction: column; justify-content: center; min-height: 250mm; }
-  .portada .marca { width: 64px; height: 64px; border-radius: 18px; background: #6D4AE0; margin-bottom: 22px; display: grid; place-items: center; }
-  .portada .bajada { font-size: 15pt; color: #5E5A75; margin: 10px 0 40px; max-width: 32ch; }
+  .portada .marca { width: 64px; height: 64px; border-radius: 18px; background: #0172BF; margin-bottom: 22px; display: grid; place-items: center; }
+  .portada .bajada { font-size: 15pt; color: #4E5B73; margin: 10px 0 40px; max-width: 32ch; }
   .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 6px; }
-  .sw { border: 1px solid #E4E0F2; border-radius: 12px; overflow: hidden; font-size: 8.5pt; }
-  .sw div { height: 36px; }
+  .sw { border: 1px solid #DCE5EF; border-radius: 12px; overflow: hidden; font-size: 8.5pt; }
+  .sw div { height: 22px; }
   .sw p { margin: 0; padding: 6px 8px; }
   .tipo-esc p { margin: 0 0 4px; }
   .grilla-demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 6px 0; }
-  .grilla-demo span { height: 26px; background: #EEE8FF; border-radius: 4px; }
-  .grilla-demo .b { background: #D9CCFF; }
+  .grilla-demo span { height: 26px; background: #E6F2FC; border-radius: 4px; }
+  .grilla-demo .b { background: #B9DCF6; }
   .iconos { display: flex; gap: 14px; margin: 6px 0; }
-  .iconos div { width: 44px; height: 44px; border-radius: 12px; background: #EEE8FF; color: #6D4AE0; display: grid; place-items: center; }
-  .placeholder { border: 2px dashed #D9CCFF; border-radius: 14px; padding: 18px; color: #5E5A75; }
-  img.captura { width: 100%; max-height: 82mm; object-fit: cover; object-position: top; border: 1px solid #E4E0F2; border-radius: 10px; }
+  .iconos div { width: 44px; height: 44px; border-radius: 12px; background: #E6F2FC; color: #0172BF; display: grid; place-items: center; }
+  .placeholder { border: 2px dashed #B9DCF6; border-radius: 14px; padding: 18px; color: #4E5B73; }
+  img.captura { width: 100%; max-height: 82mm; object-fit: cover; object-position: top; border: 1px solid #DCE5EF; border-radius: 10px; }
   .fila-img { display: grid; grid-template-columns: 3fr 1fr; gap: 12px; align-items: start; }
+  /* ---- Parte de Mateo: storyboard, wireframes y arquitectura (solo grises en los wireframes) ---- */
+  .flujo { width: 100%; height: auto; margin: 4px 0 10px; }
+  .escenas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 6px 0 10px; }
+  .escena { border: 1px solid #DCE5EF; border-radius: 10px; padding: 8px; font-size: 8.6pt; line-height: 1.35; break-inside: avoid; }
+  .escena .num { font-weight: 700; color: #031D4C; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; }
+  .escena .mini { height: 74px; margin: 6px 0; border: 1.5px solid #8C8C8C; border-radius: 8px; background: #F4F4F4; padding: 5px; display: flex; flex-direction: column; gap: 3px; position: relative; }
+  .escena p { margin: 0 0 3px; }
+  .mini i { display: block; height: 5px; border-radius: 3px; background: #CFCFCF; }
+  .mini i.n { background: #6B6B6B; height: 7px; }
+  .mini i.t { background: #9A9A9A; height: 8px; width: 70%; }
+  .mini i.b { background: #fff; border: 1.5px solid #333; height: 12px; width: 55%; border-radius: 4px; }
+  .mini i.c { width: 40%; } .mini i.d { width: 85%; }
+  .mini .toque { position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #222; background: rgba(0,0,0,.12); }
+  .mini .burbuja { background: #fff; border: 1.5px solid #8C8C8C; border-radius: 8px; padding: 3px 5px; font-size: 7.5pt; color: #444; }
+  .sentir { color: #4E5B73; font-style: italic; }
+  .wf { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; padding: 8px; border: 1.5px solid #8C8C8C; border-radius: 10px; background: #FAFAFA; font-size: 7.6pt; color: #333; position: relative; margin: 4px 0 6px; break-inside: avoid; }
+  .wf::before { content: ""; position: absolute; inset: 8px; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0, rgba(0,0,0,.05) calc((100% - 55px) / 12), transparent calc((100% - 55px) / 12), transparent calc((100% - 55px) / 12 + 5px)); }
+  .wf > * { position: relative; }
+  .wf .s12 { grid-column: span 12; } .wf .s8 { grid-column: span 8; } .wf .s7 { grid-column: span 7; } .wf .s5 { grid-column: span 5; } .wf .s4 { grid-column: span 4; }
+  .wf .nav { background: #6B6B6B; color: #fff; border-radius: 6px; padding: 5px 8px; display: flex; justify-content: space-between; font-weight: 700; }
+  .wf .cont { background: #E6E6E6; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .wf .acc { background: #fff; border: 2px solid #222; border-radius: 6px; padding: 4px 8px; font-weight: 700; display: inline-block; }
+  .wf .acc.sec { border: 1.5px solid #9A9A9A; font-weight: 400; }
+  .wf .acc.link { border: 0; background: none; text-decoration: underline; padding: 4px 2px; }
+  .wf .h1 { height: 13px; background: #8C8C8C; border-radius: 3px; } .wf .h2 { height: 9px; background: #A8A8A8; border-radius: 3px; width: 45%; }
+  .wf .tx { height: 5px; background: #C4C4C4; border-radius: 3px; }
+  .wf .fila { display: grid; grid-template-columns: 34px 12px 1fr auto; gap: 6px; align-items: center; background: #fff; border-radius: 4px; padding: 4px 6px; position: relative; }
+  .wf .fila .nodo { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #555; }
+  .wf .fila .chip { border: 1px solid #9A9A9A; border-radius: 4px; padding: 0 5px; font-size: 7pt; }
+  .wf .ahora { border-top: 1.5px dashed #555; font-size: 7pt; padding-top: 2px; }
+  .wf .anillo-wf { width: 46px; height: 46px; border-radius: 50%; border: 6px solid #9A9A9A; border-right-color: #DDD; display: grid; place-items: center; font-weight: 700; }
+  .wf .n { position: absolute; top: -7px; left: -7px; width: 16px; height: 16px; border-radius: 50%; background: #222; color: #fff; font-size: 7pt; font-weight: 700; display: grid; place-items: center; z-index: 2; }
+  .leyenda { display: flex; gap: 14px; font-size: 8.5pt; margin: 4px 0 8px; align-items: center; flex-wrap: wrap; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+  .leyenda b { display: inline-block; width: 22px; height: 12px; border-radius: 3px; }
+  .notas { font-size: 8.8pt; margin: 0 0 10px; padding-left: 16px; }
+  .notas li { margin-bottom: 2px; }
+  img.captura.alta { max-height: 62mm; }
+  table.compacta th, table.compacta td { padding: 5px 8px; font-size: 9pt; }
+  .capas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
+  .capa { border: 1.5px solid #8C8C8C; border-radius: 10px; padding: 8px 10px; font-size: 9pt; }
+  .capa strong { display: block; color: #031D4C; margin-bottom: 2px; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #E6F2FC; padding: 0 3px; border-radius: 3px; }
 </style>
 </head>
 <body>
 
 <!-- ================= PORTADA ================= -->
 <section class="pagina portada">
-  <div class="marca">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
-  </div>
+  <img src="../marca/logo-guardia-transparente.png" alt="Logo de Guardia" style="width:150px;margin-bottom:18px">
   <h1>Guardia</h1>
   <p class="bajada">Un tablero para que la familia cuide a un adulto mayor a distancia, sin perderse nada.</p>
 
@@ -66,6 +107,7 @@
     <tr><td>Pantalla 1 · Inicio</td><td>Mateo</td></tr>
     <tr><td>Pantalla 2 · Dashboard (Panel)</td><td>Tomy</td></tr>
     <tr><td>Pantalla 3 · Sección (Medicación de hoy)</td><td>Mateo</td></tr>
+    <tr><td>Arquitectura del prototipo y patrones de diseño</td><td>Mateo</td></tr>
   </table>
 </section>
 
@@ -111,35 +153,43 @@
 </section>
 
 <!-- ================= 2. MOODBOARD ================= -->
-<section class="pagina">
+<section class="pagina" style="font-size:9.5pt">
   <span class="etq">Parte de Tomy</span>
   <h2>2. Moodboard · Identidad visual</h2>
   <p class="suave">La idea es que Guardia transmita <strong>calma y confianza</strong>, no "hospital". Es algo que se usa todos los días con un tema sensible, así que tiene que verse tranquilo y claro.</p>
 
-  <h3>Paleta cromática</h3>
-  <div class="swatches">
-    <div class="sw"><div style="background:#6D4AE0"></div><p><strong>Violeta</strong> #6D4AE0<br>Acciones principales</p></div>
-    <div class="sw"><div style="background:#4B2FB0"></div><p><strong>Violeta oscuro</strong> #4B2FB0<br>Títulos, hover</p></div>
-    <div class="sw"><div style="background:#EEE8FF"></div><p><strong>Lila</strong> #EEE8FF<br>Fondos suaves, íconos</p></div>
-    <div class="sw"><div style="background:#FAF9FE"></div><p><strong>Fondo</strong> #FAF9FE<br>Base clara</p></div>
-    <div class="sw"><div style="background:#24213A"></div><p><strong>Texto</strong> #24213A<br>Lectura</p></div>
-    <div class="sw"><div style="background:#E3F6EC;border-bottom:6px solid #17704A"></div><p><strong>OK</strong> #17704A<br>Hecho / todo bien</p></div>
-    <div class="sw"><div style="background:#FFF2DC;border-bottom:6px solid #8A5100"></div><p><strong>Aviso</strong> #8A5100<br>Pendiente</p></div>
-    <div class="sw"><div style="background:#FDE7EA;border-bottom:6px solid #C2374A"></div><p><strong>Alerta</strong> #C2374A<br>Cambio importante</p></div>
+  <h3>Logo</h3>
+  <div class="dos" style="grid-template-columns:1fr 3fr;align-items:center">
+    <img src="../marca/logo-guardia-transparente.png" alt="Logo de Guardia" style="width:100%;max-width:95px">
+    <p>Una <strong>"G" con una cruz adentro y una persona a su lado</strong>. La G es la familia que rodea y contiene; la cruz, la salud (remedios y turnos); la persona unida al arco es quien se cuida, que nunca queda sola aunque la familia esté lejos. El degradado azul es <em>solo del logo</em>: la interfaz usa colores planos.</p>
   </div>
-  <p><strong>Por qué:</strong> el violeta se asocia con cuidado y calma, y se diferencia de los azules/verdes típicos de lo médico (psicología del color). Usamos un solo color fuerte para lo que se puede tocar, así el ojo lo encuentra rápido. Los estados usan un semáforo suave (verde, ámbar, rojo) porque es un código que todos ya conocen, y además siempre van con texto ("Hecha", "Pendiente") para no depender solo del color. Revisamos el contraste según WCAG: texto sobre fondo 14.8:1, blanco sobre violeta 5.7:1, y todas las etiquetas de estado superan 4.5:1.</p>
+
+  <h3>Paleta cromática (sale del logo)</h3>
+  <div class="swatches">
+    <div class="sw"><div style="background:#0172BF"></div><p><strong>Azul · cuidado</strong> #0172BF<br>Solo lo que se toca</p></div>
+    <div class="sw"><div style="background:#031D4C"></div><p><strong>Marino · responsabilidad</strong> #031D4C<br>Títulos</p></div>
+    <div class="sw"><div style="background:#E6F2FC"></div><p><strong>Celeste · contención</strong> #E6F2FC<br>Fondos de íconos, selección</p></div>
+    <div class="sw"><div style="background:#F4F7FB"></div><p><strong>Fondo · calma</strong> #F4F7FB<br>Base clara</p></div>
+    <div class="sw"><div style="background:#0E1F40"></div><p><strong>Texto · claridad</strong> #0E1F40<br>Lectura (15.4:1)</p></div>
+    <div class="sw"><div style="background:#E3F6EC;border-bottom:6px solid #17704A"></div><p><strong>Verde · tranquilidad</strong> #17704A<br>Tomada</p></div>
+    <div class="sw"><div style="background:#FFF2DC;border-bottom:6px solid #8A5100"></div><p><strong>Ámbar · atención</strong> #8A5100<br>Pendiente</p></div>
+    <div class="sw"><div style="background:#FDE7EA;border-bottom:6px solid #C2374A"></div><p><strong>Rojo · alerta real</strong> #C2374A<br>Atrasada, cambio de medicación</p></div>
+  </div>
+  <p><strong>Por qué:</strong> todos los colores salen del logo, así marca e interfaz son una sola cosa. El azul transmite calma y confianza, y es el <strong>único color fuerte</strong>: se usa solo para lo que se toca, así el ojo lo encuentra rápido (Von Restorff). Los estados usan un semáforo suave que todos conocen, siempre con su palabra ("Tomada", "Pendiente", "Atrasada"), para no depender solo del color (WCAG 1.4.1). El rojo es <strong>solo</strong> para alertas reales: si se usa poco, cuando aparece se nota. Contrastes: texto 15.4:1, blanco sobre azul 5.05:1, todas las etiquetas por encima de 4.5:1.</p>
 
   <div class="dos">
     <div>
-      <h3>Tipografía</h3>
+      <h3>Tipografía: Atkinson Hyperlegible</h3>
       <div class="tipo-esc">
-        <p style="font-size:22pt;font-weight:700;line-height:1.1">Título 2.2rem</p>
-        <p style="font-size:15pt;font-weight:700">Subtítulo 1.45rem</p>
-        <p style="font-size:12pt;font-weight:600">Título de tarjeta 1.1rem</p>
+        <p style="font-size:20pt;font-weight:700;line-height:1.1">Título 2.1rem</p>
+        <p style="font-size:14pt;font-weight:700">Subtítulo 1.3rem</p>
+        <p style="font-size:12pt;font-weight:700">Remedio 1.1rem</p>
         <p style="font-size:10.5pt">Texto 1rem (17px)</p>
         <p style="font-size:8.5pt" class="suave">Detalle 0.85rem</p>
       </div>
-      <p>Una sola familia sans-serif del sistema (Segoe UI / Roboto): se lee bien en pantalla, carga al toque y no depende de internet. La base es 17px, un poco más grande de lo normal, pensando en usuarios mayores o con poca luz. Todo se mide en <em>rem</em>, así si se cambia la base escala todo junto.</p>
+      <p>La diseñó el Braille Institute para <strong>personas con baja visión</strong>: cada letra está hecha para no confundirse con otra (I, l y 1). Encaja con el usuario: familias que cuidan a personas mayores, y a veces son mayores también. Base de 17px, todo en <em>rem</em>: con A+ escala todo junto.</p>
+      <h3>Referencias visuales</h3>
+      <p>Apps de bienestar y calendarios familiares: mucho aire, una acción principal bien marcada. Lo que <em>no</em> queremos: el look de hospital (tablas grises, rojo por todos lados).</p>
     </div>
     <div>
       <h3>Grilla</h3>
@@ -147,10 +197,11 @@
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="grilla-demo">
+        <span class="b" style="grid-column:span 7"></span><span class="b" style="grid-column:span 5"></span>
         <span class="b" style="grid-column:span 8"></span><span class="b" style="grid-column:span 4"></span>
-        <span class="b" style="grid-column:span 4"></span><span class="b" style="grid-column:span 4"></span><span class="b" style="grid-column:span 4"></span>
+        <span class="b" style="grid-column:span 12"></span>
       </div>
-      <p>Grilla de 12 columnas, ancho máximo 1120px y separación de 16 a 24px. En el Panel se agrupa en 4 columnas (acciones) y 3 columnas (estado). En celular pasa a 2 y después a 1 columna.</p>
+      <p>12 columnas, ancho máximo 1120px, espaciado en múltiplos de 4. Inicio usa 7 + 5 (mensaje + día de Marta), Panel 8 + 4 (Ahora y tomas + familia) y Medicación 12 (una sola tarea). En tablet y celular pasa a 1 columna.</p>
 
       <h3>Estilo gráfico e iconografía</h3>
       <div class="iconos">
@@ -160,35 +211,171 @@
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></div>
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg></div>
       </div>
-      <p>Íconos de línea, simples y siempre acompañados de texto. Tarjetas blancas con bordes redondeados (16px) y sombra muy suave: se ven amigables y separan bien cada bloque.</p>
+      <p>Íconos de línea con trazo de 2px y puntas redondeadas (como el logo), siempre con texto. Sin degradados, emojis ni fotos de banco.</p>
     </div>
   </div>
 
-  <h3>Referencias visuales</h3>
-  <p>Nos inspiramos en apps de bienestar y calendarios familiares: mucho aire, tarjetas, colores pastel y una acción principal bien marcada. Lo que <em>no</em> queremos: el look de sistema de hospital (tablas grises, mucho texto, rojo por todos lados).</p>
 </section>
 
-<!-- ================= 3 y 4. STORYBOARD + WIREFRAMES (MATEO) ================= -->
+<!-- ================= 3. STORYBOARD (MATEO) ================= -->
 <section class="pagina">
   <span class="etq mateo">Parte de Mateo</span>
   <h2>3. Storyboard · Recorrido del usuario</h2>
-  <div class="placeholder">
-    <p><strong>Pendiente: lo completa Mateo.</strong></p>
-    <p>Idea de base para que quede coherente con el resto (Mateo puede cambiarla):</p>
-    <ul>
-      <li>Escena 1: Lucía está en el trabajo y se acuerda de la pastilla de la noche de su mamá.</li>
-      <li>Escena 2: abre Guardia (Inicio) y toca "Entrar al panel".</li>
-      <li>Escena 3: en el Panel ve "1 toma pendiente" y toca "Registrar toma".</li>
-      <li>Escena 4: en Medicación de hoy marca la toma como hecha y ve la confirmación.</li>
-      <li>Escena 5: vuelve al Panel y ahora dice "4 de 4". El resto de la familia lo ve.</li>
-    </ul>
+  <p class="suave">Una noche cualquiera de Lucía, la hija que está a cargo esta semana. Miércoles 9 de diciembre: a Marta le falta solo la Atorvastatina de las 21:00.</p>
+
+  <h3>Recorrido entre las 3 pantallas</h3>
+  <svg class="flujo" viewBox="0 0 680 150" role="img" aria-label="Inicio lleva al Panel y a Medicación; el Panel lleva a Medicación">
+    <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#333"/></marker></defs>
+    <g font-family="Segoe UI, Arial" font-size="13" fill="#0E1F40">
+      <rect x="10" y="40" width="150" height="70" rx="12" fill="#F4F4F4" stroke="#6B6B6B" stroke-width="1.5"/>
+      <text x="85" y="70" text-anchor="middle" font-weight="700">1 · Inicio</text>
+      <text x="85" y="90" text-anchor="middle" font-size="11" fill="#4E5B73">¿qué es? ¿cómo está hoy?</text>
+      <rect x="265" y="40" width="150" height="70" rx="12" fill="#F4F4F4" stroke="#6B6B6B" stroke-width="1.5"/>
+      <text x="340" y="70" text-anchor="middle" font-weight="700">2 · Panel</text>
+      <text x="340" y="90" text-anchor="middle" font-size="11" fill="#4E5B73">¿qué falta ahora?</text>
+      <rect x="520" y="40" width="150" height="70" rx="12" fill="#F4F4F4" stroke="#222" stroke-width="2.5"/>
+      <text x="595" y="70" text-anchor="middle" font-weight="700">3 · Medicación</text>
+      <text x="595" y="90" text-anchor="middle" font-size="11" fill="#4E5B73">registrar la toma</text>
+      <path d="M160 75H262" stroke="#333" stroke-width="1.6" marker-end="url(#fl)"/>
+      <text x="211" y="66" text-anchor="middle" font-size="11">Ver el panel</text>
+      <path d="M415 75H517" stroke="#333" stroke-width="1.6" marker-end="url(#fl)"/>
+      <text x="466" y="66" text-anchor="middle" font-size="11">Ver detalle</text>
+      <path d="M85 40V18H595V37" fill="none" stroke="#333" stroke-width="2.4" marker-end="url(#fl)"/>
+      <text x="340" y="13" text-anchor="middle" font-size="11" font-weight="700">Cargar hoy (atajo: la tarea más frecuente)</text>
+      <path d="M595 110V134H340V113" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#fl)"/>
+      <text x="468" y="148" text-anchor="middle" font-size="11">la barra de arriba (o de abajo en celular) vuelve a cualquier pantalla</text>
+    </g>
+  </svg>
+
+  <div class="escenas">
+    <div class="escena">
+      <span class="num">Escena 1 · 19:30</span>
+      <div class="mini"><span class="burbuja">"¿Mamá tomó la de la noche? ¿Le pregunto a Tomy?"</span><i class="d"></i><i class="c"></i></div>
+      <p>Lucía sale del trabajo. No sabe si alguien ya se ocupó de la pastilla de las 21:00.</p>
+      <p class="sentir">Siente: duda, culpa.</p>
+    </div>
+    <div class="escena">
+      <span class="num">Escena 2 · Inicio</span>
+      <div class="mini"><i class="n"></i><i class="t"></i><i class="d"></i><i class="b"></i><i class="c"></i><span class="toque" style="left:62%;top:46px"></span></div>
+      <p>Abre Guardia. Sin buscar ve "3 de 4 tomas registradas" y toca <strong>Ver el panel</strong>.</p>
+      <p class="sentir">Siente: alivio, ya sabe dónde mirar.</p>
+    </div>
+    <div class="escena">
+      <span class="num">Escena 3 · Panel</span>
+      <div class="mini"><i class="n"></i><i class="c"></i><i class="b" style="width:80%;height:20px"></i><i></i><i></i><span class="toque" style="right:8px;bottom:8px"></span></div>
+      <p>"Ahora": Atorvastatina 20 mg, 21:00, <em>Pendiente</em>. Llama a Marta a las 21:05 y la acompaña mientras la toma. Toca <strong>Ver detalle</strong>.</p>
+      <p class="sentir">Siente: control.</p>
+    </div>
+    <div class="escena">
+      <span class="num">Escena 4 · Medicación</span>
+      <div class="mini"><i class="n"></i><i class="t"></i><i></i><i></i><i></i><i class="b" style="margin-left:auto;width:40%"></i><span class="toque" style="right:14px;bottom:4px"></span></div>
+      <p>Toca <strong>Registrar toma</strong>. La fila se pone verde con un tilde y aparece "Atorvastatina registrada · Deshacer".</p>
+      <p class="sentir">Siente: certeza, lo hizo bien.</p>
+    </div>
+    <div class="escena">
+      <span class="num">Escena 5 · 21:10</span>
+      <div class="mini"><i class="n"></i><span class="burbuja">"Marta está bien hoy. Ya tomó todo."</span><i></i><i class="c"></i></div>
+      <p>Tomy abre el Panel desde su casa: 4 de 4. Nadie llama para preguntar y nadie repite la dosis.</p>
+      <p class="sentir">Siente: tranquilidad compartida.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:34%">Decisión del recorrido</th><th>Por qué (marco teórico)</th></tr>
+    <tr><td>Tres pantallas en orden de profundidad: qué es → cómo está → hacer la tarea.</td><td><strong>Divulgación progresiva:</strong> cada pantalla muestra solo lo que hace falta en ese paso; el detalle aparece cuando se lo pide.</td></tr>
+    <tr><td>"Cargar hoy" en Inicio salta directo a Medicación.</td><td><strong>Nielsen 7, flexibilidad y eficiencia:</strong> el atajo es para quien ya conoce la app; el camino largo (Panel) es para quien quiere entender primero.</td></tr>
+    <tr><td>La escena 5 pasa en otro celular.</td><td>Es la propuesta de valor: el registro de uno <strong>lo ve toda la familia</strong>. En el prototipo se prueba con dos pestañas (ver Arquitectura, patrón Observer).</td></tr>
+  </table>
+</section>
+
+<!-- ================= 4. WIREFRAMES (MATEO) ================= -->
+<section class="pagina">
+  <span class="etq mateo">Parte de Mateo</span>
+  <h2>4. Wireframes</h2>
+  <p class="suave">En grises, para discutir estructura antes que estética. Las bandas verticales del fondo son la grilla de 12 columnas (ancho máx. 1120 px) que comparten las 3 pantallas.</p>
+  <div class="leyenda">
+    <span><b style="background:#6B6B6B"></b>Navegación</span>
+    <span><b style="background:#E6E6E6"></b>Contenido</span>
+    <span><b style="background:#fff;border:2px solid #222"></b>Acción principal (una por pantalla)</span>
+    <span><b style="background:#fff;border:1.5px solid #9A9A9A"></b>Acción secundaria</span>
   </div>
 
-  <h2 style="margin-top:24px">4. Wireframes</h2>
-  <div class="placeholder">
-    <p><strong>Pendiente: lo completa Mateo.</strong> Wireframes en grises de las 3 pantallas (Inicio, Panel y Medicación de hoy), separando contenido, navegación y acciones.</p>
-    <p>Para el wireframe del Panel, tomar la estructura de la pantalla ya armada: barra superior → saludo con estado general → 4 acciones rápidas → 5 tarjetas de estado (Medicación ocupa 2 columnas).</p>
+  <h3>Pantalla 1 · Inicio</h3>
+  <div class="wf">
+    <div class="s12 nav"><span>GUARDIA</span><span>Inicio · Panel · Medicación</span><span>☼/☾</span></div>
+    <div class="s7 cont" style="background:none"><span class="n">1</span>
+      <div class="tx" style="width:35%"></div><div class="h1"></div><div class="h1" style="width:80%"></div>
+      <div class="tx"></div><div class="tx" style="width:70%"></div>
+      <div><span class="acc">Cargar hoy</span> <span class="acc link">Ver el panel →</span><span class="n" style="position:static;display:inline-grid;margin-left:4px">2</span></div>
+    </div>
+    <div class="s5 cont"><span class="n">3</span><div class="h2"></div>
+      <div class="fila"><span>07:00</span><span class="nodo"></span><div class="tx"></div><span class="chip">Tomada</span></div>
+      <div class="fila"><span>13:00</span><span class="nodo"></span><div class="tx"></div><span class="chip">Tomada</span></div>
+      <div class="ahora">ahora · 19:40</div>
+      <div class="fila"><span>21:00</span><span class="nodo"></span><div class="tx"></div><span class="chip">Pendiente</span></div>
+    </div>
+    <div class="s4 cont"><span class="n">4</span><b>01</b><div class="tx"></div></div><div class="s4 cont"><b>02</b><div class="tx"></div></div><div class="s4 cont"><b>03</b><div class="tx"></div></div>
   </div>
+  <ol class="notas">
+    <li>Propuesta de valor en 7 columnas: para quién es, qué resuelve y para qué, en una frase.</li>
+    <li>Una sola acción principal; la segunda es un link para que no compitan (Hick).</li>
+    <li>El día real de Marta en 5 columnas: muestra el producto en vez de describirlo.</li>
+    <li>"Cómo funciona" en 3 pasos de 4 columnas, sin íconos decorativos.</li>
+  </ol>
+
+  <h3>Pantalla 2 · Panel (de Tomy; estructura para que las 3 compartan la misma base)</h3>
+  <div class="wf">
+    <div class="s12 nav"><span>GUARDIA</span><span>Inicio · Panel · Medicación</span><span>☼/☾</span></div>
+    <div class="s12 cont" style="background:none"><span class="n">1</span><div class="tx" style="width:18%"></div><div class="h1" style="width:30%"></div><div class="tx" style="width:45%"></div></div>
+    <div class="s12" style="display:flex;gap:6px"><span class="n">2</span><span class="acc sec">Anotar visita</span><span class="acc sec">Agendar turno</span><span class="acc sec">Avisar a la familia</span></div>
+    <div class="s8 cont"><span class="n">3</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #222;border-radius:6px;padding:6px"><div style="flex:1"><div class="tx" style="width:25%"></div><div class="h1" style="width:60%;margin-top:4px"></div></div><span class="acc">Registrar toma</span></div>
+      <div class="h2"></div>
+      <div class="fila"><span>07:00</span><span class="nodo"></span><div class="tx"></div><span class="chip">Tomada</span></div>
+      <div class="fila"><span>21:00</span><span class="nodo"></span><div class="tx"></div><span class="chip">Pendiente</span></div>
+    </div>
+    <div class="s4 cont"><span class="n">4</span><div class="h2"></div><div class="tx"></div><div class="tx"></div><div class="tx"></div><div class="tx"></div><div class="tx" style="width:60%"></div></div>
+  </div>
+  <ol class="notas">
+    <li>Saludo y una frase de estado: lo primero que se lee es cómo está Marta.</li>
+    <li>Acciones secundarias, livianas.</li>
+    <li>"Ahora": la próxima toma con su botón, la única acción fuerte. Debajo, el día completo.</li>
+    <li>Familia y agenda: quién está a cargo, próximo turno, última visita y cambio de medicación.</li>
+  </ol>
+</section>
+
+<section class="pagina">
+  <h3 style="margin-top:0">Pantalla 3 · Medicación de hoy (la Sección)</h3>
+  <div class="wf">
+    <div class="s12 nav"><span>GUARDIA</span><span>Inicio · Panel · Medicación</span><span>☼/☾</span></div>
+    <div class="s12" style="display:flex;gap:10px;align-items:center"><span class="n">1</span><span class="anillo-wf">3/4</span><div style="flex:1;display:flex;flex-direction:column;gap:4px"><div class="tx" style="width:30%"></div><div class="h1" style="width:45%;height:16px"></div><div class="tx" style="width:25%"></div></div><span class="acc sec">A−</span><span class="acc sec">A+</span><span class="n" style="position:static;display:inline-grid">2</span></div>
+    <div class="s12 cont"><span class="n">3</span>
+      <div class="fila"><b>07:00</b><span class="nodo"></span><div><div class="h2" style="width:30%"></div><div class="tx" style="width:40%;margin-top:3px"></div></div><span class="chip">Tomada · Lucía</span></div>
+      <div class="fila"><b>08:00</b><span class="nodo"></span><div><div class="h2" style="width:30%"></div><div class="tx" style="width:40%;margin-top:3px"></div></div><span class="chip">Tomada · Lucía</span></div>
+      <div class="fila"><b>13:00</b><span class="nodo"></span><div><div class="h2" style="width:30%"></div><div class="tx" style="width:40%;margin-top:3px"></div></div><span class="chip">Tomada · Tomy</span></div>
+      <div class="ahora">ahora · 19:40</div>
+      <div class="fila"><b>21:00</b><span class="nodo"></span><div><div class="h2" style="width:30%"></div><div class="tx" style="width:40%;margin-top:3px"></div><span class="chip" style="display:inline-block;margin-top:3px">Pendiente</span></div><span class="acc">Registrar toma</span><span class="n" style="left:auto;right:-7px">4</span></div>
+    </div>
+    <div class="s12" style="display:flex;justify-content:center"><span class="cont" style="flex-direction:row;gap:10px;background:#222;color:#fff;padding:5px 12px">Atorvastatina registrada a las 21:05 · <u>Deshacer</u></span><span class="n" style="position:static;display:inline-grid;margin-left:4px">5</span></div>
+  </div>
+  <ol class="notas">
+    <li>Progreso del día de un vistazo (3/4) junto al título: el estado antes que la lista.</li>
+    <li>A− / A+: la letra se agranda en toda la app y se recuerda.</li>
+    <li>Cada fila en el orden en que se busca: <strong>hora → remedio → dosis → estado → acción</strong>. La marca "ahora" separa lo hecho de lo que falta.</li>
+    <li>La única acción de la pantalla, solo en las tomas que faltan. En las hechas no hay botón: no se puede registrar dos veces.</li>
+    <li>Aviso de confirmación con Deshacer (y un diálogo si se registra más de 1 h antes de hora).</li>
+  </ol>
+
+  <h3>En celular (las 3 pantallas)</h3>
+  <p>La grilla pasa de 12 a 1 columna. La barra de navegación baja al borde inferior con ícono + texto, en la zona del pulgar; el contenido conserva el mismo orden que en compu, así no hay que aprender dos versiones.</p>
+
+  <h3>Qué sacamos para que no haya distracciones</h3>
+  <table>
+    <tr><th style="width:17%">Pantalla</th><th style="width:40%">Lo que sacamos</th><th>Por qué</th></tr>
+    <tr><td>Las 3</td><td>Menú lateral, buscador, notificaciones con contador, avatar con menú de cuenta, pie con columnas de links.</td><td><strong>Ley de Hick</strong> y <strong>Nielsen 8 (diseño minimalista)</strong>: con 3 destinos alcanza; cada elemento extra compite por la atención.</td></tr>
+    <tr><td>Inicio</td><td>Carrusel, foto de banco de imágenes, testimonios, formulario de registro, segundo botón igual de fuerte.</td><td><strong>Una sola acción principal</strong> (Von Restorff: lo distinto se recuerda). El día real de Marta reemplaza a la foto: muestra el producto funcionando.</td></tr>
+    <tr><td>Panel</td><td>De 4 botones + 5 tarjetas sueltas pasamos a 1 acción fuerte, la línea del día y una lista agrupada.</td><td><strong>Miller y Gestalt (proximidad)</strong>: menos bloques y agrupados por tema.</td></tr>
+    <tr><td>Medicación</td><td>Historial semanal, gráficos de adherencia, campo de texto libre, filtros, menú "más opciones" por fila.</td><td>Es una pantalla de <strong>una tarea</strong>: registrar. Sin texto libre no hay errores de tipeo en un dato de salud (<strong>Nielsen 5, prevención de errores</strong>).</td></tr>
+  </table>
 </section>
 
 <!-- ================= PANTALLA DASHBOARD ================= -->
@@ -197,37 +384,107 @@
   <h2>Pantalla 2 · Dashboard (Panel de Marta)</h2>
   <p class="suave">Objetivo: que en menos de 5 segundos se sepa si está todo bien y qué falta hacer.</p>
   <div class="fila-img">
-    <img class="captura" src="img/dashboard.png" alt="Panel en computadora">
-    <img class="captura" src="img/dash-mobile.png" alt="Panel en celular">
+    <img class="captura alta" src="img/dashboard.png" alt="Panel en computadora" style="max-height:56mm">
+    <img class="captura alta" src="img/dash-mobile.png" alt="Panel en celular" style="max-height:56mm">
   </div>
 
   <h3>Decisiones de diseño y su justificación</h3>
-  <table>
+  <table class="compacta">
     <tr><th style="width:38%">Qué hicimos</th><th>Por qué (marco teórico)</th></tr>
-    <tr><td>Dos grupos: "Acciones rápidas" (4) y "Estado de hoy" (5 bloques).</td><td><strong>Ley de Miller / carga cognitiva:</strong> respetamos el máximo de 5–7 bloques por grupo que pide la consigna, para no saturar la memoria de trabajo.</td></tr>
-    <tr><td>Bloques agrupados con títulos y separación entre grupos.</td><td><strong>Gestalt (proximidad y semejanza):</strong> lo que está junto y se parece se lee como una misma cosa. Las acciones se ven iguales entre sí y distintas de las tarjetas de estado.</td></tr>
-    <tr><td>Acciones arriba, grandes (92px de alto) y juntas.</td><td><strong>Ley de Fitts:</strong> un objetivo grande y cerca se toca más rápido y con menos errores, sobre todo en celular.</td></tr>
-    <tr><td>Solo 4 acciones, y una destacada en violeta ("Registrar toma").</td><td><strong>Ley de Hick:</strong> menos opciones, decisión más rápida. La destacada es la tarea más frecuente (jerarquía visual / figura-fondo).</td></tr>
-    <tr><td>Frase de estado arriba ("Marta está bien hoy") + etiqueta "1 toma pendiente".</td><td><strong>Nielsen, visibilidad del estado del sistema:</strong> lo primero que se lee es cómo está todo.</td></tr>
-    <tr><td>Estados con color + texto (Hecha, Pendiente, 1 nuevo).</td><td><strong>Accesibilidad (WCAG):</strong> el color no es el único indicador. Contraste mayor a 4.5:1.</td></tr>
-    <tr><td>"Medicación" ocupa 2 columnas y va primero; muestra "3 de 4" y una barra de progreso.</td><td><strong>Jerarquía visual y patrón de lectura en Z/F:</strong> lo más importante va arriba a la izquierda y es más grande. El número grande permite lectura rápida.</td></tr>
-    <tr><td>Cada toma dice quién la hizo ("Hecha · Lucía").</td><td><strong>Reconocimiento antes que recuerdo (Nielsen)</strong> y comunicación transparente entre la familia.</td></tr>
-    <tr><td>Los botones que aún no funcionan muestran un aviso ("lo sumamos en la próxima versión").</td><td><strong>Nielsen, visibilidad y feedback:</strong> el usuario nunca toca algo y no pasa nada.</td></tr>
-    <tr><td>Barra de navegación igual en las 3 pantallas, con la actual marcada.</td><td><strong>Consistencia y estándares (Nielsen)</strong>: siempre sabés dónde estás y cómo volver.</td></tr>
-    <tr><td>En celular la grilla pasa de 3 columnas a 1 y la letra se ajusta.</td><td><strong>Diseño responsive / escalas adaptables:</strong> el contexto de uso real es el celular.</td></tr>
+    <tr><td>Saludo + una frase de estado que cambia sola ("Marta está bien hoy. Queda 1 toma para más tarde").</td><td><strong>Nielsen 1, visibilidad del estado:</strong> lo primero que se lee es cómo está todo.</td></tr>
+    <tr><td>Bloque <strong>"Ahora"</strong>: la próxima toma con su botón "Registrar toma", el único botón fuerte de la pantalla.</td><td><strong>Nielsen 7, eficiencia</strong> y <strong>Ley de Hick:</strong> responde "¿qué falta?" y se resuelve ahí mismo, con una sola decisión.</td></tr>
+    <tr><td>"Ahora" con borde ámbar si está pendiente, rojo si está atrasada y verde cuando ya está todo.</td><td><strong>Lectura rápida de estados</strong>; siempre color + palabra (WCAG 1.4.1).</td></tr>
+    <tr><td>Grupos: 3 acciones · 1 próxima acción · 4 tomas · 4 datos de familia.</td><td><strong>Ley de Miller:</strong> respeta el máximo de 5–7 bloques por grupo que pide la consigna.</td></tr>
+    <tr><td>"Familia y agenda" como una lista agrupada (a cargo, turno, visita, cambio de medicación).</td><td><strong>Gestalt, proximidad:</strong> 4 datos relacionados en un solo bloque bajan el ruido frente a 4 tarjetas sueltas.</td></tr>
+    <tr><td>Acciones secundarias (visita, turno, avisar) arriba, con estilo liviano y de 48px de alto.</td><td><strong>Fitts:</strong> controles amplios y cercanos; con menos peso visual para no competir con "Ahora".</td></tr>
+    <tr><td>Línea de tiempo con marcador "Ahora"; cada toma dice quién y a qué hora ("Tomada · Lucía 07:05").</td><td><strong>Reconocimiento antes que recuerdo</strong> y <strong>comunicación transparente</strong>: lo que pasó, quién lo hizo y lo que falta; nadie repite una dosis.</td></tr>
+    <tr><td>Los botones que todavía no funcionan muestran un aviso ("llega en la próxima versión").</td><td><strong>Nielsen 1, feedback:</strong> nunca se toca algo y no pasa nada.</td></tr>
+    <tr><td>Grilla 8 + 4; en celular 1 columna y navegación abajo, en la zona del pulgar.</td><td><strong>Responsive</strong> y <strong>zona del pulgar</strong>: el contexto real de uso es el celular.</td></tr>
   </table>
 </section>
 
-<!-- ================= CIERRE ================= -->
-<section class="pagina" style="margin-top:22px">
-  <h2>Pantallas 1 y 3 · Inicio y Medicación de hoy</h2>
+<!-- ================= PANTALLA 1 · INICIO (MATEO) ================= -->
+<section class="pagina" style="page-break-before:always">
   <span class="etq mateo">Parte de Mateo</span>
-  <div class="placeholder">
-    <p><strong>Pendiente: lo completa Mateo.</strong> Captura de cada pantalla y su tabla de decisiones con marcos teóricos (mismo formato que la del Panel).</p>
+  <h2>Pantalla 1 · Inicio</h2>
+  <p class="suave">Objetivo: que en 5 segundos se entienda qué es Guardia, para quién es y qué tocar.</p>
+  <div class="fila-img mitad">
+    <img class="captura alta" src="img/inicio.png" alt="Inicio en computadora">
+    <img class="captura alta" src="img/inicio-mobile.png" alt="Inicio en celular">
   </div>
+  <h3>Decisiones de diseño y su justificación</h3>
+  <table class="compacta">
+    <tr><th style="width:38%">Qué hicimos</th><th>¿Para qué? (marco teórico)</th></tr>
+    <tr><td>Antetítulo "Para familias que cuidan a distancia" + título "Cuidar a mamá entre todos, aunque nadie viva con ella".</td><td><strong>Propuesta de valor</strong>: dice para quién, qué problema y qué gana, con las palabras del usuario. Es concreta (mamá, entre todos), no un eslogan genérico.</td></tr>
+    <tr><td>Título más grande que en las otras pantallas (hasta 3.1rem); en celular se achica para entrar sin cortes.</td><td><strong>Jerarquía tipográfica</strong>: en la portada la frase de valor es lo primero que se lee. Es la única excepción a la escala, y es a propósito.</td></tr>
+    <tr><td>Un solo botón fuerte, azul, de 60 px de alto: <strong>Cargar hoy</strong>. "Ver el panel" va como link.</td><td><strong>Ley de Hick</strong> (una decisión, no dos), <strong>Fitts</strong> (objetivo grande) y <strong>Von Restorff</strong> (el único elemento azul relleno se destaca). El azul se usa <em>solo</em> para lo que se toca.</td></tr>
+    <tr><td>El texto va en 7 columnas y el día de Marta en 5.</td><td><strong>Patrón de lectura en Z</strong>: arriba a la izquierda el mensaje, a la derecha la prueba, abajo el detalle. Misma grilla de 12 que el Panel y Medicación.</td></tr>
+    <tr><td>Texto e imagen en equilibrio: a la izquierda el mensaje (7 col.), a la derecha la imagen del producto, el día real de Marta (5 col.).</td><td><strong>Integración texto–imagen</strong> que pide la consigna: la imagen no decora, prueba lo que dice el texto. Elegimos el producto en vez de una foto de banco (que no informa y "parece IA").</td></tr>
+    <tr><td>"Hoy con Marta": la misma línea de tiempo del Panel, con datos reales.</td><td><strong>Mostrar en vez de contar</strong> y <strong>consistencia (Nielsen 4)</strong>: el componente que ve acá es el mismo que va a usar; no hay que aprenderlo dos veces.</td></tr>
+    <tr><td>"Cómo funciona" en 3 pasos numerados (01, 02, 03), sin íconos.</td><td><strong>Ley de Miller</strong>: 3 ideas se recuerdan; los números dan orden sin agregar adornos (lista de "no parecer IA" del sistema visual).</td></tr>
+    <tr><td>Navegación arriba con la pantalla actual marcada; en celular, abajo.</td><td><strong>Nielsen 1, visibilidad</strong> ("estoy en Inicio") y <strong>zona del pulgar</strong> (Hoober) para usar con una mano.</td></tr>
+  </table>
+</section>
 
-  <h2 style="margin-top:24px">Prototipo navegable</h2>
-  <p>Está hecho en HTML, CSS y JavaScript, sin librerías. Se abre <code>prototipo/index.html</code> en cualquier navegador y desde ahí se recorren las 3 pantallas. Los estilos (colores, tipografía, botones, tarjetas) están en un solo archivo compartido, <code>css/styles.css</code>, así las 3 pantallas mantienen la misma identidad.</p>
+<!-- ================= PANTALLA 3 · MEDICACIÓN DE HOY (MATEO) ================= -->
+<section class="pagina">
+  <span class="etq mateo">Parte de Mateo</span>
+  <h2>Pantalla 3 · Sección "Medicación de hoy"</h2>
+  <p class="suave">Una sola tarea: registrar que Marta tomó un remedio, sin equivocarse y con letra grande.</p>
+  <div class="fila-img mitad">
+    <img class="captura alta" src="img/seccion.png" alt="Medicación de hoy en computadora">
+    <img class="captura alta" src="img/seccion-mobile.png" alt="Medicación de hoy en celular">
+  </div>
+  <h3>Jerarquía tipográfica (base 17 px, todo en rem)</h3>
+  <table>
+    <tr><th>Nivel</th><th>Tamaño</th><th>Ejemplo</th><th>Por qué ese tamaño</th></tr>
+    <tr><td>Título</td><td>2.1rem · 36 px · 700</td><td>Medicación de hoy</td><td>Uno por pantalla: confirma dónde estás.</td></tr>
+    <tr><td>Hora de la toma</td><td>1.25rem · 21 px · 700</td><td>21:00</td><td>Es lo primero que se busca; números tabulares para que las horas se alineen.</td></tr>
+    <tr><td>Remedio</td><td>1.1rem · 19 px · 700</td><td>Atorvastatina</td><td>El nombre no se puede leer mal (Atkinson Hyperlegible distingue I, l y 1).</td></tr>
+    <tr><td>Dosis y momento</td><td>0.95rem · 16 px</td><td>20 mg · Antes de dormir</td><td>Secundario pero legible: nunca menos de 16 px en un dato de salud.</td></tr>
+    <tr><td>Estado</td><td>0.85rem · 700 · color + palabra</td><td>Pendiente</td><td>Etiqueta corta; el color nunca va solo (WCAG 1.4.1).</td></tr>
+  </table>
+  <p>Con <strong>A+</strong> toda la escala sube 15 % o 30 % a la vez y la proporción entre niveles se mantiene.</p>
+  <h3 style="page-break-before:always">Decisiones de diseño y su justificación</h3>
+  <table>
+    <tr><th style="width:38%">Qué hicimos</th><th>¿Para qué? (marco teórico)</th></tr>
+    <tr><td>Orden de cada fila: hora → remedio → dosis → estado → acción.</td><td><strong>Modelo mental</strong> de quien cuida: primero "¿cuál es la de ahora?", después "¿qué es?" y por último "lo marco". Lectura en F, de izquierda a derecha.</td></tr>
+    <tr><td>Botón "Registrar toma" solo en las tomas que faltan, de 52 px de alto y a todo el ancho en celular.</td><td><strong>Fitts</strong> y <strong>prevención de errores (Nielsen 5)</strong>: no hay forma de registrar dos veces la misma toma.</td></tr>
+    <tr><td>Al registrar: la fila se pone verde, se dibuja un tilde, avanza el anillo y aparece un aviso con "Deshacer".</td><td><strong>Norman, retroalimentación</strong> inmediata y <strong>Nielsen 3, control y libertad</strong>: equivocarse no cuesta nada.</td></tr>
+    <tr><td>Si se registra más de 1 h antes de la hora, pide confirmar ("Todavía no" / "Sí, ya la tomó").</td><td><strong>Fricción intencional</strong>: en salud una toma mal cargada puede hacer que nadie se la dé. Solo frena el caso raro, no el normal.</td></tr>
+    <tr><td>Marca "ahora" entre lo hecho y lo que falta; una toma pasa a <em>Atrasada</em> (rojo) 30 min después de su hora.</td><td><strong>Nielsen 1, visibilidad del estado</strong>. El rojo se reserva para alertas reales, así cuando aparece se nota (sistema visual).</td></tr>
+    <tr><td>Anillo "3/4" al lado del título.</td><td><strong>Gestalt, cierre</strong>: el círculo incompleto pide completarse; el número acompaña al color para quien no lo distingue.</td></tr>
+    <tr><td>Cada toma dice quién la registró y a qué hora; el aviso dice qué se hizo ("Atorvastatina registrada a las 21:05").</td><td><strong>Comunicación transparente</strong>: la familia sabe qué pasó, quién y cuándo, sin preguntar por WhatsApp.</td></tr>
+    <tr><td>Sin texto libre, sin filtros, sin historial en esta pantalla.</td><td><strong>Nielsen 8, minimalismo</strong>: es una pantalla de una sola tarea.</td></tr>
+  </table>
+</section>
+
+<!-- ================= ARQUITECTURA Y PATRONES (MATEO) ================= -->
+<section class="pagina">
+  <span class="etq mateo">Parte de Mateo</span>
+  <h2>Arquitectura del prototipo y patrones de diseño</h2>
+  <p class="suave">HTML, CSS y JavaScript sin librerías, en <code>prototipo/js/app.js</code>. Se abre con doble clic; por eso es un solo archivo de JS (los módulos de JavaScript no cargan desde <code>file://</code>).</p>
+  <h3>Capas (MVC)</h3>
+  <div class="capas">
+    <div class="capa"><strong>Modelo</strong>Los 4 remedios, las reglas de estado y lo registrado. No sabe nada del HTML.</div>
+    <div class="capa"><strong>Vista</strong>Dibuja la línea de tiempo, el anillo, "Ahora" y el resumen. Solo lee el modelo.</div>
+    <div class="capa"><strong>Controlador</strong>Escucha los toques (registrar, deshacer, hora de la demo) y le pide los cambios al modelo.</div>
+  </div>
+  <p>Una toma registrada recorre: <strong>botón → controlador (Command) → modelo → repositorio (memoria) → aviso a los suscriptores (Observer) → la vista se redibuja</strong> en esta pestaña y en las otras abiertas.</p>
+  <h3>Patrones aplicados</h3>
+  <table class="compacta">
+    <tr><th style="width:15%">Patrón</th><th style="width:30%">Dónde</th><th>¿Para qué?</th></tr>
+    <tr><td><strong>MVC</strong></td><td>Secciones Modelo, Vista y Controlador de <code>app.js</code>.</td><td>Separar las reglas (cuándo una toma está atrasada) de cómo se ve. Se puede rediseñar una pantalla sin tocar las reglas, y al revés.</td></tr>
+    <tr><td><strong>Repository</strong></td><td><code>repositorio</code>: <code>leer</code>, <code>guardar</code>, <code>borrar</code>.</td><td>Es el único lugar que sabe dónde se guardan los datos (hoy, el navegador). Para pasar a un servidor compartido se cambia solo este objeto.</td></tr>
+    <tr><td><strong>State</strong></td><td><code>ESTADOS</code>: tomada, pendiente, atrasada.</td><td>Cada estado sabe su color, su texto y qué acción ofrece (registrar o deshacer). Sumar un estado ("salteada") es agregar una entrada, sin cadenas de <code>if</code> en la vista.</td></tr>
+    <tr><td><strong>Observer</strong></td><td><code>modelo.suscribir</code> / <code>notificar</code>, y el evento <code>storage</code> del navegador.</td><td>Cuando cambia el modelo, todas las vistas se actualizan solas. Entre pestañas es la escena 5 del storyboard: <strong>lo que registra uno lo ve toda la familia</strong>.</td></tr>
+    <tr><td><strong>Command</strong></td><td><code>comandoRegistrarToma(id)</code> con <code>ejecutar()</code> y <code>deshacer()</code>.</td><td>La acción del usuario es un objeto: "Deshacer" (en el aviso o en la fila) es llamar a su <code>deshacer()</code>. Es la base para un historial de quién hizo qué.</td></tr>
+    <tr><td><strong>Singleton</strong></td><td><code>modelo</code>: un solo objeto para toda la app.</td><td>Una sola fuente de verdad: Inicio, Panel y Medicación nunca pueden mostrar datos distintos.</td></tr>
+    <tr><td><strong>Delegación de eventos</strong></td><td>Un solo <code>click</code> en el documento para todos los botones de las tomas.</td><td>Los botones se redibujan a cada cambio; un único escuchador evita tener que volver a conectarlos.</td></tr>
+  </table>
+  <p>El sistema de diseño también es arquitectura: colores, tamaños y espacios son <strong>variables de <code>css/styles.css</code></strong> (tokens, con valor claro y oscuro) que comparten las 3 pantallas.</p>
+  <h2 style="margin-top:12px">Prototipo navegable</h2>
+  <p>Abrir <code>prototipo/index.html</code> en Chrome o Edge. En el pie, "Demo · hora" pasa a las 21:45 (toma atrasada) y "Reiniciar demo" vuelve al principio. Para ver el Observer, abrir el Panel en dos pestañas y registrar en una.</p>
 </section>
 
 </body>
