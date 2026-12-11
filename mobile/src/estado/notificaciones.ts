@@ -32,16 +32,19 @@ export async function prepararNotificaciones() {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
   });
+  // Cada paso por separado: si uno falla (p. ej. en Expo Go), los otros siguen.
   if (Platform.OS === 'android') {
-    // eslint-disable-next-line import/namespace -- el enum existe (tsc lo ve); el plugin de lint no lo encuentra.
-    await Notifications.setNotificationChannelAsync(CANAL, { name: 'Medicación y turnos', importance: Notifications.AndroidImportance.HIGH, vibrationPattern: [0, 300, 200, 300] });
+    // 6 = AndroidImportance.HIGH. El enum no se exporta en el índice del paquete: en ejecución vale undefined
+    // y Android rechaza el canal (lo encontró la prueba en el emulador).
+    await Notifications.setNotificationChannelAsync(CANAL, { name: 'Medicación y turnos', importance: 6 as Notifications.NotificationChannelInput['importance'], vibrationPattern: [0, 300, 200, 300] })
+      .catch(() => {});
   }
   await Notifications.setNotificationCategoryAsync(CATEGORIA_TOMA, [
     { identifier: 'marcar', buttonTitle: 'Marcar como administrado', options: { opensAppToForeground: false } },
     { identifier: 'posponer', buttonTitle: 'Posponer 10 min', options: { opensAppToForeground: false } },
-  ]);
+  ]).catch(() => {});
   const sub = Notifications.addNotificationResponseReceivedListener((r) => responder(r));
-  const ultima = await Notifications.getLastNotificationResponseAsync();
+  const ultima = await Notifications.getLastNotificationResponseAsync().catch(() => null);
   if (ultima) responder(ultima);
   return () => sub.remove();
 }

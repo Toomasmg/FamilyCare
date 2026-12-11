@@ -42,6 +42,8 @@ En el inicio de sesión, **«Ver la app de ejemplo»** carga la familia de Marta
 
 En **Crear cuenta** se puede crear un grupo nuevo (arranca vacío, con su código) o unirse con el código `MARTA-4821` al grupo de ejemplo. Otro código da el error «No encontramos un grupo con ese código».
 
+**Recordatorios:** en Expo Go llegan, pero sin los botones Marcar y Posponer, y Expo Go se cierra al tocarlos. Para probarlos hay que compilar la app (`npx expo run:android`, con el JDK 17 y el SDK de Android). En Windows, compilar desde una carpeta de ruta corta (por ejemplo, una copia en `C:\f`), porque si no, los archivos intermedios de C++ pasan los 260 caracteres y Gradle falla.
+
 ```bash
 npm test              # pruebas del dominio (estados, comandos, semana, agenda)
 npm run typecheck     # TypeScript
