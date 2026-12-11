@@ -52,11 +52,12 @@ export default function Raiz() {
     if (listo) reprogramar(estado);
   }, [listo, estado]);
 
+  // La intro de la marca no necesita ni las tipografías ni los datos: se muestra de inmediato y la
+  // pantalla de carga espera a los datos recién al pasar a la siguiente.
   useEffect(() => {
-    if (fuentes && listo) SplashScreen.hideAsync();
-  }, [fuentes, listo]);
+    SplashScreen.hideAsync();
+  }, []);
 
-  if (!fuentes || !listo) return null;
   return (
     <ProveedorTema>
       <ProveedorHojas>

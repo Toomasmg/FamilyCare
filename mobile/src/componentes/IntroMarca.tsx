@@ -35,8 +35,10 @@ const SUAVE = Easing.bezier(0.2, 0.8, 0.2, 1);
 const LATIDO = Easing.bezier(0.3, 0, 0.3, 1);
 const SALTO = Easing.bezier(0.2, 0.9, 0.25, 1.25);
 
+// Toda la intro corre al 65 % de la duración del prototipo: mismo movimiento, llega antes a Inicio.
+const K = 0.65;
 const tiempo = (a: number, ms: number, espera: number, e: ReturnType<typeof Easing.bezier>) =>
-  withDelay(espera, withTiming(a, { duration: ms, easing: e }));
+  withDelay(espera * K, withTiming(a, { duration: ms * K, easing: e }));
 
 // Matriz de un grupo: escala (sx, sy) alrededor de (cx, cy) y luego desplazamiento (tx, ty).
 const matriz = (sx: number, sy: number, cx: number, cy: number, tx: number, ty: number) => {
@@ -82,17 +84,17 @@ export function IntroMarca({ ancho = 300, quieto = false, alTerminar }: { ancho?
     brazo.value = tiempo(0, 600, 1350, Easing.bezier(0.3, 0.1, 0.2, 1));
     abre.value = tiempo(1, 1105, 745, Easing.bezier(0.65, 0, 0.2, 1));
     halo.value = tiempo(1, 2600, 300, Easing.bezier(0.2, 0.7, 0.2, 1));
-    latido.value = withDelay(1850, withSequence(
-      withTiming(1.085, { duration: 198, easing: LATIDO }),
-      withTiming(0.975, { duration: 180, easing: LATIDO }),
-      withTiming(1.035, { duration: 180, easing: LATIDO }),
-      withTiming(1, { duration: 342, easing: LATIDO }),
+    latido.value = withDelay(1850 * K, withSequence(
+      withTiming(1.085, { duration: 198 * K, easing: LATIDO }),
+      withTiming(0.975, { duration: 180 * K, easing: LATIDO }),
+      withTiming(1.035, { duration: 180 * K, easing: LATIDO }),
+      withTiming(1, { duration: 342 * K, easing: LATIDO }),
     ));
     eco.value = tiempo(1, 1100, 2020, Easing.bezier(0.15, 0.6, 0.3, 1));
     luz.value = tiempo(1, 950, 2550, Easing.bezier(0.45, 0, 0.25, 1));
     letras.forEach((l, i) => { l.value = tiempo(1, 620, 2050 + i * 55, SALTO); });
     lema.value = tiempo(1, 800, 2750, SUAVE);
-    const t = setTimeout(() => alTerminar?.(), 3750);
+    const t = setTimeout(() => alTerminar?.(), 3750 * K);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

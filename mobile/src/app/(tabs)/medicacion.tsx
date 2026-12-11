@@ -47,7 +47,7 @@ export default function Medicacion() {
               <Icono nombre="volver" color={c.azulTexto} tam={20} grosor={2} />
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel="Volver a hoy" onPress={() => setDia(hoy)} style={{ flex: 1, minHeight: 44, justifyContent: 'center' }}>
-              <T style={{ fontFamily: FUENTE.titulo, fontSize: 14, color: c.titulo, textAlign: 'center' }} numberOfLines={1}>
+              <T style={{ fontFamily: FUENTE.titulo, fontSize: 14, color: c.titulo, textAlign: 'center' }} numberOfLines={2}>
                 {DIAS[d.getDay()]} {d.getDate()} de {MESES[d.getMonth()]} de {d.getFullYear()}
               </T>
             </Pressable>
@@ -100,7 +100,7 @@ export default function Medicacion() {
               const texto = t.estado.texto({ e, fecha: dia, hoy, med: t.med });
               return (
                 <View key={t.med.id} style={{ flexDirection: 'row', gap: 10 }}>
-                  <T numberOfLines={1} style={[estilos.hora, { color: c.titulo }]}>{t.med.hora}</T>
+                  <T numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[estilos.hora, { color: c.titulo }]}>{t.med.hora}</T>
                   <View style={estilos.riel}>
                     <View style={[estilos.rielLinea, { backgroundColor: c.borde }]} />
                     <View style={[
@@ -151,7 +151,7 @@ const estilos = StyleSheet.create({
   puntoDia: { width: 6, height: 6, borderRadius: 3 },
   resumen: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8, paddingTop: 9, paddingHorizontal: 4, borderTopWidth: 1 },
   segmento: { flex: 1, height: 7, borderRadius: 4 },
-  hora: { width: 50, paddingTop: 15, textAlign: 'right', fontFamily: FUENTE.titulo, fontSize: 15 },
+  hora: { width: 56, paddingTop: 15, textAlign: 'right', fontFamily: FUENTE.titulo, fontSize: 15 },
   riel: { width: 26, alignItems: 'center' },
   rielLinea: { position: 'absolute', top: 0, bottom: 0, width: 2 },
   nodo: { marginTop: 13, width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },

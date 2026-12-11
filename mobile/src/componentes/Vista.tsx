@@ -1,10 +1,19 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import type { BottomTabBarProps } from 'expo-router/tabs';
+import { BarraInferior } from './BarraInferior';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useCuidado } from '../estado/almacen';
 import { useTema } from '../tema/tema';
 import { T } from './base';
 import { Icono } from './Icono';
+
+// Las pantallas internas también llevan la barra inferior: ninguna sección queda marcada y tocar una vuelve a ella.
+const SECCIONES_BARRA = {
+  index: -1,
+  routes: ['inicio', 'medicacion', 'agenda', 'familia'].map((n) => ({ key: n, name: n })),
+} as unknown as BottomTabBarProps['state'];
 
 type Props = {
   titulo: string;
@@ -19,6 +28,7 @@ type Props = {
 export function Vista({ titulo, children, accion, volverA = '/inicio' }: Props) {
   const { c } = useTema();
   const { top, bottom } = useSafeAreaInsets();
+  const { sesion } = useCuidado();
   const volver = () => (router.canGoBack() ? router.back() : router.replace(volverA as never));
   return (
     <View style={{ flex: 1, backgroundColor: c.fondo }}>
@@ -28,10 +38,12 @@ export function Vista({ titulo, children, accion, volverA = '/inicio' }: Props) 
         </Pressable>
         <T v="titulo" accessibilityRole="header" style={{ flex: 1, fontSize: 22 }} numberOfLines={1}>{titulo}</T>
         {accion}
+        <Image source={require('../../assets/simbolo.png')} style={estilos.simbolo} accessibilityLabel="Familycare" />
       </View>
-      <ScrollView contentContainerStyle={[estilos.cuerpo, { paddingBottom: Math.max(bottom, 16) + 24 }]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[estilos.cuerpo, { paddingBottom: sesion ? 24 : Math.max(bottom, 16) + 24 }]} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
+      {sesion ? <BarraInferior state={SECCIONES_BARRA} navigateToTab={(k: string) => router.navigate(('/' + k) as never)} /> : null}
     </View>
   );
 }
@@ -62,6 +74,7 @@ export function Vacio({ icono, titulo, texto, children }: { icono: Parameters<ty
 }
 
 const estilos = StyleSheet.create({
+  simbolo: { width: 34, height: 32, resizeMode: 'contain' },
   cabecera: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingBottom: 6 },
   volver: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   cuerpo: { paddingHorizontal: 16, paddingTop: 8, gap: 12 },

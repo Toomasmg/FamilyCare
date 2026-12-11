@@ -28,7 +28,7 @@ export default function Signos() {
       <View style={estilos.tiles}>
         {ultimosSignos(e).map((u) => (
           <View key={u.clave} style={[estilos.tile, { backgroundColor: c.superficie, borderColor: c.borde }]} accessible accessibilityLabel={u.rotulo + ': ' + u.valor + ' ' + u.unidad + '. ' + cuando(u.cuando)}>
-            <T v="chico" color={c.textoSuave}>{u.rotulo}</T>
+            <T v="chico" color={c.textoSuave} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{u.rotulo}</T>
             <T style={{ fontFamily: FUENTE.titulo, fontSize: 24, color: c.titulo, marginTop: 2 }} adjustsFontSizeToFit numberOfLines={1}>{u.valor}</T>
             <T v="chico" color={c.textoSuave}>{u.unidad}</T>
             <T v="suave" style={{ fontSize: 12, marginTop: 4 }}>{cuando(u.cuando)}</T>

@@ -3,7 +3,7 @@
 // movimiento» esté activo: es breve (≈ 3,7 s), no parpadea y no tiene desplazamientos bruscos.
 
 import { router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import { IntroMarca } from '../componentes/IntroMarca';
 import { useCuidado } from '../estado/almacen';
@@ -11,17 +11,21 @@ import { useCuidado } from '../estado/almacen';
 const FONDO = '#F5F4F0';
 
 export default function Carga() {
-  const { sesion } = useCuidado();
+  const { sesion, listo } = useCuidado();
+  const [terminada, setTerminada] = useState(false);
   const [salida] = useState(() => new Animated.Value(1));
   const fuera = useRef(false);
 
   const seguir = () => {
     if (fuera.current) return;
     fuera.current = true;
-    Animated.timing(salida, { toValue: 0, duration: 360, useNativeDriver: true }).start(() => {
-      router.replace(sesion ? '/inicio' : '/ingreso');
-    });
+    Animated.timing(salida, { toValue: 0, duration: 240, useNativeDriver: true }).start(() => setTerminada(true));
   };
+
+  // Se pasa a la pantalla siguiente cuando terminó la intro y ya están los datos guardados.
+  useEffect(() => {
+    if (terminada && listo) router.replace(sesion ? '/inicio' : '/ingreso');
+  }, [terminada, listo, sesion]);
 
   return (
     <Pressable onPress={seguir} accessibilityRole="button" accessibilityLabel="Familycare, cuidado y bienestar. Toque para continuar" style={estilos.fondo}>

@@ -21,7 +21,7 @@ const SECCIONES: Record<string, [string, NombreIcono]> = {
 
 export const ALTO_BARRA = 68;
 
-export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
+export function BarraInferior({ state, navigateToTab }: Pick<BottomTabBarProps, 'state' | 'navigateToTab'>) {
   const { c, oscuro } = useTema();
   const hojas = useHojas();
   const abajo = useSafeAreaInsets().bottom;

@@ -27,7 +27,7 @@ function Anillo({ valor }: { valor: number }) {
         <Circle cx={43} cy={43} r={r} stroke={c.ok} strokeWidth={9} fill="none" strokeLinecap="round"
           strokeDasharray={`${(largo * valor) / 100} ${largo}`} transform="rotate(-90 43 43)" />
       </Svg>
-      <T style={{ fontFamily: FUENTE.titulo, fontSize: 20, color: c.titulo }}>{valor} %</T>
+      <T numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.1} style={{ fontFamily: FUENTE.titulo, fontSize: 20, color: c.titulo, maxWidth: 58, textAlign: 'center' }}>{valor} %</T>
     </View>
   );
 }
