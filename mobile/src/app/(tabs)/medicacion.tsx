@@ -63,7 +63,7 @@ export default function Medicacion() {
                 <Pressable
                   key={s.fecha}
                   accessibilityRole="button"
-                  accessibilityState={{ selected: sel }}
+                  aria-selected={sel}
                   accessibilityLabel={DIAS[x.getDay()] + ' ' + x.getDate() + (s.fecha === hoy ? ', hoy' : '')}
                   onPress={() => setDia(s.fecha)}
                   style={[estilos.dia, { borderColor: s.fecha === hoy && !sel ? c.azul : 'transparent', backgroundColor: sel ? c.azul : 'transparent' }]}

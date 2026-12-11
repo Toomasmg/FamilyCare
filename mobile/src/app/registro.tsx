@@ -91,7 +91,7 @@ export default function Registro() {
             keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" error={e1.correo} mostrarError={intento} />
           <Campo rotulo="Contraseña" icono="candado" valor={d.clave} onCambio={cambiar('clave')} placeholder="Al menos 8 caracteres" clave
             autoComplete="new-password" textContentType="newPassword" error={e1.clave} mostrarError={intento} />
-          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: acepta }} onPress={() => setAcepta(!acepta)} style={estilos.acepta}>
+          <Pressable accessibilityRole="checkbox" aria-checked={acepta} onPress={() => setAcepta(!acepta)} style={estilos.acepta}>
             <View style={[estilos.tilde, { borderColor: !acepta && intento ? c.alerta : c.campo, backgroundColor: acepta ? c.azul : c.superficie }]}>
               {acepta ? <Icono nombre="check" color={c.sobreAzul} tam={16} grosor={3} /> : null}
             </View>
@@ -107,7 +107,7 @@ export default function Registro() {
           {([[false, 'Crear grupo familiar', 'Si va a organizar la medicación de su familiar', 'familia'], [true, 'Unirme con un código', 'Si ya tiene un código de un familiar', 'invitar']] as [boolean, string, string, NombreIcono][]).map(([u, t, sub, ico]) => {
             const sel = union === u;
             return (
-              <Pressable key={t} accessibilityRole="radio" accessibilityState={{ selected: sel }} accessibilityLabel={t + '. ' + sub}
+              <Pressable key={t} accessibilityRole="radio" aria-selected={sel} accessibilityLabel={t + '. ' + sub}
                 onPress={() => { setUnion(u); setIntento(false); setError(''); }}
                 style={[estilos.opcion, { borderColor: sel ? c.azul : c.borde, backgroundColor: sel ? c.azul : c.superficie }]}>
                 <View style={[estilos.opcionIcono, { backgroundColor: sel ? c.sobreAzul : c.celeste }]}>

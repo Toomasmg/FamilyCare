@@ -55,7 +55,7 @@ export default function Inicio() {
   return (
     <ScrollView style={{ backgroundColor: c.fondo }} contentContainerStyle={{ paddingBottom: 24, gap: 10 }}>
       <LinearGradient colors={heroe} locations={[0, 0.6, 1]} start={{ x: 0.2, y: 0 }} end={{ x: 0.85, y: 1.1 }} style={[estilos.heroe, { paddingTop: arriba + 12 }]}>
-        <Image source={require('../../../assets/simbolo.png')} tintColor="#FFFFFF" style={estilos.marcaAgua} accessibilityElementsHidden importantForAccessibility="no" />
+        <Image source={require('../../../assets/simbolo.png')} tintColor="#FFFFFF" style={estilos.marcaAgua} aria-hidden />
         <View style={estilos.filaHeroe}>
           <Pressable accessibilityRole="button" accessibilityLabel="Abrir el menú de su cuenta" onPress={() => hojas.abrir(<HojaMenu />)} style={estilos.toque}>
             <Icono nombre="menu" color="#FFFFFF" grosor={2.2} />
@@ -174,7 +174,7 @@ export default function Inicio() {
             <Boton texto="Ver semana" variante="texto" onPress={() => router.navigate('/medicacion')} style={{ paddingHorizontal: 6 }} />
           </View>
           {r.administradas ? (
-            <Pressable accessibilityRole="button" accessibilityState={{ expanded: verDadas }} onPress={() => setVerDadas(!verDadas)} style={estilos.dadas}>
+            <Pressable accessibilityRole="button" aria-expanded={verDadas} onPress={() => setVerDadas(!verDadas)} style={estilos.dadas}>
               <View style={[estilos.nodo, { backgroundColor: c.okBg }]}><Icono nombre="check" color={c.ok} tam={18} grosor={2.2} /></View>
               <T v="fuerte" style={{ flex: 1 }}>{r.administradas} {r.administradas === 1 ? 'administrado' : 'administrados'}</T>
               <T v="fuerte" color={c.azulTexto} style={{ fontSize: 13 }}>{verDadas ? 'Ocultar' : 'Ver'}</T>

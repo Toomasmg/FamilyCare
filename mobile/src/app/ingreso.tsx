@@ -45,9 +45,9 @@ export default function Ingreso() {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.fondo }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" bounces={false}>
         <LinearGradient colors={c.heroe} start={{ x: 0.2, y: 0 }} end={{ x: 0.9, y: 1.2 }} style={[estilos.heroe, { paddingTop: arriba + 24 }]}>
-          <Image source={require('../../assets/simbolo.png')} style={estilos.marcaAgua} tintColor="#FFFFFF" accessibilityElementsHidden importantForAccessibility="no" />
+          <Image source={require('../../assets/simbolo.png')} style={estilos.marcaAgua} tintColor="#FFFFFF" aria-hidden />
           <Image source={require('../../assets/simbolo.png')} style={estilos.simbolo} accessibilityLabel="Familycare" />
-          <Image source={require('../../assets/nombre-oscuro.png')} style={estilos.nombre} accessibilityElementsHidden importantForAccessibility="no" />
+          <Image source={require('../../assets/nombre-oscuro.png')} style={estilos.nombre} aria-hidden />
         </LinearGradient>
 
         <View style={[estilos.panel, { backgroundColor: c.fondo }]}>
@@ -59,7 +59,7 @@ export default function Ingreso() {
           <Boton texto="¿Olvidó su contraseña?" variante="texto" onPress={() => router.push({ pathname: '/recuperar', params: { correo: correo.trim() } })} style={{ alignSelf: 'flex-end', marginTop: -8, paddingHorizontal: 4 }} />
           {error ? <T v="fuerte" accessibilityRole="alert" color={c.titulo} style={[estilos.error, { backgroundColor: c.alertaBg }]}>{error}</T> : null}
           <Boton texto={enviando ? 'Ingresando…' : 'Iniciar sesión'} onPress={entrar} disabled={enviando} alto={54} />
-          <View style={estilos.separador} accessibilityElementsHidden importantForAccessibility="no">
+          <View style={estilos.separador} aria-hidden>
             <View style={[estilos.linea, { backgroundColor: c.borde }]} />
             <T v="suave">¿Es su primera vez?</T>
             <View style={[estilos.linea, { backgroundColor: c.borde }]} />

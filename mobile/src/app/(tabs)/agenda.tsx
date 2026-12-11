@@ -45,7 +45,7 @@ export default function Agenda() {
           {FILTROS.map(([id, nombre]) => {
             const sel = filtro === id;
             return (
-              <Pressable key={id} accessibilityRole="tab" accessibilityState={{ selected: sel }} onPress={() => setFiltro(id)} style={[estilos.filtro, sel && { backgroundColor: c.superficie }]}>
+              <Pressable key={id} accessibilityRole="tab" aria-selected={sel} onPress={() => setFiltro(id)} style={[estilos.filtro, sel && { backgroundColor: c.superficie }]}>
                 <T v="fuerte" color={sel ? c.titulo : c.texto} style={{ fontSize: 14 }}>{nombre}</T>
               </Pressable>
             );

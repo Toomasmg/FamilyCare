@@ -39,9 +39,9 @@ export default function Ayuda() {
               const sel = abierta === i;
               return (
                 <View key={p} style={i > 0 && { borderTopWidth: 1, borderTopColor: c.bordeSuave }}>
-                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: sel }} onPress={() => setAbierta(sel ? null : i)} style={estilos.pregunta}>
+                  <Pressable accessibilityRole="button" aria-expanded={sel} onPress={() => setAbierta(sel ? null : i)} style={estilos.pregunta}>
                     <T v="fuerte" color={c.titulo} style={{ flex: 1, fontSize: 14 }}>{p}</T>
-                    <T v="titulo" color={c.azulTexto} style={{ fontSize: 20 }} accessibilityElementsHidden importantForAccessibility="no">{sel ? '−' : '+'}</T>
+                    <T v="titulo" color={c.azulTexto} style={{ fontSize: 20 }} aria-hidden>{sel ? '−' : '+'}</T>
                   </Pressable>
                   {sel ? <T v="cuerpo" color={c.textoSuave} style={{ fontSize: 14, lineHeight: 21, marginBottom: 14 }}>{r}</T> : null}
                 </View>

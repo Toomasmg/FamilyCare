@@ -35,7 +35,7 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
         key={ruta.key}
         accessibilityRole="tab"
         accessibilityLabel={nombre}
-        accessibilityState={{ selected: sel }}
+        aria-selected={sel}
         onPress={() => { if (!sel) navigateToTab(ruta.key); }}
         style={estilos.item}
       >

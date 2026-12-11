@@ -52,7 +52,7 @@ export function Campo({ rotulo, valor, onCambio, error, mostrarError, ayuda, ico
               <Pressable
                 key={a.texto}
                 accessibilityRole="button"
-                accessibilityState={{ selected: sel }}
+                aria-selected={sel}
                 onPress={() => onCambio(sel && !props.keyboardType ? '' : a.valor)}
                 style={[estilos.atajo, { borderColor: sel ? c.azul : c.borde, backgroundColor: sel ? c.celeste : c.superficie }]}
               >

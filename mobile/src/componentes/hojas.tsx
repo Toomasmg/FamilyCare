@@ -131,9 +131,9 @@ export function HojaAgregar() {
 function Interruptor({ rotulo, valor, onCambio }: { rotulo: string; valor: boolean; onCambio: (v: boolean) => void }) {
   const { c } = useTema();
   return (
-    <Pressable accessibilityRole="switch" accessibilityState={{ checked: valor }} onPress={() => onCambio(!valor)} style={[estilos.interruptor, { borderColor: c.plata }]}>
+    <Pressable accessibilityRole="switch" aria-checked={valor} onPress={() => onCambio(!valor)} style={[estilos.interruptor, { borderColor: c.plata }]}>
       <T v="fuerte">{rotulo}</T>
-      <Switch value={valor} onValueChange={onCambio} trackColor={{ true: c.azul, false: c.plata }} thumbColor="#FFFFFF" accessibilityElementsHidden importantForAccessibility="no" />
+      <Switch value={valor} onValueChange={onCambio} trackColor={{ true: c.azul, false: c.plata }} thumbColor="#FFFFFF" aria-hidden />
     </Pressable>
   );
 }
