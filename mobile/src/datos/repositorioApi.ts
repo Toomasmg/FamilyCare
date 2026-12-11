@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { EstadoCuidado } from '../dominio/tipos';
-import type { RepositorioCuidado, Sesion } from './repositorio';
+import type { Alta, RepositorioCuidado, Sesion } from './repositorio';
 
 const CLAVE_TOKEN = 'familycare:token';
 
@@ -10,6 +10,10 @@ const CLAVE_TOKEN = 'familycare:token';
  *   POST /sesion            { correo, clave }  → { token, estado | null }
  *   GET  /grupo             (Bearer token)     → EstadoCuidado
  *   PUT  /grupo             (Bearer token)     EstadoCuidado → 204
+ *   POST /cuenta            Alta               → { token, estado }   (409 si el correo existe, 404 si el código no)
+ *   POST /cuenta/recuperar  { correo }         → 204
+ *   PUT  /cuenta/clave      { actual, nueva }  → 204   (actual null + token del enlace del correo)
+ *   DELETE /cuenta          (Bearer token)     → 204
  * Mientras el servidor no exista, la app usa RepositorioLocal y funciona igual.
  */
 export class RepositorioApi implements RepositorioCuidado {
@@ -25,7 +29,9 @@ export class RepositorioApi implements RepositorioCuidado {
       ...init,
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...init.headers },
     });
-    if (r.status === 401) throw new Error('La sesión venció. Vuelva a iniciar sesión.');
+    if (r.status === 401) throw new Error(ruta === '/sesion' ? 'El correo o la contraseña no coinciden.' : 'La sesión venció. Vuelva a iniciar sesión.');
+    if (r.status === 404 && ruta === '/cuenta') throw new Error('No encontramos un grupo con ese código. Revíselo con su familia.');
+    if (r.status === 409) throw new Error('Ya hay una cuenta con ese correo. Inicie sesión o recupere la contraseña.');
     if (!r.ok) throw new Error('No se pudo conectar con el servidor (' + r.status + ').');
     return r.status === 204 ? null : r.json();
   }
@@ -49,5 +55,24 @@ export class RepositorioApi implements RepositorioCuidado {
 
   async salir() {
     await AsyncStorage.removeItem(CLAVE_TOKEN);
+  }
+
+  async registrar(alta: Alta) {
+    const r = (await this.pedir('/cuenta', { method: 'POST', body: JSON.stringify(alta) })) as { token: string; estado: EstadoCuidado };
+    await AsyncStorage.setItem(CLAVE_TOKEN, r.token);
+    return r.estado;
+  }
+
+  async recuperar(correo: string) {
+    await this.pedir('/cuenta/recuperar', { method: 'POST', body: JSON.stringify({ correo }) });
+  }
+
+  async cambiarClave(actual: string | null, nueva: string) {
+    await this.pedir('/cuenta/clave', { method: 'PUT', body: JSON.stringify({ actual, nueva }) });
+  }
+
+  async eliminarCuenta() {
+    await this.pedir('/cuenta', { method: 'DELETE' });
+    await this.salir();
   }
 }

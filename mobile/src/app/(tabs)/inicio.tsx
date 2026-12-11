@@ -61,11 +61,11 @@ export default function Inicio() {
             <Icono nombre="menu" color="#FFFFFF" grosor={2.2} />
           </Pressable>
           <T v="titulo" accessibilityRole="header" color="#FFFFFF" style={{ flex: 1 }}>Hola, {e.usuario}</T>
-          <Pressable accessibilityRole="button" accessibilityLabel={urgente ? 'Avisos de la familia, 1 sin leer' : 'Avisos de la familia'} onPress={() => router.navigate('/familia')} style={estilos.toque}>
+          <Pressable accessibilityRole="button" accessibilityLabel={urgente ? 'Notificaciones, hay un aviso sin leer' : 'Notificaciones'} onPress={() => router.push('/notificaciones')} style={estilos.toque}>
             <Icono nombre="campana" color="#FFFFFF" tam={24} />
             {urgente ? <View style={estilos.insignia}><T v="chico" color={SOBRE_HEROE.insigniaTexto} style={{ fontSize: 11 }}>1</T></View> : null}
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Emergencia: llamar al 107" onPress={() => hojas.abrir(<HojaLlamar numero="107" nombre="Emergencias médicas (107)" />)} style={[estilos.sos, { backgroundColor: c.sos }]}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Emergencia" onPress={() => router.push('/emergencia')} style={[estilos.sos, { backgroundColor: c.sos }]}>
             <T v="chico" color={c.sosTexto} style={{ fontSize: 13 }}>SOS</T>
           </Pressable>
         </View>

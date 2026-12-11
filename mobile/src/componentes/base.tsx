@@ -32,10 +32,12 @@ type BotonProps = Omit<PressableProps, 'style' | 'children'> & {
   icono?: NombreIcono;
   alto?: number;
   tamTexto?: number;
+  /** Solo para botones sobre un fondo propio (el SOS): pisa el color del texto y del ícono. */
+  colorTexto?: string;
   style?: StyleProp<ViewStyle>;
 };
 
-export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, style, ...props }: BotonProps) {
+export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, colorTexto, style, ...props }: BotonProps) {
   const { c } = useTema();
   const colores: Record<VarianteBoton, { fondo: string; texto: string; borde: string }> = {
     primario: { fondo: c.azul, texto: c.sobreAzul, borde: c.azul },
@@ -43,7 +45,7 @@ export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, sty
     texto: { fondo: 'transparent', texto: c.azulTexto, borde: 'transparent' },
     peligro: { fondo: 'transparent', texto: c.peligro, borde: c.peligro },
   };
-  const k = colores[variante];
+  const k = colorTexto ? { ...colores[variante], texto: colorTexto } : colores[variante];
   return (
     <Pressable
       accessibilityRole="button"

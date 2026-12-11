@@ -14,6 +14,7 @@ import { useEstado } from '../../estado/almacen';
 import { useReloj } from '../../estado/reloj';
 import { FUENTE, useTema } from '../../tema/tema';
 import { tono } from '../../tema/tonos';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 export default function Medicacion() {
@@ -22,7 +23,14 @@ export default function Medicacion() {
   const hojas = useHojas();
   const acciones = useAccionesToma();
   const { hoy, ahora } = useReloj();
-  const [dia, setDia] = useState(hoy);
+  const pedido = useLocalSearchParams<{ dia?: string }>().dia;
+  const [dia, setDia] = useState(pedido ?? hoy);
+  // Desde el Historial se llega con ?dia=AAAA-MM-DD: si cambia el pedido, se muestra ese día.
+  const [visto, setVisto] = useState(pedido);
+  if (pedido !== visto) {
+    setVisto(pedido);
+    if (pedido) setDia(pedido);
+  }
 
   const d = fecha(dia);
   const semana = semanaDe(e, dia, hoy, ahora);
@@ -129,6 +137,7 @@ export default function Medicacion() {
             <T v="cuerpo" color={c.textoSuave} style={{ textAlign: 'center', fontSize: 14 }}>No hay medicamentos para este día.</T>
           </View>
         ) : null}
+        <Boton texto="Ver el historial del mes" icono="calendario" variante="contorno" alto={44} onPress={() => router.push('/historial')} />
       </ScrollView>
     </View>
   );

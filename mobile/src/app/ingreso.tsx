@@ -41,8 +41,6 @@ export default function Ingreso() {
     }
   };
 
-  const proximamente = (que: string) => almacen.avisar(que + ' llega con el servidor de la próxima etapa.');
-
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.fondo }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" bounces={false}>
@@ -58,7 +56,7 @@ export default function Ingreso() {
             keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" error={errores.correo} mostrarError={intento} />
           <Campo rotulo="Contraseña" icono="candado" valor={clave} onCambio={setClave} placeholder="Su contraseña" clave
             autoComplete="password" textContentType="password" error={errores.clave} mostrarError={intento} onSubmitEditing={entrar} />
-          <Boton texto="¿Olvidó su contraseña?" variante="texto" onPress={() => proximamente('Recuperar la contraseña')} style={{ alignSelf: 'flex-end', marginTop: -8, paddingHorizontal: 4 }} />
+          <Boton texto="¿Olvidó su contraseña?" variante="texto" onPress={() => router.push({ pathname: '/recuperar', params: { correo: correo.trim() } })} style={{ alignSelf: 'flex-end', marginTop: -8, paddingHorizontal: 4 }} />
           {error ? <T v="fuerte" accessibilityRole="alert" color={c.titulo} style={[estilos.error, { backgroundColor: c.alertaBg }]}>{error}</T> : null}
           <Boton texto={enviando ? 'Ingresando…' : 'Iniciar sesión'} onPress={entrar} disabled={enviando} alto={54} />
           <View style={estilos.separador} accessibilityElementsHidden importantForAccessibility="no">
@@ -66,7 +64,7 @@ export default function Ingreso() {
             <T v="suave">¿Es su primera vez?</T>
             <View style={[estilos.linea, { backgroundColor: c.borde }]} />
           </View>
-          <Boton texto="Crear cuenta" variante="contorno" onPress={() => proximamente('Crear una cuenta')} />
+          <Boton texto="Crear cuenta" variante="contorno" onPress={() => router.push('/registro')} />
           <Boton texto="Ver la app de ejemplo" variante="texto" onPress={() => { almacen.verEjemplo(); router.replace('/inicio'); }} style={{ alignSelf: 'center' }} />
           <View style={estilos.privacidad}>
             <Icono nombre="candado" color={c.textoSuave} tam={14} grosor={2} />

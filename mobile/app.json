@@ -31,7 +31,16 @@
           "image": "./assets/simbolo.png",
           "imageWidth": 160,
           "backgroundColor": "#F5F4F0",
-          "dark": { "image": "./assets/simbolo.png", "backgroundColor": "#0E1824" }
+          "dark": {
+            "image": "./assets/simbolo.png",
+            "backgroundColor": "#0E1824"
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#20364E"
         }
       ]
     ]

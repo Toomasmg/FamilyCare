@@ -1,20 +1,34 @@
 # Familycare · app móvil
 
-App en Expo (React Native) del diseño aprobado por la profesora (artifact «Familycare», 23 pantallas). Esta primera etapa programa el **núcleo**: lo que una familia usa todos los días.
+App en Expo (React Native) del diseño aprobado por la profesora (artifact «Familycare»). Están programadas todas las pantallas del diseño:
 
 | # del diseño | Pantalla | Archivo |
 |---|---|---|
 | 01 | Pantalla de carga | `src/app/index.tsx` |
 | 02 | Inicio de sesión | `src/app/ingreso.tsx` |
-| 07 | Inicio | `src/app/(tabs)/inicio.tsx` |
+| 03 | Crear cuenta y grupo familiar (3 pasos, con código para invitar) | `src/app/registro.tsx` |
+| 04 | Recuperar contraseña | `src/app/recuperar.tsx` |
+| 05 | Nueva contraseña / Cambiar contraseña | `src/app/clave.tsx` |
+| 07 | Inicio (claro y oscuro) | `src/app/(tabs)/inicio.tsx` |
+| 08 | Recordatorio en pantalla bloqueada (toma, atraso y turno) | `src/app/(grupo)/recordatorio.tsx` |
 | 14 | Medicación | `src/app/(tabs)/medicacion.tsx` |
 | 16 | Agenda | `src/app/(tabs)/agenda.tsx` |
 | 18 | Familia | `src/app/(tabs)/familia.tsx` |
-| — | Agregar (medicamento, visita, turno, aviso), detalle de cada toma, motivo de no administración, confirmaciones, invitar, menú | `src/componentes/hojas.tsx` |
+| 19 | Ficha médica | `src/app/(grupo)/ficha.tsx` |
+| 20 | Emergencia (107, 911, familia y datos para el médico) | `src/app/(grupo)/emergencia.tsx` |
+| 21 | Historial del mes | `src/app/(grupo)/historial.tsx` |
+| 22 | Signos vitales | `src/app/(grupo)/signos.tsx` |
+| 23 | Resumen médico (copiar o mandar) | `src/app/(grupo)/resumen.tsx` |
+| 24 | Notificaciones | `src/app/(grupo)/notificaciones.tsx` |
+| 25 | Mi cuenta | `src/app/(grupo)/cuenta.tsx` |
+| 26 | Ayuda, términos y privacidad | `src/app/ayuda.tsx` |
+| — | Agregar (medicamento, visita, turno, signos, aviso), detalle de cada toma, motivo de no administración, ficha, números de emergencia, confirmaciones, invitar, menú | `src/componentes/hojas.tsx` |
 
 Modo claro y oscuro (sigue al teléfono, se cambia desde el menú ☰), letra que respeta el tamaño elegido en el teléfono y toques de 44 px como mínimo.
 
-Quedan para la próxima etapa: crear cuenta y grupo familiar, recuperar contraseña, notificaciones, recordatorio en pantalla bloqueada, emergencia completa, historial del mes, ficha médica, signos vitales, resumen para el médico, mi cuenta y ayuda.
+**Recordatorios en el teléfono** (`src/estado/notificaciones.ts`, con `expo-notifications`): a la hora de cada toma pendiente de hoy y de mañana, otro a los 31 minutos si sigue sin marcarse, y la noche anterior a cada turno. La notificación de una toma trae «Marcar como administrado» y «Posponer 10 min», que funcionan sin abrir la app; tocarla abre el Recordatorio. Se reprograman solas con cada cambio. En la web no hay notificaciones locales.
+
+Lo que depende del servidor de Tomás (ver [`../docs/api-mobile.md`](../docs/api-mobile.md)): validar contraseñas, mandar el correo de recuperación, unirse con códigos que no sean el de ejemplo y el aviso push a **toda** la familia cuando algo se atrasa (los recordatorios de arriba son de cada teléfono).
 
 ## Cómo correrla
 
@@ -26,6 +40,8 @@ npx expo start        # y escanear el QR con Expo Go, o tocar «a» para el emul
 
 En el inicio de sesión, **«Ver la app de ejemplo»** carga la familia de Marta (la misma historia del prototipo web). También entra cualquier correo válido con cualquier contraseña: la validación real llega con el servidor.
 
+En **Crear cuenta** se puede crear un grupo nuevo (arranca vacío, con su código) o unirse con el código `MARTA-4821` al grupo de ejemplo. Otro código da el error «No encontramos un grupo con ese código».
+
 ```bash
 npm test              # pruebas del dominio (estados, comandos, semana, agenda)
 npm run typecheck     # TypeScript
@@ -36,6 +52,8 @@ npm run typecheck     # TypeScript
 ```
 src/
 ├── app/           Pantallas (Expo Router: cada archivo es una ruta)
+│   ├── (tabs)/    Las cuatro secciones con barra inferior
+│   └── (grupo)/   Pantallas internas; las dos carpetas piden sesión y grupo cargado
 ├── componentes/   Piezas de interfaz: botones, tarjetas, campos, hoja inferior, barra, íconos
 ├── dominio/       Reglas del cuidado, sin pantalla: tipos, estados, comandos, consultas, fechas
 ├── datos/         Repositorio: dónde se guarda (teléfono hoy, servidor mañana)

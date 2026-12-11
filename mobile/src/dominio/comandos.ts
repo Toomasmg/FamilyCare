@@ -3,7 +3,7 @@
 // cualquier comando deshacible se revierte con «Deshacer» sin escribir la vuelta atrás de cada uno.
 // Al ser funciones puras, se prueban sin pantalla (comandos.test.ts) y se pueden mandar al servidor.
 
-import { clave, type Aviso, type EstadoCuidado, type Evento, type Medicamento } from './tipos.ts';
+import { clave, type Aviso, type EstadoCuidado, type Evento, type Ficha, type Medicamento, type Signo, type Urgencias } from './tipos.ts';
 
 export type Comando = {
   /** Texto del aviso que confirma la acción. */
@@ -122,5 +122,48 @@ export function cambiarCuidador(nombre: string): Comando {
     texto: nombre + ' queda a cargo',
     deshacible: true,
     aplicar: (e) => ({ ...e, cuidador: nombre }),
+  };
+}
+
+export function guardarFicha(ficha: Ficha): Comando {
+  return { texto: 'Ficha médica guardada', deshacible: true, aplicar: (e) => ({ ...e, ficha }) };
+}
+
+/** Las mediciones quedan ordenadas de la más nueva a la más vieja. */
+export function registrarSigno(s: Signo): Comando {
+  return {
+    texto: 'Medición registrada',
+    deshacible: true,
+    aplicar: (e) => ({ ...e, signos: [s, ...e.signos.filter((x) => x.id !== s.id)].sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora)) }),
+  };
+}
+
+export function eliminarSigno(s: Signo): Comando {
+  return { texto: 'Medición eliminada', deshacible: true, aplicar: (e) => ({ ...e, signos: e.signos.filter((x) => x.id !== s.id) }) };
+}
+
+export function guardarUrgencias(u: Urgencias): Comando {
+  return { texto: 'Números de emergencia guardados', deshacible: true, aplicar: (e) => ({ ...e, urgencias: u }) };
+}
+
+/** Cambia el nombre de quien usa la app en todo el grupo: integrantes, creador, responsable y quién dio cada toma. */
+export function cambiarNombre(nuevo: string): Comando {
+  return {
+    texto: 'Datos guardados',
+    deshacible: true,
+    aplicar: (e) => {
+      const viejo = e.usuario;
+      const r = (n: string) => (n === viejo ? nuevo : n);
+      const tomas = Object.fromEntries(Object.entries(e.tomas).map(([k, v]) => [k, { ...v, quien: r(v.quien) }]));
+      return {
+        ...e,
+        usuario: nuevo,
+        creador: r(e.creador),
+        cuidador: r(e.cuidador),
+        integrantes: e.integrantes.map((i) => ({ ...i, nombre: r(i.nombre) })),
+        tomas,
+        signos: e.signos.map((s) => ({ ...s, quien: r(s.quien) })),
+      };
+    },
   };
 }

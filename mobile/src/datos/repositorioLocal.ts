@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { EstadoCuidado } from '../dominio/tipos';
-import type { RepositorioCuidado, Sesion } from './repositorio';
+import { CODIGO_EJEMPLO, type Alta, type RepositorioCuidado, type Sesion } from './repositorio';
 
 const CLAVE = 'familycare:v1';
 
@@ -32,5 +32,21 @@ export class RepositorioLocal implements RepositorioCuidado {
 
   async salir() {
     await AsyncStorage.removeItem(CLAVE);
+  }
+
+  // Sin servidor no hay a quién preguntarle por otros grupos: solo existe el de ejemplo.
+  async registrar(alta: Alta) {
+    if (alta.codigo && alta.codigo.trim().toUpperCase() !== CODIGO_EJEMPLO) {
+      throw new Error('No encontramos un grupo con ese código. Revíselo con su familia.');
+    }
+    return null;
+  }
+
+  async recuperar() {}
+
+  async cambiarClave() {}
+
+  async eliminarCuenta() {
+    await this.salir();
   }
 }

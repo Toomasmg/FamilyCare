@@ -2,10 +2,12 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { familiaDeMarta } from './ejemplo.ts';
+import { codigoPara, familiaDeMarta, grupoNuevo } from './ejemplo.ts';
 import { estadoDe, sePuedeMarcar } from './estados.ts';
-import { lapso, medsDe, resumenDe, semanaDe, eventosOrdenados, porTerminarse } from './consultas.ts';
-import { corregirToma, eliminarEvento, marcarToma, omitirToma } from './comandos.ts';
+import { lapso, medsDe, resumenDe, semanaDe, eventosOrdenados, porTerminarse, historialDe, notificacionesDe, resumenMedico, ultimosSignos } from './consultas.ts';
+import { cambiarNombre, corregirToma, eliminarEvento, marcarToma, omitirToma, registrarSigno } from './comandos.ts';
+import { completar, type EstadoCuidado } from './tipos.ts';
+import { aProgramar } from './recordatorios.ts';
 import { mas } from './fechas.ts';
 
 const HOY = '2026-12-09';
@@ -83,4 +85,79 @@ test('la agenda ordena primero los próximos y después los anteriores', () => {
 test('Atorvastatina, con 4 unidades, figura por terminarse', () => {
   assert.equal(porTerminarse(med('ato')), true);
   assert.equal(porTerminarse(med('met')), false);
+});
+
+test('el historial cuenta solo días cerrados y lista la toma que faltó hace 5 días', () => {
+  const h = historialDe(marta(), HOY, '13:49');
+  assert.equal(h.mesTitulo, 'diciembre de 2026');
+  assert.equal(h.periodo, 'Del 1 al 8 de diciembre');
+  assert.equal(h.total, 8 * 4);
+  assert.equal(h.administradas, 8 * 4 - 1);
+  assert.equal(h.cumplimiento, 97);
+  assert.equal(h.diasCompletos, 7);
+  assert.equal(h.hueco, 1); // el 1 de diciembre de 2026 es martes
+  assert.deepEqual(h.faltantes.map((f) => [f.fecha, f.med.id]), [[mas(HOY, -5), 'ato']]);
+  assert.equal(h.dias.find((d) => d.fecha === mas(HOY, -5))?.marca, 'alerta');
+  assert.equal(h.dias.find((d) => d.fecha === HOY)?.marca, 'nada');
+});
+
+test('un grupo nuevo no tiene historial ni notificaciones', () => {
+  const e = grupoNuevo('Ana', 'Rosa', codigoPara('Rosa', 0.5));
+  assert.equal(e.codigo, 'ROSA-5500');
+  assert.equal(historialDe(e, HOY, '10:00').cumplimiento, null);
+  assert.deepEqual(notificacionesDe(e, HOY, '10:00'), []);
+});
+
+test('a las 21:45 la Atorvastatina atrasada encabeza las notificaciones', () => {
+  const g = notificacionesDe(marta('21:45'), HOY, '21:45');
+  assert.equal(g[0].nombre, 'Necesitan atención');
+  assert.equal(g[0].items[0].titulo, 'Atorvastatina está atrasado');
+  assert.ok(g[0].items.some((n) => n.titulo === 'Reponer Atorvastatina'));
+});
+
+test('registrar una medición la pone primera y actualiza los últimos valores', () => {
+  const e = registrarSigno({ id: 'n', fecha: HOY, hora: '20:00', presion: '14/9', glucemia: '', temperatura: '', quien: 'Tomás' }).aplicar(marta('21:00'));
+  assert.equal(e.signos[0].id, 'n');
+  const u = ultimosSignos(e);
+  assert.equal(u[0].valor, '14/9');
+  assert.equal(u[1].valor, '104'); // la glucemia sale de la medición anterior
+});
+
+test('cambiar el nombre lo cambia en el grupo y en quién dio cada toma', () => {
+  const e = cambiarNombre('Tomi').aplicar(marta());
+  assert.equal(e.usuario, 'Tomi');
+  assert.equal(e.creador, 'Tomi');
+  assert.ok(e.integrantes.some((i) => i.nombre === 'Tomi'));
+  assert.equal(e.tomas[HOY + ' met'].quien, 'Tomi');
+});
+
+test('un estado guardado por la versión anterior se completa con ficha y números', () => {
+  const viejo = { ...marta() } as Partial<EstadoCuidado>;
+  delete viejo.ficha; delete viejo.signos; delete viejo.urgencias;
+  const e = completar(viejo as EstadoCuidado);
+  assert.equal(e.urgencias.num1, '107');
+  assert.deepEqual(e.signos, []);
+  assert.equal(e.ficha.alergias, '');
+});
+
+test('el resumen para el médico lleva alergias, medicación y cumplimiento', () => {
+  const r = resumenMedico(marta(), HOY, '13:49');
+  assert.match(r, /^Resumen de Marta, 78 años/);
+  assert.match(r, /Alergias: Penicilina/);
+  assert.match(r, /· Enalapril 10 mg a las 08:00 \(con el desayuno\)/);
+  assert.match(r, /Cumplimiento del 1 al 8 de diciembre: 97 %/);
+  assert.doesNotMatch(r, /\n\n\n/);
+});
+
+test('a las 13:49 se programan Atorvastatina hoy, su alerta 31 min después, las de mañana y el turno', () => {
+  const ahora = new Date(2026, 11, 9, 13, 49);
+  const p = aProgramar(marta(), ahora);
+  assert.equal(p[0].titulo, 'Es hora: Atorvastatina 20 mg');
+  assert.equal(p[0].cuando.getHours(), 21);
+  assert.equal(p[1].datos.tipo, 'alerta');
+  assert.equal(p[1].cuando.getMinutes(), 31);
+  assert.ok(p.some((x) => x.datos.tipo === 'turno' && x.titulo === 'Mañana: Control de cardiología'));
+  assert.ok(p.every((x) => x.cuando > ahora));
+  // Lo ya marcado no se recuerda.
+  assert.ok(!p.some((x) => x.datos.fecha === HOY && x.datos.id === 'met'));
 });

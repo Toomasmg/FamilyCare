@@ -2,7 +2,7 @@
 // Se arman a partir del día de hoy, así la demo siempre muestra un día «en curso».
 
 import { mas, masMin, minutos } from './fechas.ts';
-import type { EstadoCuidado, Medicamento, Registro } from './tipos.ts';
+import { FICHA_VACIA, URGENCIAS, type EstadoCuidado, type Medicamento, type Registro } from './tipos.ts';
 
 const MEDS: Omit<Medicamento, 'desde' | 'solo'>[] = [
   { id: 'lev', hora: '07:00', nombre: 'Levotiroxina', dosis: '50 mcg', cuando: 'En ayunas', stock: 26 },
@@ -52,5 +52,29 @@ export function familiaDeMarta(hoy: string, ahora: string): EstadoCuidado {
     avisos: [
       { id: 'a1', titulo: 'Actualización de dosis: Enalapril', detalle: 'Lucía: la dosis ahora es 10 mg.', urgente: true, leido: false },
     ],
+    ficha: {
+      edad: '78', sangre: 'A+', alergias: 'Penicilina', condiciones: 'Hipertensión, Diabetes tipo 2, Hipotiroidismo, Colesterol alto',
+      medico: 'Dra. Paula Ríos · 261 555 0101', obra: 'PAMI', contacto: 'Lucía', contactoTel: '261 555 0199',
+    },
+    signos: [
+      { id: 's1', fecha: hoy, hora: '09:00', presion: '12/8', glucemia: '104', temperatura: '36,5', quien: 'Lucía' },
+      { id: 's2', fecha: mas(hoy, -1), hora: '09:15', presion: '13/8', glucemia: '118', temperatura: '36,7', quien: 'Lucía' },
+      { id: 's3', fecha: mas(hoy, -2), hora: '08:50', presion: '12/7', glucemia: '99', temperatura: '36,4', quien: 'Tomás' },
+    ].filter((s) => s.fecha !== hoy || minutos(ahora) >= minutos(s.hora)),
+    urgencias: URGENCIAS,
+  };
+}
+
+/** Código de grupo: el nombre de la persona y cuatro cifras («MARTA-4821»). */
+export const codigoPara = (persona: string, azar = Math.random()) =>
+  (persona.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 8) || 'GRUPO') + '-' + String(1000 + Math.floor(azar * 9000));
+
+/** Grupo recién creado desde «Crear cuenta»: sin medicamentos ni historia, con quien lo crea a cargo. */
+export function grupoNuevo(usuario: string, persona: string, codigo: string): EstadoCuidado {
+  return {
+    version: 1, usuario, persona, cuidador: usuario, creador: usuario, codigo,
+    integrantes: [{ nombre: usuario, telefono: null }],
+    meds: [], tomas: {}, omitidas: {}, eventos: [], avisos: [],
+    ficha: FICHA_VACIA, signos: [], urgencias: URGENCIAS,
   };
 }

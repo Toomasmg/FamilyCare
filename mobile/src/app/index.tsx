@@ -2,7 +2,7 @@
 // Un toque la saltea. Si «reducir movimiento» está activo, solo hay un fundido.
 
 import { router } from 'expo-router';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, StyleSheet } from 'react-native';
 import { useCuidado } from '../estado/almacen';
 import { useTema } from '../tema/tema';
@@ -12,9 +12,9 @@ const DURACION = 3000;
 export default function Carga() {
   const { sesion } = useCuidado();
   const { c, oscuro } = useTema();
-  const simbolo = useRef(new Animated.Value(0)).current;
-  const texto = useRef(new Animated.Value(0)).current;
-  const salida = useRef(new Animated.Value(1)).current;
+  const [simbolo] = useState(() => new Animated.Value(0));
+  const [texto] = useState(() => new Animated.Value(0));
+  const [salida] = useState(() => new Animated.Value(1));
   const fuera = useRef(false);
 
   const seguir = () => {

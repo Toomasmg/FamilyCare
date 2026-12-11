@@ -45,6 +45,37 @@ export type Integrante = {
   telefono: string | null;
 };
 
+/** Ficha médica de la persona cuidada. Todo texto libre: la familia completa lo que sabe. */
+export type Ficha = {
+  edad: string;
+  sangre: string;
+  alergias: string;
+  /** Separadas por comas. */
+  condiciones: string;
+  /** «Dra. Paula Ríos · 261 555 0101» */
+  medico: string;
+  obra: string;
+  contacto: string;
+  contactoTel: string;
+};
+
+/** Una medición de signos vitales. Los campos vacíos no se midieron. */
+export type Signo = {
+  id: string;
+  fecha: string;
+  hora: string;
+  /** «12/8» (máxima/mínima, en cmHg como se dice en casa). */
+  presion: string;
+  /** mg/dL */
+  glucemia: string;
+  /** °C, con coma decimal. */
+  temperatura: string;
+  quien: string;
+};
+
+/** Los dos números del botón SOS. Por defecto, los de Argentina. */
+export type Urgencias = { num1Nombre: string; num1: string; num2Nombre: string; num2: string };
+
 export type EstadoCuidado = {
   version: 1;
   /** Quien usa la app en este teléfono. */
@@ -62,6 +93,17 @@ export type EstadoCuidado = {
   omitidas: Record<string, Omision>;
   eventos: Evento[];
   avisos: Aviso[];
+  ficha: Ficha;
+  signos: Signo[];
+  urgencias: Urgencias;
 };
+
+export const FICHA_VACIA: Ficha = { edad: '', sangre: '', alergias: '', condiciones: '', medico: '', obra: '', contacto: '', contactoTel: '' };
+export const URGENCIAS: Urgencias = { num1Nombre: 'Emergencias médicas', num1: '107', num2Nombre: 'Policía y bomberos', num2: '911' };
+
+/** Un estado guardado por una versión anterior de la app (sin ficha, signos ni números) se completa. */
+export function completar(e: EstadoCuidado): EstadoCuidado {
+  return { ...e, ficha: { ...FICHA_VACIA, ...e.ficha }, signos: e.signos ?? [], urgencias: { ...URGENCIAS, ...e.urgencias } };
+}
 
 export const clave = (fecha: string, id: string) => fecha + ' ' + id;

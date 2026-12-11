@@ -7,10 +7,10 @@
 
 import { useSyncExternalStore } from 'react';
 import type { Comando } from '../dominio/comandos';
-import { familiaDeMarta } from '../dominio/ejemplo';
+import { codigoPara, familiaDeMarta, grupoNuevo } from '../dominio/ejemplo';
 import { relojReal, type Reloj } from '../dominio/fechas';
-import type { EstadoCuidado } from '../dominio/tipos';
-import type { RepositorioCuidado, Sesion } from '../datos/repositorio';
+import { completar, type EstadoCuidado } from '../dominio/tipos';
+import type { Alta, RepositorioCuidado, Sesion } from '../datos/repositorio';
 import { RepositorioApi } from '../datos/repositorioApi';
 import { RepositorioLocal } from '../datos/repositorioLocal';
 
@@ -55,14 +55,15 @@ class Almacen {
   async iniciar() {
     try {
       const previo = await this.repo.cargar();
-      this.poner({ listo: true, sesion: previo?.sesion ?? null, estado: previo?.estado ?? null });
+      this.poner({ listo: true, sesion: previo?.sesion ?? null, estado: previo ? completar(previo.estado) : null });
     } catch {
       this.poner({ listo: true });
     }
   }
 
   async ingresar(correo: string, clave: string) {
-    const estado = (await this.repo.ingresar(correo, clave)) ?? familiaDeMarta(this.reloj.hoy(), this.reloj.ahora());
+    const remoto = await this.repo.ingresar(correo, clave);
+    const estado = remoto ? completar(remoto) : familiaDeMarta(this.reloj.hoy(), this.reloj.ahora());
     this.anterior = null;
     this.poner({ sesion: { correo }, estado, toast: null, error: null });
     this.persistir();
@@ -73,6 +74,36 @@ class Almacen {
     this.anterior = null;
     this.poner({ sesion: { correo: 'ejemplo@familycare.app' }, estado: familiaDeMarta(this.reloj.hoy(), this.reloj.ahora()), toast: null });
     this.persistir();
+  }
+
+  /** «Crear cuenta»: arma el grupo nuevo o se une al de la familia. Devuelve el estado para mostrar el código. */
+  async registrar(alta: Alta): Promise<EstadoCuidado> {
+    const remoto = await this.repo.registrar(alta);
+    let estado: EstadoCuidado;
+    if (remoto) estado = completar(remoto);
+    else if (alta.codigo) {
+      const marta = familiaDeMarta(this.reloj.hoy(), this.reloj.ahora());
+      const ya = marta.integrantes.some((i) => i.nombre === alta.nombre);
+      estado = { ...marta, usuario: alta.nombre, integrantes: ya ? marta.integrantes : [...marta.integrantes, { nombre: alta.nombre, telefono: null }] };
+    } else estado = grupoNuevo(alta.nombre, alta.persona ?? '', codigoPara(alta.persona ?? ''));
+    this.anterior = null;
+    this.poner({ sesion: { correo: alta.correo }, estado, toast: null, error: null });
+    this.persistir();
+    return estado;
+  }
+
+  recuperar(correo: string) {
+    return this.repo.recuperar(correo);
+  }
+
+  cambiarClave(actual: string | null, nueva: string) {
+    return this.repo.cambiarClave(actual, nueva);
+  }
+
+  async eliminarCuenta() {
+    await this.repo.eliminarCuenta();
+    this.anterior = null;
+    this.poner({ sesion: null, estado: null, toast: null });
   }
 
   async salir() {

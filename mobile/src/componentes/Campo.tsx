@@ -24,14 +24,16 @@ export function Campo({ rotulo, valor, onCambio, error, mostrarError, ayuda, ico
   const [tocado, setTocado] = useState(false);
   const [ver, setVer] = useState(false);
   const mal = !!error && (mostrarError || tocado);
+  // Un id sin espacios: «aria-labelledby» separa por espacios y con «Contraseña nueva» buscaría dos ids.
+  const idRotulo = 'rotulo-' + rotulo.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-');
   return (
     <View>
-      <T v="fuerte" style={{ fontSize: 14 }} nativeID={'rotulo-' + rotulo}>{rotulo}</T>
+      <T v="fuerte" style={{ fontSize: 14 }} nativeID={idRotulo}>{rotulo}</T>
       <View style={{ justifyContent: 'center', marginTop: 6 }}>
         {icono ? <View style={estilos.icono} pointerEvents="none"><Icono nombre={icono} color={c.plata} tam={18} grosor={1.6} /></View> : null}
         <TextInput
           accessibilityLabel={rotulo}
-          accessibilityLabelledBy={'rotulo-' + rotulo}
+          accessibilityLabelledBy={idRotulo}
           value={valor}
           onChangeText={onCambio}
           onBlur={() => setTocado(true)}

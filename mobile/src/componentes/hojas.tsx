@@ -5,10 +5,10 @@ import { useState } from 'react';
 import { Linking, Pressable, Share, StyleSheet, Switch, View } from 'react-native';
 import { router } from 'expo-router';
 import * as C from '../dominio/comandos';
-import { quedan, registroDe, omisionDe } from '../dominio/consultas';
+import { quedan, registroDe, omisionDe, textoSigno } from '../dominio/consultas';
 import { estadoDe, MINUTOS_ANTICIPO } from '../dominio/estados';
 import { esFecha, esHora, fecha, mas, minutos, DIAS } from '../dominio/fechas';
-import type { Aviso, Evento, Medicamento, TipoEvento } from '../dominio/tipos';
+import type { Aviso, Evento, Ficha, Medicamento, Signo, TipoEvento, Urgencias } from '../dominio/tipos';
 import { almacen, useEstado } from '../estado/almacen';
 import { useReloj } from '../estado/reloj';
 import { FUENTE, useTema } from '../tema/tema';
@@ -122,6 +122,7 @@ export function HojaAgregar() {
       <FilaAccion icono="receta" titulo="Medicamento" sub="Nombre, dosis y horario" onPress={() => hojas.abrir(<HojaMedicamento />)} />
       <FilaAccion icono="visita" titulo="Visita" sub={'Registrar el estado de ' + e.persona} onPress={() => hojas.abrir(<HojaEvento tipo="Visita" />)} />
       <FilaAccion icono="turno" titulo="Turno médico" sub="Fecha, horario y lugar" onPress={() => hojas.abrir(<HojaEvento tipo="Turno" />)} />
+      <FilaAccion icono="signos" titulo="Signos vitales" sub="Presión, glucemia y temperatura" onPress={() => hojas.abrir(<HojaSigno />)} />
       <FilaAccion icono="aviso" titulo="Aviso a la familia" sub="Notificar a todos los integrantes" onPress={() => hojas.abrir(<HojaAviso />)} />
     </Hoja>
   );
@@ -261,11 +262,11 @@ export function HojaVerEvento({ ev }: { ev: Evento }) {
   );
 }
 
-export function HojaAviso({ aviso }: { aviso?: Aviso }) {
+export function HojaAviso({ aviso, prioritario }: { aviso?: Aviso; prioritario?: boolean }) {
   const e = useEstado();
   const hojas = useHojas();
   const [nota, setNota] = useState(aviso?.titulo ?? '');
-  const [urgente, setUrgente] = useState(aviso?.urgente ?? false);
+  const [urgente, setUrgente] = useState(aviso?.urgente ?? !!prioritario);
   const [intento, setIntento] = useState(false);
   const guardar = () => {
     if (!nota.trim()) return setIntento(true);
@@ -344,6 +345,7 @@ export function HojaMenu() {
   const e = useEstado();
   const hojas = useHojas();
   const { oscuro, alternar } = useTema();
+  const ir = (ruta: string) => { hojas.cerrar(); router.push(ruta as never); };
   return (
     <Hoja
       titulo={e.usuario}
@@ -351,10 +353,128 @@ export function HojaMenu() {
       principal={{ texto: 'Cerrar sesión', onPress: () => { hojas.cerrar(); almacen.salir().then(() => router.replace('/ingreso')); } }}
       secundaria={{ texto: 'Volver' }}
     >
+      <FilaAccion icono="persona" titulo="Mi cuenta" sub="Nombre, correo y contraseña" onPress={() => ir('/cuenta')} />
+      <FilaAccion icono="ficha" titulo={'Ficha médica de ' + e.persona} sub="Alergias, condiciones y contactos" onPress={() => ir('/ficha')} />
+      <FilaAccion icono="calendario" titulo="Historial" sub="Cumplimiento del mes y faltantes" onPress={() => ir('/historial')} />
+      <FilaAccion icono="signos" titulo="Signos vitales" sub="Presión, glucemia y temperatura" onPress={() => ir('/signos')} />
+      <FilaAccion icono="campana" titulo="Notificaciones" sub="Atrasos, turnos y reposiciones" onPress={() => ir('/notificaciones')} />
       <FilaAccion icono={oscuro ? 'sol' : 'luna'} titulo="Apariencia" sub={oscuro ? 'Oscura · toque para pasar a clara' : 'Clara · toque para pasar a oscura'} onPress={() => { alternar(); hojas.cerrar(); }} />
       <FilaAccion icono="invitar" titulo="Invitar a un familiar" sub={'Código ' + e.codigo} onPress={() => hojas.abrir(<HojaInvitar />)} />
-      <FilaAccion icono="ficha" titulo="Volver a cargar el ejemplo" sub={'Reinicia la demo con la familia de ' + e.persona} onPress={() => { hojas.cerrar(); almacen.verEjemplo(); }} />
+      <FilaAccion icono="ayuda" titulo="Ayuda" sub="Preguntas frecuentes y soporte" onPress={() => ir('/ayuda')} />
+      <FilaAccion icono="receta" titulo="Volver a cargar el ejemplo" sub="Reinicia la demo con la familia de Marta" onPress={() => { hojas.cerrar(); almacen.verEjemplo(); router.navigate('/inicio'); }} />
     </Hoja>
+  );
+}
+
+const CAMPOS_FICHA: [keyof Ficha, string, string, ('default' | 'numeric' | 'phone-pad')?][] = [
+  ['edad', 'Edad', 'Ej.: 78', 'numeric'],
+  ['sangre', 'Grupo sanguíneo', 'Ej.: A+'],
+  ['alergias', 'Alergias', 'Ej.: Penicilina'],
+  ['condiciones', 'Condiciones (separadas por comas)', 'Ej.: Hipertensión, diabetes'],
+  ['medico', 'Médico de cabecera y teléfono', 'Ej.: Dra. Ríos · 261 555 0101'],
+  ['obra', 'Obra social', 'Ej.: PAMI'],
+  ['contacto', 'Contacto de emergencia', 'Nombre y apellido'],
+  ['contactoTel', 'Teléfono del contacto', 'Ej.: 261 555 0199', 'phone-pad'],
+];
+
+export function HojaFicha() {
+  const e = useEstado();
+  const hojas = useHojas();
+  const [v, setV] = useState<Ficha>(e.ficha);
+  const [intento, setIntento] = useState(false);
+  const errores: Partial<Record<keyof Ficha, string>> = {
+    edad: !v.edad.trim() || /^\d{1,3}$/.test(v.edad.trim()) ? '' : 'Escriba solo el número, por ejemplo 78.',
+    contactoTel: !v.contactoTel.trim() || /^[\d\s+()-]{6,}$/.test(v.contactoTel.trim()) ? '' : 'Escriba solo números, por ejemplo 261 555 0199.',
+  };
+  const guardar = () => {
+    if (Object.values(errores).some(Boolean)) return setIntento(true);
+    const limpia = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x.trim()])) as Ficha;
+    hojas.cerrar();
+    almacen.ejecutar(C.guardarFicha(limpia));
+  };
+  return (
+    <Hoja titulo="Ficha médica" texto="Todo es opcional. Lo que complete lo ve solo su grupo familiar." principal={{ texto: 'Guardar ficha', onPress: guardar }}>
+      {CAMPOS_FICHA.map(([k, rotulo, ejemplo, teclado]) => (
+        <Campo key={k} rotulo={rotulo} valor={v[k]} onCambio={(t) => setV({ ...v, [k]: t })} placeholder={ejemplo} keyboardType={teclado ?? 'default'}
+          error={errores[k]} mostrarError={intento} />
+      ))}
+    </Hoja>
+  );
+}
+
+/** Acepta «12/8», «120/80» y «12,5/8». */
+const esPresion = (s: string) => /^\d{1,3}([.,]\d)?\/\d{1,3}([.,]\d)?$/.test(s);
+
+export function HojaSigno() {
+  const e = useEstado();
+  const hojas = useHojas();
+  const { hoy, ahora } = useReloj();
+  const [v, setV] = useState({ presion: '', glucemia: '', temperatura: '' });
+  const [intento, setIntento] = useState(false);
+  const p = v.presion.trim(), g = v.glucemia.trim(), t = v.temperatura.trim().replace('.', ',');
+  const errores = {
+    presion: !p || esPresion(p) ? '' : 'Escriba máxima y mínima así: 12/8.',
+    glucemia: !g || (/^\d{2,3}$/.test(g) && +g >= 20 && +g <= 600) ? '' : 'Escriba el valor en mg/dL, por ejemplo 104.',
+    temperatura: !t || (/^\d{2}(,\d)?$/.test(t) && +t.replace(',', '.') >= 34 && +t.replace(',', '.') <= 43) ? '' : 'Escriba la temperatura así: 36,5.',
+  };
+  const vacio = !p && !g && !t;
+  const guardar = () => {
+    if (vacio || Object.values(errores).some(Boolean)) return setIntento(true);
+    const s: Signo = { id: 's' + id(), fecha: hoy, hora: ahora, presion: p, glucemia: g, temperatura: t, quien: e.usuario };
+    hojas.cerrar();
+    almacen.ejecutar(C.registrarSigno(s));
+    router.navigate('/signos' as never);
+  };
+  return (
+    <Hoja titulo="Registrar medición" texto={'Hoy, ' + ahora + '. Complete solo lo que midió.'} principal={{ texto: 'Guardar medición', onPress: guardar }}>
+      <Campo rotulo="Presión arterial (cmHg)" valor={v.presion} onCambio={(x) => setV({ ...v, presion: x })} placeholder="Ej.: 12/8" keyboardType="numbers-and-punctuation" error={errores.presion} mostrarError={intento} />
+      <Campo rotulo="Glucemia (mg/dL)" valor={v.glucemia} onCambio={(x) => setV({ ...v, glucemia: x })} placeholder="Ej.: 104" keyboardType="numeric" error={errores.glucemia} mostrarError={intento} />
+      <Campo rotulo="Temperatura (°C)" valor={v.temperatura} onCambio={(x) => setV({ ...v, temperatura: x })} placeholder="Ej.: 36,5" keyboardType="decimal-pad" error={errores.temperatura} mostrarError={intento} />
+      {vacio && intento ? <T v="fuerte" accessibilityRole="alert" style={{ fontSize: 14 }}>Complete al menos un valor.</T> : null}
+    </Hoja>
+  );
+}
+
+export function HojaVerSigno({ s }: { s: Signo }) {
+  const hojas = useHojas();
+  return (
+    <Hoja titulo={'Medición de ' + s.quien} texto={aTexto(s.fecha) + ', ' + s.hora + '\n' + textoSigno(s)} secundaria={{ texto: 'Cerrar' }}>
+      <FilaAccion icono="borrar" peligro titulo="Eliminar medición" sub="Puede deshacerlo enseguida" onPress={() => { hojas.cerrar(); almacen.ejecutar(C.eliminarSigno(s)); }} />
+    </Hoja>
+  );
+}
+
+export function HojaNumeros() {
+  const e = useEstado();
+  const hojas = useHojas();
+  const [v, setV] = useState<Urgencias>(e.urgencias);
+  const [intento, setIntento] = useState(false);
+  const tel = (x: string) => (/^[\d\s+()-]{2,}$/.test(x.trim()) ? '' : x.trim() ? 'Escriba solo números.' : OBLIGATORIO);
+  const errores = { num1Nombre: v.num1Nombre.trim() ? '' : OBLIGATORIO, num1: tel(v.num1), num2Nombre: v.num2Nombre.trim() ? '' : OBLIGATORIO, num2: tel(v.num2) };
+  const c = (k: keyof Urgencias) => (x: string) => setV({ ...v, [k]: x });
+  const guardar = () => {
+    if (Object.values(errores).some(Boolean)) return setIntento(true);
+    hojas.cerrar();
+    almacen.ejecutar(C.guardarUrgencias({ num1Nombre: v.num1Nombre.trim(), num1: v.num1.trim(), num2Nombre: v.num2Nombre.trim(), num2: v.num2.trim() }));
+  };
+  return (
+    <Hoja titulo="Números de emergencia" texto="Son los que marca el botón SOS. En Argentina: 107 y 911." principal={{ texto: 'Guardar números', onPress: guardar }}>
+      <Campo rotulo="Servicio médico" valor={v.num1Nombre} onCambio={c('num1Nombre')} placeholder="Ej.: Emergencias médicas" error={errores.num1Nombre} mostrarError={intento} />
+      <Campo rotulo="Número médico" valor={v.num1} onCambio={c('num1')} placeholder="Ej.: 107" keyboardType="phone-pad" error={errores.num1} mostrarError={intento} />
+      <Campo rotulo="Segundo servicio" valor={v.num2Nombre} onCambio={c('num2Nombre')} placeholder="Ej.: Policía y bomberos" error={errores.num2Nombre} mostrarError={intento} />
+      <Campo rotulo="Número del segundo servicio" valor={v.num2} onCambio={c('num2')} placeholder="Ej.: 911" keyboardType="phone-pad" error={errores.num2} mostrarError={intento} />
+    </Hoja>
+  );
+}
+
+export function HojaEliminarCuenta() {
+  const hojas = useHojas();
+  return (
+    <Hoja
+      titulo="¿Eliminar su cuenta?"
+      texto="Se borran su cuenta y sus datos de este teléfono. El grupo familiar y lo que registró siguen disponibles para el resto de la familia."
+      principal={{ texto: 'Sí, eliminar mi cuenta', variante: 'peligro', onPress: () => { hojas.cerrar(); almacen.eliminarCuenta().then(() => { almacen.avisar('Cuenta eliminada'); router.replace('/ingreso'); }); } }}
+    />
   );
 }
 
