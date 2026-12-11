@@ -14,6 +14,7 @@ import { useReloj } from '../estado/reloj';
 import { FUENTE, useTema } from '../tema/tema';
 import { FilaAccion, T } from './base';
 import { Campo } from './Campo';
+import { Cajon } from './Cajon';
 import { Hoja, useHojas } from './Hoja';
 
 const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -347,22 +348,25 @@ export function HojaMenu() {
   const { oscuro, alternar } = useTema();
   const ir = (ruta: string) => { hojas.cerrar(); router.push(ruta as never); };
   return (
-    <Hoja
+    <Cajon
       titulo={e.usuario}
-      texto={'Integrante de la familia de ' + e.persona + '.'}
-      principal={{ texto: 'Cerrar sesión', onPress: () => { hojas.cerrar(); almacen.salir().then(() => router.replace('/ingreso')); } }}
-      secundaria={{ texto: 'Volver' }}
-    >
-      <FilaAccion icono="persona" titulo="Mi cuenta" sub="Nombre, correo y contraseña" onPress={() => ir('/cuenta')} />
-      <FilaAccion icono="ficha" titulo={'Ficha médica de ' + e.persona} sub="Alergias, condiciones y contactos" onPress={() => ir('/ficha')} />
-      <FilaAccion icono="calendario" titulo="Historial" sub="Cumplimiento del mes y faltantes" onPress={() => ir('/historial')} />
-      <FilaAccion icono="signos" titulo="Signos vitales" sub="Presión, glucemia y temperatura" onPress={() => ir('/signos')} />
-      <FilaAccion icono="campana" titulo="Notificaciones" sub="Atrasos, turnos y reposiciones" onPress={() => ir('/notificaciones')} />
-      <FilaAccion icono={oscuro ? 'sol' : 'luna'} titulo="Apariencia" sub={oscuro ? 'Oscura · toque para pasar a clara' : 'Clara · toque para pasar a oscura'} onPress={() => { alternar(); hojas.cerrar(); }} />
-      <FilaAccion icono="invitar" titulo="Invitar a un familiar" sub={'Código ' + e.codigo} onPress={() => hojas.abrir(<HojaInvitar />)} />
-      <FilaAccion icono="ayuda" titulo="Ayuda" sub="Preguntas frecuentes y soporte" onPress={() => ir('/ayuda')} />
-      <FilaAccion icono="receta" titulo="Volver a cargar el ejemplo" sub="Reinicia la demo con la familia de Marta" onPress={() => { hojas.cerrar(); almacen.verEjemplo(); router.navigate('/inicio'); }} />
-    </Hoja>
+      subtitulo={'Integrante de la familia de ' + e.persona + '.'}
+      inicial={e.usuario.slice(0, 1).toUpperCase()}
+      cuidado={[
+        { icono: 'ficha', titulo: 'Ficha médica de ' + e.persona, sub: 'Alergias, condiciones y contactos', ir: () => ir('/ficha') },
+        { icono: 'calendario', titulo: 'Historial', sub: 'Cumplimiento del mes y faltantes', ir: () => ir('/historial') },
+        { icono: 'signos', titulo: 'Signos vitales', sub: 'Presión, glucemia y temperatura', ir: () => ir('/signos') },
+        { icono: 'campana', titulo: 'Notificaciones', sub: 'Atrasos, turnos y reposiciones', ir: () => ir('/notificaciones') },
+        { icono: 'invitar', titulo: 'Invitar a un familiar', sub: 'Código ' + e.codigo, ir: () => hojas.abrir(<HojaInvitar />) },
+        { icono: 'ayuda', titulo: 'Ayuda', sub: 'Preguntas frecuentes y soporte', ir: () => ir('/ayuda') },
+      ]}
+      preferencias={[
+        { icono: 'persona', titulo: 'Mi cuenta', sub: 'Nombre, correo y contraseña', ir: () => ir('/cuenta') },
+        { icono: oscuro ? 'sol' : 'luna', titulo: 'Modo oscuro', sub: oscuro ? 'Activado' : 'Desactivado', interruptor: oscuro, ir: alternar },
+        { icono: 'receta', titulo: 'Volver a cargar el ejemplo', sub: 'Reinicia la demo con la familia de Marta', ir: () => { hojas.cerrar(); almacen.verEjemplo(); router.navigate('/inicio'); } },
+      ]}
+      salir={() => { hojas.cerrar(); almacen.salir().then(() => router.replace('/ingreso')); }}
+    />
   );
 }
 

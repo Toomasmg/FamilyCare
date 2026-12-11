@@ -26,7 +26,7 @@ App en Expo (React Native) del diseño aprobado por la profesora (artifact «Fam
 
 Modo claro y oscuro (sigue al teléfono, se cambia desde el menú ☰), letra que respeta el tamaño elegido en el teléfono y toques de 44 px como mínimo.
 
-**Recordatorios en el teléfono** (`src/estado/notificaciones.ts`, con `expo-notifications`): a la hora de cada toma pendiente de hoy y de mañana, otro a los 31 minutos si sigue sin marcarse, y la noche anterior a cada turno. La notificación de una toma trae «Marcar como administrado» y «Posponer 10 min», que funcionan sin abrir la app; tocarla abre el Recordatorio. Se reprograman solas con cada cambio. En la web no hay notificaciones locales.
+**Recordatorios en el teléfono** (`src/estado/notificaciones.ts`, con `expo-notifications`): a la hora de cada toma pendiente de hoy y de mañana, otro a los 30 minutos si sigue sin marcarse, y la noche anterior a cada turno. La notificación de una toma trae «Marcar como administrado» y «Posponer 10 min», que funcionan sin abrir la app; tocarla abre el Recordatorio. Se reprograman solas con cada cambio. En la web no hay notificaciones locales.
 
 Lo que depende del servidor de Tomás (ver [`../docs/api-mobile.md`](../docs/api-mobile.md)): validar contraseñas, mandar el correo de recuperación, unirse con códigos que no sean el de ejemplo y el aviso push a **toda** la familia cuando algo se atrasa (los recordatorios de arriba son de cada teléfono).
 

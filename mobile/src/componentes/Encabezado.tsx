@@ -13,7 +13,7 @@ export function Encabezado({ titulo, subtitulo }: { titulo: string; subtitulo: s
   const arriba = useSafeAreaInsets().top;
   return (
     <View style={[estilos.caja, { paddingTop: arriba + 12 }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Abrir el menú de su cuenta" onPress={() => hojas.abrir(<HojaMenu />)} style={estilos.menu}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Abrir el menú de su cuenta" onPress={() => hojas.abrir(<HojaMenu />, 'izquierda')} style={estilos.menu}>
         <Icono nombre="menu" color={c.titulo} grosor={2.2} />
       </Pressable>
       <View style={{ flex: 1 }}>

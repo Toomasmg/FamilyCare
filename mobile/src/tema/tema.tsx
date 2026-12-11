@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+
 import { CLARO, OSCURO, type Paleta } from './colores';
 
 // Tipografía del diseño: Bricolage Grotesque para títulos y cifras, Figtree para el texto.
@@ -30,12 +30,10 @@ type ValorTema = {
 const ContextoTema = createContext<ValorTema | null>(null);
 
 export function ProveedorTema({ children }: { children: ReactNode }) {
-  const sistema = useColorScheme();
-  // null = sigue al sistema; true/false = elegido a mano desde el menú.
-  const [elegido, setElegido] = useState<boolean | null>(null);
-  const oscuro = elegido ?? sistema === 'dark';
+  // Siempre se abre en modo claro, aunque el teléfono esté en oscuro; el oscuro se elige a mano desde el menú.
+  const [oscuro, setOscuro] = useState(false);
   const valor = useMemo<ValorTema>(
-    () => ({ c: oscuro ? OSCURO : CLARO, oscuro, alternar: () => setElegido(!oscuro) }),
+    () => ({ c: oscuro ? OSCURO : CLARO, oscuro, alternar: () => setOscuro(!oscuro) }),
     [oscuro],
   );
   return <ContextoTema.Provider value={valor}>{children}</ContextoTema.Provider>;

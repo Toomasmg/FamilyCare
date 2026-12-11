@@ -86,5 +86,5 @@ Lo que la app **no** puede hacer y queda del lado del servidor:
 - **Avisar a la familia** cuando una toma pasa 30 minutos sin marcarse (notificación push). La app muestra «Se avisó a la familia a las 21:30», pero el envío lo hace el servidor.
 - Validar la contraseña, crear cuentas, mandar el correo para recuperar la contraseña y unir a alguien con el código de invitación.
 
-Los recordatorios de cada teléfono (la hora de la toma, el atraso a los 31 minutos y el turno de mañana) ya los programa la app sola con notificaciones locales; el servidor solo tiene que sumar el aviso push a los **otros** integrantes.
+Los recordatorios de cada teléfono (la hora de la toma, el atraso a los 30 minutos y el turno de mañana) ya los programa la app sola con notificaciones locales; el servidor solo tiene que sumar el aviso push a los **otros** integrantes.
 - Resolver dos cambios al mismo tiempo desde dos teléfonos (hoy el último `PUT` gana).

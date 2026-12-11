@@ -30,7 +30,7 @@ export function aProgramar(e: EstadoCuidado, ahora: Date): Programada[] {
       const datos = { id: m.id, fecha: f };
       lista.push({ cuando: a, titulo: 'Es hora: ' + m.nombre + ' ' + m.dosis, cuerpo: [m.cuando, 'Para ' + e.persona].filter(Boolean).join(' · '), datos: { tipo: 'toma', ...datos } });
       lista.push({
-        cuando: new Date(a.getTime() + (MINUTOS_TOLERANCIA + 1) * 60000),
+        cuando: new Date(a.getTime() + MINUTOS_TOLERANCIA * 60000),
         titulo: 'Atrasado: ' + m.nombre,
         cuerpo: 'Era a las ' + m.hora + ' y nadie lo marcó. ¿Ya se le dio a ' + e.persona + '?',
         datos: { tipo: 'alerta', ...datos },

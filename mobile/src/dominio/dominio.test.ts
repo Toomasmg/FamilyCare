@@ -24,8 +24,8 @@ test('a las 13:49 hay tres administradas y la próxima es Atorvastatina, pendien
 
 test('pasados 30 minutos del horario, la toma queda atrasada', () => {
   const e = marta('21:45');
-  assert.equal(estadoDe(e, HOY, med('ato'), HOY, '21:30').clave, 'pendiente');
-  assert.equal(estadoDe(e, HOY, med('ato'), HOY, '21:31').clave, 'atrasada');
+  assert.equal(estadoDe(e, HOY, med('ato'), HOY, '21:29').clave, 'pendiente');
+  assert.equal(estadoDe(e, HOY, med('ato'), HOY, '21:30').clave, 'atrasada');
   assert.equal(lapso(resumenDe(e, HOY, '21:45').falta), 'Demora de 45 min');
 });
 
@@ -149,13 +149,13 @@ test('el resumen para el médico lleva alergias, medicación y cumplimiento', ()
   assert.doesNotMatch(r, /\n\n\n/);
 });
 
-test('a las 13:49 se programan Atorvastatina hoy, su alerta 31 min después, las de mañana y el turno', () => {
+test('a las 13:49 se programan Atorvastatina hoy, su alerta 30 min después, las de mañana y el turno', () => {
   const ahora = new Date(2026, 11, 9, 13, 49);
   const p = aProgramar(marta(), ahora);
   assert.equal(p[0].titulo, 'Es hora: Atorvastatina 20 mg');
   assert.equal(p[0].cuando.getHours(), 21);
   assert.equal(p[1].datos.tipo, 'alerta');
-  assert.equal(p[1].cuando.getMinutes(), 31);
+  assert.equal(p[1].cuando.getMinutes(), 30);
   assert.ok(p.some((x) => x.datos.tipo === 'turno' && x.titulo === 'Mañana: Control de cardiología'));
   assert.ok(p.every((x) => x.cuando > ahora));
   // Lo ya marcado no se recuerda.

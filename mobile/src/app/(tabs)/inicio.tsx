@@ -57,7 +57,7 @@ export default function Inicio() {
       <LinearGradient colors={heroe} locations={[0, 0.6, 1]} start={{ x: 0.2, y: 0 }} end={{ x: 0.85, y: 1.1 }} style={[estilos.heroe, { paddingTop: arriba + 12 }]}>
         <Image source={require('../../../assets/simbolo.png')} tintColor="#FFFFFF" style={estilos.marcaAgua} aria-hidden />
         <View style={estilos.filaHeroe}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Abrir el menú de su cuenta" onPress={() => hojas.abrir(<HojaMenu />)} style={estilos.toque}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Abrir el menú de su cuenta" onPress={() => hojas.abrir(<HojaMenu />, 'izquierda')} style={estilos.toque}>
             <Icono nombre="menu" color="#FFFFFF" grosor={2.2} />
           </Pressable>
           <T v="titulo" accessibilityRole="header" color="#FFFFFF" style={{ flex: 1 }}>Hola, {e.usuario}</T>
@@ -90,7 +90,7 @@ export default function Inicio() {
 
         <Tarjeta sombra style={{ padding: 0, overflow: 'hidden' }}>
           <View style={[estilos.franja, { backgroundColor: franja.bg }]} accessibilityLiveRegion="polite">
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
               <View style={[estilos.puntito, { backgroundColor: franja.fg }]} />
               <T v="rotulo" color={franja.fg}>{!prox ? 'Plan del día' : atrasada ? 'Medicamento atrasado' : 'Próximo medicamento'}</T>
             </View>
@@ -258,7 +258,7 @@ const estilos = StyleSheet.create({
   punto: { width: 10, height: 10, borderRadius: 5 },
   franja: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingVertical: 10, paddingLeft: 16, paddingRight: 12 },
   puntito: { width: 9, height: 9, borderRadius: 5 },
-  pastilla: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
+  pastilla: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, flexShrink: 0 },
   horario: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16, alignItems: 'center' },
   avisado: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, padding: 10, borderRadius: 12 },
   reponer: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, paddingHorizontal: 14, paddingVertical: 10, borderWidth: 1, borderRadius: 18 },

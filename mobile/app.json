@@ -6,7 +6,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.familycare.app"
@@ -28,13 +28,9 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/simbolo.png",
-          "imageWidth": 160,
-          "backgroundColor": "#F5F4F0",
-          "dark": {
-            "image": "./assets/simbolo.png",
-            "backgroundColor": "#0E1824"
-          }
+          "image": "./assets/splash-vacio.png",
+          "imageWidth": 1,
+          "backgroundColor": "#F5F4F0"
         }
       ],
       [

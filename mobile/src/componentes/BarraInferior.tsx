@@ -1,6 +1,7 @@
 // Barra inferior del diseño: cuatro secciones y el botón «Agregar» en el centro, levantado sobre una
 // muesca. «Agregar» no es una pantalla: abre la hoja con lo que se puede cargar.
 
+import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,7 +22,7 @@ const SECCIONES: Record<string, [string, NombreIcono]> = {
 export const ALTO_BARRA = 68;
 
 export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
-  const { c } = useTema();
+  const { c, oscuro } = useTema();
   const hojas = useHojas();
   const abajo = useSafeAreaInsets().bottom;
   const rutas = state.routes.filter((r) => SECCIONES[r.name]);
@@ -43,13 +44,13 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
         <View style={{ height: 26, justifyContent: 'center' }}>
           <Icono nombre={icono} color={sel ? c.titulo : c.textoSuave} tam={25} grosor={1.7} relleno={sel} />
         </View>
-        <Text maxFontSizeMultiplier={1.2} style={[estilos.nombre, { color: sel ? c.titulo : c.textoSuave, fontFamily: sel ? FUENTE.textoNegrita : FUENTE.textoMedio }]}>{nombre}</Text>
+        <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[estilos.nombre, { color: sel ? c.titulo : c.textoSuave, fontFamily: sel ? FUENTE.textoNegrita : FUENTE.textoMedio }]}>{nombre}</Text>
       </Pressable>
     );
   };
   const nombres = rutas.map((r) => r.name);
   return (
-    <View style={[estilos.barra, { paddingBottom: Math.max(abajo, 12), backgroundColor: c.superficie, borderTopColor: c.borde }]}>
+    <BlurView intensity={30} tint={oscuro ? 'dark' : 'light'} style={[estilos.barra, { paddingBottom: Math.max(abajo, 12), backgroundColor: c.superficie + (oscuro ? 'D9' : 'EB'), borderTopColor: c.borde }]}>
       <Svg width={120} height={22} viewBox="0 0 120 22" style={estilos.muesca} pointerEvents="none">
         <Path d="M0 21.5C20 21.5 24 .5 60 .5S100 21.5 120 21.5V22H0z" fill={c.superficie} />
         <Path d="M0 21.5C20 21.5 24 .5 60 .5S100 21.5 120 21.5" stroke={c.borde} fill="none" />
@@ -59,10 +60,10 @@ export function BarraInferior({ state, navigateToTab }: BottomTabBarProps) {
         <LinearGradient colors={c.centro} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={estilos.centro}>
           <Icono nombre="mas" color={c.sobreCentro} tam={26} grosor={2} />
         </LinearGradient>
-        <Text maxFontSizeMultiplier={1.2} style={[estilos.nombre, { color: c.textoSuave, fontFamily: FUENTE.textoMedio }]}>Agregar</Text>
+        <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[estilos.nombre, { color: c.textoSuave, fontFamily: FUENTE.textoMedio }]}>Agregar</Text>
       </Pressable>
       {nombres.slice(2).map(boton)}
-    </View>
+    </BlurView>
   );
 }
 
@@ -71,6 +72,6 @@ const estilos = StyleSheet.create({
   muesca: { position: 'absolute', top: -22, left: '50%', marginLeft: -60 },
   item: { flex: 1, alignItems: 'center', gap: 4, minHeight: 48 },
   marca: { position: 'absolute', top: -9, width: 28, height: 3, borderBottomLeftRadius: 3, borderBottomRightRadius: 3 },
-  nombre: { fontSize: 12, letterSpacing: 0.1 },
+  nombre: { fontSize: 11, letterSpacing: 0 },
   centro: { width: 52, height: 52, marginTop: -25, borderRadius: 26, alignItems: 'center', justifyContent: 'center', shadowColor: '#101E30', shadowOpacity: 0.5, shadowRadius: 10, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
 });

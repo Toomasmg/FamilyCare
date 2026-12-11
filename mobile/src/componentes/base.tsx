@@ -1,3 +1,4 @@
+import { BlurView } from 'expo-blur';
 // Piezas básicas: texto, botones y tarjetas. Toman los colores del tema, nunca colores sueltos.
 
 import type { ReactNode } from 'react';
@@ -67,9 +68,9 @@ export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, col
 export function Tarjeta({ children, style, sombra }: { children: ReactNode; style?: StyleProp<ViewStyle>; sombra?: boolean }) {
   const { c, oscuro } = useTema();
   return (
-    <View style={[estilos.tarjeta, { backgroundColor: c.superficie, borderColor: c.borde }, sombra && !oscuro && estilos.sombra, style]}>
+    <BlurView intensity={24} tint={oscuro ? 'dark' : 'light'} style={[estilos.tarjeta, { backgroundColor: c.superficie + (oscuro ? 'CC' : 'E6'), borderColor: c.borde }, sombra && !oscuro && estilos.sombra, style]}>
       {children}
-    </View>
+    </BlurView>
   );
 }
 

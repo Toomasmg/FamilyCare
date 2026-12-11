@@ -65,7 +65,7 @@ export function estadoDe(e: EstadoCuidado, fecha: string, med: Medicamento, hoy:
   if (fecha > hoy) return PROGRAMADO;
   if (fecha < hoy) return ATRASADA;
   // Un día pasado sin marcar ya no se puede marcar; hoy sí.
-  return minutos(ahora) - minutos(med.hora) > MINUTOS_TOLERANCIA ? ATRASADA : PENDIENTE;
+  return minutos(ahora) - minutos(med.hora) >= MINUTOS_TOLERANCIA ? ATRASADA : PENDIENTE;
 }
 
 /** La marca solo se ofrece hoy: los días pasados se corrigen desde el historial. */
