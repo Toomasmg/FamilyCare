@@ -41,7 +41,7 @@ export function Campo({ rotulo, valor, onCambio, error, mostrarError, ayuda, ico
           secureTextEntry={clave && !ver}
           maxFontSizeMultiplier={1.5}
           {...props}
-          style={[estilos.input, { color: c.texto, backgroundColor: c.superficie, borderColor: mal ? c.alerta : c.campo, paddingLeft: icono ? 44 : 14 }]}
+          style={[estilos.input, props.multiline && estilos.multilinea, { color: c.texto, backgroundColor: c.superficie, borderColor: mal ? c.alerta : c.campo, paddingLeft: icono ? 44 : 14 }, props.style]}
         />
       </View>
       {atajos?.length ? (
@@ -56,14 +56,14 @@ export function Campo({ rotulo, valor, onCambio, error, mostrarError, ayuda, ico
                 onPress={() => onCambio(sel && !props.keyboardType ? '' : a.valor)}
                 style={[estilos.atajo, { borderColor: sel ? c.azul : c.borde, backgroundColor: sel ? c.celeste : c.superficie }]}
               >
-                <Text maxFontSizeMultiplier={1.3} style={{ fontFamily: FUENTE.textoNegrita, fontSize: 12, color: c.titulo }}>{a.texto}</Text>
+                <Text maxFontSizeMultiplier={1.3} style={{ fontFamily: FUENTE.textoNegrita, fontSize: 12, color: c.titulo, textAlign: 'center' }}>{a.texto.replace(/ (\d{1,2}:\d{2})$/, '\n$1')}</Text>
               </Pressable>
             );
           })}
         </View>
       ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
-        {mal ? <T v="chico" accessibilityRole="alert" color={c.titulo} style={{ marginTop: 5, flex: 1, fontSize: 13 }}>{error}</T>
+        {mal ? <T v="chico" accessibilityRole="alert" color={c.peligro} style={{ marginTop: 5, flex: 1, fontSize: 13 }}>{error}</T>
           : ayuda ? <T v="suave" style={{ marginTop: 5, flex: 1, fontSize: 12 }}>{ayuda}</T> : <View style={{ flex: 1 }} />}
         {clave ? (
           <Pressable accessibilityRole="button" onPress={() => setVer(!ver)} style={{ minHeight: 36, justifyContent: 'center', paddingHorizontal: 4 }}>
@@ -77,6 +77,7 @@ export function Campo({ rotulo, valor, onCambio, error, mostrarError, ayuda, ico
 
 const estilos = StyleSheet.create({
   input: { height: 50, borderWidth: 1.5, borderRadius: 12, paddingRight: 14, fontFamily: FUENTE.texto, fontSize: 16 },
+  multilinea: { height: undefined, minHeight: 96, paddingTop: 13, paddingBottom: 13, textAlignVertical: 'top' },
   icono: { position: 'absolute', left: 16, zIndex: 1 },
   atajos: { flexDirection: 'row', gap: 6, marginTop: 6 },
   atajo: { flex: 1, minHeight: 44, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },

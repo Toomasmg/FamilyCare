@@ -44,7 +44,8 @@ export function resumenDe(e: EstadoCuidado, hoy: string, ahora: string): Resumen
 /** «Faltan 1 h 11 min» / «Demora de 25 min» */
 export function lapso(falta: number) {
   const abs = Math.abs(falta);
-  const texto = (abs >= 60 ? Math.floor(abs / 60) + ' h ' : '') + (abs % 60) + ' min';
+  const horas = Math.floor(abs / 60);
+  const texto = [horas ? horas + ' h' : '', abs % 60 || !horas ? (abs % 60) + ' min' : ''].filter(Boolean).join(' ');
   return falta >= 0 ? 'Faltan ' + texto : 'Demora de ' + texto;
 }
 

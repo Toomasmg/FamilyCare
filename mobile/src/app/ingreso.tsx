@@ -15,7 +15,7 @@ const esCorreo = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
 
 export default function Ingreso() {
   const { c } = useTema();
-  const arriba = useSafeAreaInsets().top;
+  const { top: arriba, bottom: abajo } = useSafeAreaInsets();
   const [correo, setCorreo] = useState('');
   const [clave, setClave] = useState('');
   const [intento, setIntento] = useState(false);
@@ -50,7 +50,7 @@ export default function Ingreso() {
           <Image source={require('../../assets/nombre-oscuro.png')} style={estilos.nombre} aria-hidden />
         </LinearGradient>
 
-        <View style={[estilos.panel, { backgroundColor: c.fondo }]}>
+        <View style={[estilos.panel, { backgroundColor: c.fondo, paddingBottom: Math.max(abajo, 16) + 8 }]}>
           <T v="titulo" accessibilityRole="header" style={{ fontSize: 27, lineHeight: 32, marginBottom: 4 }}>Le damos la bienvenida</T>
           <Campo rotulo="Correo electrónico" icono="correo" valor={correo} onCambio={setCorreo} placeholder="nombre@correo.com"
             keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" error={errores.correo} mostrarError={intento} />

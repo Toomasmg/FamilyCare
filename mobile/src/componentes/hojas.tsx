@@ -175,7 +175,7 @@ export function HojaMedicamento({ med }: { med?: Medicamento }) {
     <Hoja titulo={med ? 'Editar medicamento' : 'Nuevo medicamento'} principal={{ texto: 'Guardar medicamento', onPress: guardar }}>
       <Campo rotulo="Nombre del medicamento" valor={v.nombre} onCambio={cambiar('nombre')} placeholder="Ej.: Ibuprofeno" error={errores.nombre} mostrarError={intento} />
       <Campo rotulo="Dosis" valor={v.dosis} onCambio={cambiar('dosis')} placeholder="Ej.: 400 mg" error={errores.dosis} mostrarError={intento} />
-      <Campo rotulo="Horario" valor={v.hora} onCambio={cambiar('hora')} placeholder="08:30" keyboardType="numbers-and-punctuation" error={errores.hora} mostrarError={intento} atajos={ATAJOS_HORA} />
+      <Campo rotulo="Horario" valor={v.hora} onCambio={cambiar('hora')} placeholder="Ej.: 08:30" keyboardType="numbers-and-punctuation" error={errores.hora} mostrarError={intento} atajos={ATAJOS_HORA} />
       <Campo rotulo="Indicación (opcional)" valor={v.cuando} onCambio={cambiar('cuando')} placeholder="Ej.: Con las comidas" />
       <Campo rotulo="Unidades disponibles (opcional)" valor={v.stock} onCambio={cambiar('stock')} placeholder="Ej.: 30" keyboardType="number-pad" error={errores.stock} mostrarError={intento} />
       <Campo rotulo={repite ? 'Fecha de inicio' : 'Fecha'} valor={v.fecha} onCambio={cambiar('fecha')} placeholder="DD/MM/AAAA" keyboardType="numbers-and-punctuation" error={errores.fecha} mostrarError={intento}
@@ -233,7 +233,7 @@ export function HojaEvento({ tipo, ev }: { tipo: TipoEvento; ev?: Evento }) {
         <>
           <Campo rotulo="Especialidad o profesional" valor={v.nombre} onCambio={cambiar('nombre')} placeholder="Ej.: Cardiología" error={errores.nombre} mostrarError={intento} />
           <Campo rotulo="Fecha" valor={v.fecha} onCambio={cambiar('fecha')} placeholder="DD/MM/AAAA" keyboardType="numbers-and-punctuation" error={errores.fecha} mostrarError={intento} atajos={atajosFecha} />
-          <Campo rotulo="Hora" valor={v.hora} onCambio={cambiar('hora')} placeholder="10:30" keyboardType="numbers-and-punctuation" error={errores.hora} mostrarError={intento} />
+          <Campo rotulo="Hora" valor={v.hora} onCambio={cambiar('hora')} placeholder="Ej.: 10:30" keyboardType="numbers-and-punctuation" error={errores.hora} mostrarError={intento} />
           <Campo rotulo="Acompaña (opcional)" valor={v.acompania} onCambio={cambiar('acompania')} placeholder="Ej.: Lucía" atajos={integrantes} />
           <Campo rotulo="Lugar (opcional)" valor={v.lugar} onCambio={cambiar('lugar')} placeholder="Ej.: Sanatorio, 2.º piso" />
         </>

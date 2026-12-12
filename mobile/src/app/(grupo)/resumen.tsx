@@ -47,8 +47,8 @@ export default function Resumen() {
           <T v="seccion" style={{ fontSize: 15, marginBottom: 4 }}>{b.titulo}</T>
           {b.filas.map(([a, x], i) => (
             <View key={i} style={[estilos.fila, { borderTopColor: c.bordeSuave }]}>
-              <T v="fuerte" color={c.titulo} style={{ fontSize: 13, flexShrink: 1 }}>{a}</T>
-              <T v="suave" style={{ textAlign: 'right', flexShrink: 1 }}>{x}</T>
+              <T v="fuerte" color={c.titulo} style={{ fontSize: 13 }}>{a}</T>
+              {x ? <T v="suave" style={{ textAlign: 'right', marginLeft: 'auto' }}>{x}</T> : null}
             </View>
           ))}
         </Tarjeta>
@@ -62,5 +62,5 @@ export default function Resumen() {
 
 const estilos = StyleSheet.create({
   alergia: { alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, overflow: 'hidden', fontSize: 14 },
-  fila: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 6, borderTopWidth: 1 },
+  fila: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12, rowGap: 2, paddingVertical: 6, borderTopWidth: 1 },
 });

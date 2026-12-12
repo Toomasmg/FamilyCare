@@ -20,12 +20,14 @@ type Props = {
   children: ReactNode;
   /** Acción a la derecha del título (por ejemplo «Editar números»). */
   accion?: ReactNode;
+  /** Acción larga que va en su propia fila bajo el título, para no cortarlo. */
+  accionAbajo?: ReactNode;
   /** A dónde vuelve si no hay pantalla anterior (abrió la app desde una notificación). */
   volverA?: string;
 };
 
 /** Pantalla interna: Volver, título y cuerpo con scroll. La usan Ficha, Historial, Ayuda y las demás. */
-export function Vista({ titulo, children, accion, volverA = '/inicio' }: Props) {
+export function Vista({ titulo, children, accion, accionAbajo, volverA = '/inicio' }: Props) {
   const { c } = useTema();
   const { top, bottom } = useSafeAreaInsets();
   const { sesion } = useCuidado();
@@ -40,6 +42,7 @@ export function Vista({ titulo, children, accion, volverA = '/inicio' }: Props) 
         {accion}
         <Image source={require('../../assets/simbolo.png')} style={estilos.simbolo} accessibilityLabel="Familycare" />
       </View>
+      {accionAbajo ? <View style={{ alignItems: 'flex-end', paddingHorizontal: 16 }}>{accionAbajo}</View> : null}
       <ScrollView contentContainerStyle={[estilos.cuerpo, { paddingBottom: sesion ? 24 : Math.max(bottom, 16) + 24 }]} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>

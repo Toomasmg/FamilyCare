@@ -52,10 +52,11 @@ export default function Raiz() {
     if (listo) reprogramar(estado);
   }, [listo, estado]);
 
-  // La intro de la marca no necesita ni las tipografías ni los datos: se muestra de inmediato y la
-  // pantalla de carga espera a los datos recién al pasar a la siguiente.
+  // La pantalla nativa (el símbolo) se oculta cuando la intro ya está dibujada (ver index.tsx); este plazo es solo
+  // una red de seguridad por si esa pantalla no llegara a mostrarse.
   useEffect(() => {
-    SplashScreen.hideAsync();
+    const t = setTimeout(() => SplashScreen.hideAsync(), 4000);
+    return () => clearTimeout(t);
   }, []);
 
   return (

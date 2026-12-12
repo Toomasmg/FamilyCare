@@ -83,7 +83,7 @@ export function Hoja({ titulo, texto, children, principal, secundaria }: HojaPro
   const { cerrar } = useHojas();
   const abajo = useSafeAreaInsets().bottom;
   return (
-    <Vidrio intensidad={45} style={[estilos.hoja, { backgroundColor: c.fondo + 'D6', paddingBottom: Math.max(abajo, 12), borderColor: c.borde }]}>
+    <Vidrio intensidad={45} style={[estilos.hoja, { backgroundColor: c.fondo + 'F0', paddingBottom: Math.max(abajo, 12), borderColor: c.borde }]}>
       <View accessibilityViewIsModal style={{ flexShrink: 1 }}>
         <View style={[estilos.manija, { backgroundColor: c.plata }]} />
         <T v="titulo" accessibilityRole="header" style={{ fontSize: 21, marginHorizontal: 22, marginTop: 8, marginBottom: 10 }}>{titulo}</T>

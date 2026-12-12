@@ -20,7 +20,7 @@ export default function Emergencia() {
   const meds = e.meds.filter((m) => !m.solo).sort((a, b) => a.hora.localeCompare(b.hora));
 
   return (
-    <Vista titulo="Emergencia" accion={<Boton texto="Editar números" variante="texto" tamTexto={14} onPress={() => hojas.abrir(<HojaNumeros />)} style={{ paddingHorizontal: 6 }} />}>
+    <Vista titulo="Emergencia" accionAbajo={<Boton texto="Editar números" variante="texto" tamTexto={14} onPress={() => hojas.abrir(<HojaNumeros />)} style={{ paddingHorizontal: 6 }} />}>
       <View style={[estilos.principal, { backgroundColor: c.sos }]}>
         <T v="fuerte" color={c.sosTexto}>{u.num1Nombre}</T>
         <T style={{ fontFamily: FUENTE.titulo, fontSize: u.num1.length > 8 ? 26 : u.num1.length > 4 ? 34 : 52, color: c.sosTexto, lineHeight: 60 }}>{u.num1}</T>

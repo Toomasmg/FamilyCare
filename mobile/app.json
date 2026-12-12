@@ -28,8 +28,8 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash-vacio.png",
-          "imageWidth": 1,
+          "image": "./assets/intro/simbolo-recorte.png",
+          "imageWidth": 173,
           "backgroundColor": "#F5F4F0"
         }
       ],

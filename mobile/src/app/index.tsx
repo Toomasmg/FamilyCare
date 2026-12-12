@@ -2,7 +2,7 @@
 // Un toque la saltea. Como en el prototipo, la entrada de la marca se muestra completa aunque «reducir
 // movimiento» esté activo: es breve (≈ 3,7 s), no parpadea y no tiene desplazamientos bruscos.
 
-import { router } from 'expo-router';
+import { router, SplashScreen } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import { IntroMarca } from '../componentes/IntroMarca';
@@ -30,7 +30,7 @@ export default function Carga() {
   return (
     <Pressable onPress={seguir} accessibilityRole="button" accessibilityLabel="Familycare, cuidado y bienestar. Toque para continuar" style={estilos.fondo}>
       <Animated.View style={{ opacity: salida, alignItems: 'center', justifyContent: 'center' }}>
-        <IntroMarca ancho={300} alTerminar={seguir} />
+        <IntroMarca ancho={300} alTerminar={seguir} alMostrar={() => SplashScreen.hideAsync()} />
       </Animated.View>
     </Pressable>
   );

@@ -1,4 +1,3 @@
-import { BlurView } from 'expo-blur';
 // Piezas básicas: texto, botones y tarjetas. Toman los colores del tema, nunca colores sueltos.
 
 import type { ReactNode } from 'react';
@@ -60,7 +59,7 @@ export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, col
       ]}
     >
       {icono ? <Icono nombre={icono} color={k.texto} tam={19} grosor={2.4} /> : null}
-      <Text maxFontSizeMultiplier={1.4} style={[estilos.botonTexto, { color: k.texto, fontSize: tamTexto ?? (variante === 'texto' ? 15 : 16) }]}>{texto}</Text>
+      <Text maxFontSizeMultiplier={1.4} style={[estilos.botonTexto, { flexShrink: 1, textAlign: 'center' }, { color: k.texto, fontSize: tamTexto ?? (variante === 'texto' ? 15 : 16) }]}>{texto}</Text>
     </Pressable>
   );
 }
@@ -68,9 +67,9 @@ export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, col
 export function Tarjeta({ children, style, sombra }: { children: ReactNode; style?: StyleProp<ViewStyle>; sombra?: boolean }) {
   const { c, oscuro } = useTema();
   return (
-    <BlurView intensity={24} tint={oscuro ? 'dark' : 'light'} style={[estilos.tarjeta, { backgroundColor: c.superficie + (oscuro ? 'CC' : 'E6'), borderColor: c.borde }, sombra && !oscuro && estilos.sombra, style]}>
+    <View style={[estilos.tarjeta, { backgroundColor: c.superficie, borderColor: c.borde }, sombra && !oscuro && estilos.sombra, style]}>
       {children}
-    </BlurView>
+    </View>
   );
 }
 

@@ -90,7 +90,7 @@ export default function Inicio() {
 
         <Tarjeta sombra style={{ padding: 0, overflow: 'hidden' }}>
           <View style={[estilos.franja, { backgroundColor: franja.bg }]} accessibilityLiveRegion="polite">
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <View style={[estilos.puntito, { backgroundColor: franja.fg }]} />
               <T v="rotulo" color={franja.fg}>{!prox ? 'Plan del día' : atrasada ? 'Medicamento atrasado' : 'Próximo medicamento'}</T>
             </View>
@@ -256,7 +256,7 @@ const estilos = StyleSheet.create({
   sobre: { marginTop: -40, marginHorizontal: 16, gap: 10 },
   alerta: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, padding: 12 },
   punto: { width: 10, height: 10, borderRadius: 5 },
-  franja: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingVertical: 10, paddingLeft: 16, paddingRight: 12 },
+  franja: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 8, rowGap: 6, paddingVertical: 10, paddingLeft: 16, paddingRight: 12 },
   puntito: { width: 9, height: 9, borderRadius: 5 },
   pastilla: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, flexShrink: 0 },
   horario: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16, alignItems: 'center' },
@@ -264,7 +264,7 @@ const estilos = StyleSheet.create({
   reponer: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, paddingHorizontal: 14, paddingVertical: 10, borderWidth: 1, borderRadius: 18 },
   margen: { marginHorizontal: 16 },
   fila: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, paddingVertical: 10 },
-  cabecera: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  cabecera: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 8 },
   dadas: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
   toma: { flexDirection: 'row', alignItems: 'stretch', gap: 12, minHeight: 62 },
   riel: { width: 34, alignItems: 'center', justifyContent: 'center' },
