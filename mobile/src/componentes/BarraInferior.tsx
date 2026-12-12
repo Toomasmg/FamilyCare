@@ -50,9 +50,9 @@ export function BarraInferior({ state, navigateToTab }: Pick<BottomTabBarProps, 
   const nombres = rutas.map((r) => r.name);
   return (
     <View style={[estilos.barra, { paddingBottom: Math.max(abajo, 12) + 6, backgroundColor: c.superficie, borderTopColor: c.borde }]}>
-      <Svg width={120} height={23} viewBox="0 0 120 23" style={estilos.muesca} pointerEvents="none">
-        <Path d="M0 22.5C20 22.5 24 .5 60 .5S100 22.5 120 22.5V23H0z" fill={c.superficie} />
-        <Path d="M0 22.5C20 22.5 24 .5 60 .5S100 22.5 120 22.5" stroke={c.borde} fill="none" />
+      <Svg width={120} height={26} viewBox="0 0 120 26" style={estilos.muesca} pointerEvents="none">
+        <Path d="M0 25.5C20 25.5 24 .5 60 .5S100 25.5 120 25.5V26H0z" fill={c.superficie} />
+        <Path d="M0 25.5C20 25.5 24 .5 60 .5S100 25.5 120 25.5" stroke={c.borde} strokeWidth={1} fill="none" />
       </Svg>
       {nombres.slice(0, 2).map(boton)}
       <Pressable accessibilityRole="button" accessibilityLabel="Agregar medicamento, visita, turno o aviso" onPress={() => hojas.abrir(<HojaAgregar />)} style={estilos.item}>
@@ -70,7 +70,7 @@ export function BarraInferior({ state, navigateToTab }: Pick<BottomTabBarProps, 
 
 const estilos = StyleSheet.create({
   barra: { flexDirection: 'row', alignItems: 'flex-start', paddingTop: 8, paddingHorizontal: 6, borderTopWidth: 1 },
-  muesca: { position: 'absolute', top: -24, left: '50%', marginLeft: -60 },
+  muesca: { position: 'absolute', top: -26, left: '50%', marginLeft: -54 },
   item: { flex: 1, alignItems: 'center', gap: 4, minHeight: 48 },
   marca: { position: 'absolute', top: -9, width: 28, height: 3, borderBottomLeftRadius: 3, borderBottomRightRadius: 3 },
   nombre: { fontSize: 11, letterSpacing: 0 },
