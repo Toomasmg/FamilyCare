@@ -70,7 +70,7 @@ export default function Familia() {
                 <Icono nombre={a.urgente ? 'triangulo' : 'campana'} color={c.titulo} tam={20} />
               </View>
               <View style={{ flex: 1 }}>
-                {a.urgente ? <View style={[estilos.prioritario, { backgroundColor: c.alertaBg }]}><T v="chico" color={c.titulo} style={{ fontSize: 11 }}>Prioritario</T></View> : null}
+                {a.urgente ? <View style={[estilos.prioritario, { backgroundColor: c.alertaBg }]}><T v="chico" color={c.titulo}>Prioritario</T></View> : null}
                 <T v="fuerte" color={c.titulo}>{a.titulo}</T>
                 <T v="suave" style={{ marginTop: 2 }}>{a.detalle}</T>
                 <T v="chico" color={c.azulTexto} style={{ textAlign: 'right', marginTop: 6 }}>Editar o eliminar ›</T>

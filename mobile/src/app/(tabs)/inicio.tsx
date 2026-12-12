@@ -102,7 +102,7 @@ export default function Inicio() {
           <View style={{ padding: 16, paddingTop: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <View style={{ flex: 1 }}>
-                <T v="fuerte" color={c.titulo} style={{ fontSize: 19, lineHeight: 24 }}>
+                <T v="fuerte" color={c.titulo} style={{ fontSize: 18, lineHeight: 23 }}>
                   {prox ? prox.med.nombre : r.omitidas ? 'Plan del día cerrado' : total ? 'Todo administrado' : 'Sin medicamentos'}
                 </T>
                 <T v="cuerpo" style={{ marginTop: 2 }}>
@@ -113,7 +113,7 @@ export default function Inicio() {
               </View>
               {prox ? (
                 <View style={[estilos.horario, { backgroundColor: c.celeste }]}>
-                  <T v="chico" color={c.textoSuave} style={{ fontSize: 11 }}>Horario</T>
+                  <T v="chico" color={c.textoSuave}>Horario</T>
                   <T style={{ fontFamily: FUENTE.titulo, fontSize: 26, lineHeight: 30, color: c.titulo }}>{prox.med.hora}</T>
                 </View>
               ) : null}

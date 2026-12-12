@@ -47,7 +47,7 @@ export default function Medicacion() {
               <Icono nombre="volver" color={c.azulTexto} tam={20} grosor={2} />
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel="Volver a hoy" onPress={() => setDia(hoy)} style={{ flex: 1, minHeight: 44, justifyContent: 'center' }}>
-              <T style={{ fontFamily: FUENTE.titulo, fontSize: 14, color: c.titulo, textAlign: 'center' }} numberOfLines={2}>
+              <T style={{ fontFamily: FUENTE.titulo, fontSize: 16, color: c.titulo, textAlign: 'center' }} numberOfLines={2}>
                 {DIAS[d.getDay()]} {d.getDate()} de {MESES[d.getMonth()]} de {d.getFullYear()}
               </T>
             </Pressable>
@@ -68,8 +68,8 @@ export default function Medicacion() {
                   onPress={() => setDia(s.fecha)}
                   style={[estilos.dia, { borderColor: s.fecha === hoy && !sel ? c.azul : 'transparent', backgroundColor: sel ? c.azul : 'transparent' }]}
                 >
-                  <T v="chico" color={sel ? c.sobreAzul : c.texto} style={{ fontSize: 11 }}>{DIAS_CORTOS[x.getDay()]}</T>
-                  <T style={{ fontFamily: FUENTE.textoNegrita, fontSize: 17, color: sel ? c.sobreAzul : c.texto }}>{x.getDate()}</T>
+                  <T v="chico" color={sel ? c.sobreAzul : c.texto}>{DIAS_CORTOS[x.getDay()]}</T>
+                  <T style={{ fontFamily: FUENTE.textoNegrita, fontSize: 16, color: sel ? c.sobreAzul : c.texto }}>{x.getDate()}</T>
                   <View style={[estilos.puntoDia, { backgroundColor: sel ? c.sobreAzul : tono(c, s.tono === 'ok' ? 'ok' : s.tono === 'alerta' ? 'alerta' : 'plata').punto }]} />
                 </Pressable>
               );
@@ -151,7 +151,7 @@ const estilos = StyleSheet.create({
   puntoDia: { width: 6, height: 6, borderRadius: 3 },
   resumen: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8, paddingTop: 9, paddingHorizontal: 4, borderTopWidth: 1 },
   segmento: { flex: 1, height: 7, borderRadius: 4 },
-  hora: { width: 56, paddingTop: 15, textAlign: 'right', fontFamily: FUENTE.titulo, fontSize: 15 },
+  hora: { width: 56, paddingTop: 15, textAlign: 'right', fontFamily: FUENTE.titulo, fontSize: 16 },
   riel: { width: 26, alignItems: 'center' },
   rielLinea: { position: 'absolute', top: 0, bottom: 0, width: 2 },
   nodo: { marginTop: 13, width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },

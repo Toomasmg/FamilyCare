@@ -28,7 +28,7 @@ function Grupo({ filas }: { filas: FilaCajon[] }) {
         >
           <Icono nombre={f.icono} color={c.azulTexto} tam={22} grosor={1.7} acento={c.azulClaro} />
           <View style={{ flex: 1, minWidth: 0 }}>
-            <T v="fuerte" style={{ fontSize: 15 }}>{f.titulo}</T>
+            <T v="fuerte">{f.titulo}</T>
             <T v="suave" style={{ fontSize: 12 }}>{f.sub}</T>
           </View>
           {f.interruptor === undefined
@@ -74,7 +74,7 @@ export function Cajon({ titulo, subtitulo, inicial, cuidado, preferencias, salir
           style={({ pressed }) => [estilos.salir, { backgroundColor: c.superficie + 'AD', borderColor: c.borde + 'B3' }, pressed && { backgroundColor: c.celeste + '99' }]}
         >
           <Icono nombre="salir" color={c.titulo} tam={19} grosor={1.9} />
-          <T v="fuerte" style={{ fontSize: 15 }}>Cerrar sesión</T>
+          <T v="fuerte">Cerrar sesión</T>
         </Pressable>
         <View style={estilos.marca}>
           <Image source={require('../../assets/simbolo.png')} style={{ width: 18, height: 18, resizeMode: 'contain' }} accessible={false} />

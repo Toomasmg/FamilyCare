@@ -49,7 +49,7 @@ export default function FichaMedica() {
         {datos.map(([r, largo, v]) => (
           <View key={r} style={[estilos.dato, { backgroundColor: c.superficie, borderColor: c.borde }]} accessible accessibilityLabel={largo + ': ' + v}>
             <T v="chico" color={c.textoSuave}>{r}</T>
-            <T v="fuerte" color={c.titulo} style={{ fontSize: 17, marginTop: 2 }}>{v}</T>
+            <T v="fuerte" color={c.titulo} style={{ fontSize: 16, marginTop: 2 }}>{v}</T>
           </View>
         ))}
       </View>

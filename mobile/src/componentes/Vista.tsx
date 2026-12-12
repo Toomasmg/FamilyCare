@@ -69,8 +69,8 @@ export function Vacio({ icono, titulo, texto, children }: { icono: Parameters<ty
       <View style={[estilos.vacioIcono, { backgroundColor: c.celeste }]}>
         <Icono nombre={icono} color={c.azulTexto} tam={26} acento={c.azulClaro} />
       </View>
-      <T v="subtitulo" style={{ textAlign: 'center', fontSize: 17 }}>{titulo}</T>
-      <T v="suave" style={{ textAlign: 'center', fontSize: 14, lineHeight: 20 }}>{texto}</T>
+      <T v="subtitulo" style={{ textAlign: 'center' }}>{titulo}</T>
+      <T v="suave" style={{ textAlign: 'center' }}>{texto}</T>
       {children}
     </View>
   );

@@ -49,7 +49,7 @@ export default function Emergencia() {
 
       <Seccion>Para informar al médico</Seccion>
       <Tarjeta style={{ gap: 6 }}>
-        <T v="subtitulo" style={{ fontSize: 17 }}>{personaEdad(e)}</T>
+        <T v="subtitulo">{personaEdad(e)}</T>
         {f.sangre ? <T v="fuerte" color={c.titulo}>Grupo {f.sangre}</T> : null}
         <T v="fuerte" color={c.titulo} style={[estilos.alergia, { backgroundColor: f.alergias ? c.alertaBg : c.bordeSuave }]}>Alergia: {f.alergias || 'ninguna cargada'}</T>
         {condicionesDe(e).length ? <T v="cuerpo">{condicionesDe(e).join(' · ')}</T> : null}

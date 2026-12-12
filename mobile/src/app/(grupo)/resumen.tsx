@@ -44,7 +44,7 @@ export default function Resumen() {
       </Tarjeta>
       {bloques.map((b) => (
         <Tarjeta key={b.titulo} style={{ paddingVertical: 12 }}>
-          <T v="seccion" style={{ fontSize: 15, marginBottom: 4 }}>{b.titulo}</T>
+          <T v="seccion" style={{ marginBottom: 4 }}>{b.titulo}</T>
           {b.filas.map(([a, x], i) => (
             <View key={i} style={[estilos.fila, { borderTopColor: c.bordeSuave }]}>
               <T v="fuerte" color={c.titulo} style={{ fontSize: 13 }}>{a}</T>

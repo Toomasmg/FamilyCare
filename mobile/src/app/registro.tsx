@@ -135,7 +135,7 @@ export default function Registro() {
         <>
           <View style={[estilos.codigo, { borderColor: c.azul, backgroundColor: c.superficie }]}>
             <T v="chico" color={c.textoSuave}>Código de su grupo familiar</T>
-            <T selectable style={{ fontFamily: FUENTE.titulo, fontSize: 32, letterSpacing: 2.4, color: c.titulo, marginVertical: 6 }}>{codigo}</T>
+            <T selectable style={{ fontFamily: FUENTE.titulo, fontSize: 28, letterSpacing: 2.4, color: c.titulo, marginVertical: 6 }}>{codigo}</T>
             <Boton texto={copiado === 'ok' ? 'Copiado' : 'Copiar código'} icono={copiado === 'ok' ? 'check' : 'copiar'} variante="contorno" alto={44} onPress={copiar} />
           </View>
           {copiado === 'fallo' ? <Caja texto="No se pudo copiar. Mantenga presionado el código para copiarlo." /> : null}

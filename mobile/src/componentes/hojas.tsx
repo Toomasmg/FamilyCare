@@ -324,7 +324,7 @@ export function HojaInvitar() {
     >
       <View style={[estilos.codigo, { backgroundColor: c.superficie, borderColor: c.azul }]}>
         <T v="chico" color={c.textoSuave}>Código de invitación</T>
-        <T selectable style={{ fontFamily: FUENTE.titulo, fontSize: 30, letterSpacing: 2.4, color: c.titulo, marginTop: 4 }}>{e.codigo}</T>
+        <T selectable style={{ fontFamily: FUENTE.titulo, fontSize: 28, letterSpacing: 2.4, color: c.titulo, marginTop: 4 }}>{e.codigo}</T>
       </View>
     </Hoja>
   );

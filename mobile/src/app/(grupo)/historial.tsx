@@ -98,7 +98,7 @@ export default function Historial() {
 
       <Seccion>Medicación no administrada</Seccion>
       {!h.faltantes.length ? (
-        <View style={[estilos.sinFaltantes, { borderColor: c.borde }]}><T v="suave" style={{ fontSize: 14, textAlign: 'center' }}>No hubo faltantes en el período.</T></View>
+        <View style={[estilos.sinFaltantes, { borderColor: c.borde }]}><T v="suave" style={{ textAlign: 'center' }}>No hubo faltantes en el período.</T></View>
       ) : h.faltantes.map((f) => {
         const dm = diaMes(f.fecha);
         return (
