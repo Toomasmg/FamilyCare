@@ -1,7 +1,6 @@
 // Barra inferior del diseño: cuatro secciones y el botón «Agregar» en el centro, levantado sobre una
 // muesca. «Agregar» no es una pantalla: abre la hoja con lo que se puede cargar.
 
-import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,7 +21,7 @@ const SECCIONES: Record<string, [string, NombreIcono]> = {
 export const ALTO_BARRA = 68;
 
 export function BarraInferior({ state, navigateToTab }: Pick<BottomTabBarProps, 'state' | 'navigateToTab'>) {
-  const { c, oscuro } = useTema();
+  const { c } = useTema();
   const hojas = useHojas();
   const abajo = useSafeAreaInsets().bottom;
   const rutas = state.routes.filter((r) => SECCIONES[r.name]);
@@ -50,10 +49,10 @@ export function BarraInferior({ state, navigateToTab }: Pick<BottomTabBarProps, 
   };
   const nombres = rutas.map((r) => r.name);
   return (
-    <BlurView intensity={30} tint={oscuro ? 'dark' : 'light'} style={[estilos.barra, { paddingBottom: Math.max(abajo, 12) + 6, backgroundColor: c.superficie + (oscuro ? 'D9' : 'EB'), borderTopColor: c.borde }]}>
-      <Svg width={120} height={22} viewBox="0 0 120 22" style={estilos.muesca} pointerEvents="none">
-        <Path d="M0 21.5C20 21.5 24 .5 60 .5S100 21.5 120 21.5V22H0z" fill={c.superficie} />
-        <Path d="M0 21.5C20 21.5 24 .5 60 .5S100 21.5 120 21.5" stroke={c.borde} fill="none" />
+    <View style={[estilos.barra, { paddingBottom: Math.max(abajo, 12) + 6, backgroundColor: c.superficie, borderTopColor: c.borde }]}>
+      <Svg width={120} height={23} viewBox="0 0 120 23" style={estilos.muesca} pointerEvents="none">
+        <Path d="M0 22.5C20 22.5 24 .5 60 .5S100 22.5 120 22.5V23H0z" fill={c.superficie} />
+        <Path d="M0 22.5C20 22.5 24 .5 60 .5S100 22.5 120 22.5" stroke={c.borde} fill="none" />
       </Svg>
       {nombres.slice(0, 2).map(boton)}
       <Pressable accessibilityRole="button" accessibilityLabel="Agregar medicamento, visita, turno o aviso" onPress={() => hojas.abrir(<HojaAgregar />)} style={estilos.item}>
@@ -65,13 +64,13 @@ export function BarraInferior({ state, navigateToTab }: Pick<BottomTabBarProps, 
         <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[estilos.nombre, { color: c.textoSuave, fontFamily: FUENTE.textoMedio }]}>Agregar</Text>
       </Pressable>
       {nombres.slice(2).map(boton)}
-    </BlurView>
+    </View>
   );
 }
 
 const estilos = StyleSheet.create({
   barra: { flexDirection: 'row', alignItems: 'flex-start', paddingTop: 8, paddingHorizontal: 6, borderTopWidth: 1 },
-  muesca: { position: 'absolute', top: -22, left: '50%', marginLeft: -60 },
+  muesca: { position: 'absolute', top: -24, left: '50%', marginLeft: -60 },
   item: { flex: 1, alignItems: 'center', gap: 4, minHeight: 48 },
   marca: { position: 'absolute', top: -9, width: 28, height: 3, borderBottomLeftRadius: 3, borderBottomRightRadius: 3 },
   nombre: { fontSize: 11, letterSpacing: 0 },

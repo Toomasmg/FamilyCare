@@ -15,7 +15,8 @@ import { almacen } from './almacen';
 
 const ACTIVAS = Platform.OS !== 'web';
 const CATEGORIA_TOMA = 'toma';
-const CANAL = 'tomas';
+// Canal nuevo: Android no actualiza los ajustes de un canal ya creado en el teléfono.
+const CANAL = 'tomas-v2';
 
 let permiso: boolean | null = null;
 
@@ -36,7 +37,7 @@ export async function prepararNotificaciones() {
   if (Platform.OS === 'android') {
     // 6 = AndroidImportance.HIGH. El enum no se exporta en el índice del paquete: en ejecución vale undefined
     // y Android rechaza el canal (lo encontró la prueba en el emulador).
-    await Notifications.setNotificationChannelAsync(CANAL, { name: 'Medicación y turnos', importance: 6 as Notifications.NotificationChannelInput['importance'], vibrationPattern: [0, 300, 200, 300] })
+    await Notifications.setNotificationChannelAsync(CANAL, { name: 'Medicación y turnos', importance: 6 as Notifications.NotificationChannelInput['importance'], vibrationPattern: [0, 300, 200, 300], lockscreenVisibility: 1 as Notifications.NotificationChannelInput['lockscreenVisibility'], enableLights: true, showBadge: true })
       .catch(() => {});
   }
   await Notifications.setNotificationCategoryAsync(CATEGORIA_TOMA, [
