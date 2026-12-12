@@ -54,7 +54,7 @@ export function Cajon({ titulo, subtitulo, inicial, cuidado, preferencias, salir
             <T style={{ fontFamily: FUENTE.titulo, fontSize: 22, color: '#FFFFFF' }}>{inicial}</T>
           </LinearGradient>
           <View style={{ flex: 1, minWidth: 0 }}>
-            <T v="titulo" accessibilityRole="header" style={{ fontSize: 21, lineHeight: 25 }}>{titulo}</T>
+            <T v="titulo" accessibilityRole="header" style={{ fontSize: 20, lineHeight: 24 }}>{titulo}</T>
             <T v="suave" style={{ fontSize: 12, lineHeight: 16 }}>{subtitulo}</T>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Cerrar menú" onPress={cerrar} style={estilos.cerrar}>

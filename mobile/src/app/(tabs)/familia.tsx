@@ -38,7 +38,7 @@ export default function Familia() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 12 }}>
             <View style={estilos.inicialGrande}><T style={{ fontFamily: FUENTE.textoNegrita, fontSize: 22, color: '#FFFFFF' }}>{e.cuidador.charAt(0)}</T></View>
             <View style={{ flex: 1 }}>
-              <T style={{ fontFamily: FUENTE.titulo, fontSize: 24, lineHeight: 28, color: '#FFFFFF' }}>{e.cuidador}</T>
+              <T style={{ fontFamily: FUENTE.titulo, fontSize: 22, lineHeight: 26, color: '#FFFFFF' }}>{e.cuidador}</T>
               <T v="suave" color="#CFE0F0" style={{ marginTop: 2 }}>{semana}</T>
             </View>
           </View>

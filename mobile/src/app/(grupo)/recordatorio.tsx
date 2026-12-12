@@ -95,7 +95,7 @@ const estilos = StyleSheet.create({
   hora: { color: '#FFFFFF', textAlign: 'center', fontFamily: FUENTE.titulo, fontSize: 76, lineHeight: 84, marginBottom: 26 },
   tarjeta: { borderRadius: 26, padding: 16, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)' },
   app: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  titulo: { color: '#FFFFFF', fontFamily: FUENTE.titulo, fontSize: 26, lineHeight: 31, marginTop: 2 },
+  titulo: { color: '#FFFFFF', fontFamily: FUENTE.titulo, fontSize: 24, lineHeight: 29, marginTop: 2 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
   chip: { paddingHorizontal: 11, paddingVertical: 5, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.14)', overflow: 'hidden', fontSize: 13 },
   principal: { minHeight: 52, marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 15, backgroundColor: '#FFFFFF' },

@@ -51,7 +51,7 @@ export default function Ingreso() {
         </LinearGradient>
 
         <View style={[estilos.panel, { backgroundColor: c.fondo, paddingBottom: Math.max(abajo, 16) + 8 }]}>
-          <T v="titulo" accessibilityRole="header" style={{ fontSize: 27, lineHeight: 32, marginBottom: 4 }}>Le damos la bienvenida</T>
+          <T v="titulo" accessibilityRole="header" style={{ fontSize: 26, lineHeight: 31, marginBottom: 4 }}>Le damos la bienvenida</T>
           <Campo rotulo="Correo electrónico" icono="correo" valor={correo} onCambio={setCorreo} placeholder="nombre@correo.com"
             keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" error={errores.correo} mostrarError={intento} />
           <Campo rotulo="Contraseña" icono="candado" valor={clave} onCambio={setClave} placeholder="Su contraseña" clave

@@ -30,7 +30,7 @@ export default function Emergencia() {
       <Tarjeta style={estilos.fila}>
         <View style={{ flex: 1 }}>
           <T v="suave">{u.num2Nombre}</T>
-          <T style={{ fontFamily: FUENTE.titulo, fontSize: 26, color: c.titulo }}>{u.num2}</T>
+          <T style={{ fontFamily: FUENTE.titulo, fontSize: 24, color: c.titulo }}>{u.num2}</T>
         </View>
         <Boton texto="Llamar" icono="telefono" variante="contorno" alto={46} accessibilityLabel={'Llamar al ' + u.num2} onPress={() => llamar(u.num2, u.num2Nombre)} style={{ paddingHorizontal: 14 }} />
       </Tarjeta>

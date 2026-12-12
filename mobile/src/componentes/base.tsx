@@ -8,9 +8,9 @@ import { Icono, type NombreIcono } from './Icono';
 type Variante = 'titulo' | 'subtitulo' | 'seccion' | 'cuerpo' | 'fuerte' | 'suave' | 'chico' | 'rotulo';
 
 const VARIANTES: Record<Variante, TextStyle> = {
-  titulo: { fontFamily: FUENTE.titulo, fontSize: 23, lineHeight: 28, letterSpacing: -0.4 },
-  subtitulo: { fontFamily: FUENTE.titulo, fontSize: 19, lineHeight: 24 },
-  seccion: { fontFamily: FUENTE.titulo, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 },
+  titulo: { fontFamily: FUENTE.titulo, fontSize: 22, lineHeight: 27, letterSpacing: -0.4 },
+  subtitulo: { fontFamily: FUENTE.titulo, fontSize: 18, lineHeight: 23 },
+  seccion: { fontFamily: FUENTE.titulo, fontSize: 16, lineHeight: 21, letterSpacing: -0.3 },
   cuerpo: { fontFamily: FUENTE.textoMedio, fontSize: 15, lineHeight: 21 },
   fuerte: { fontFamily: FUENTE.textoNegrita, fontSize: 15, lineHeight: 21 },
   suave: { fontFamily: FUENTE.texto, fontSize: 13, lineHeight: 18 },
@@ -21,7 +21,9 @@ const VARIANTES: Record<Variante, TextStyle> = {
 export function T({ v = 'cuerpo', color, style, ...props }: TextProps & { v?: Variante; color?: string }) {
   const { c } = useTema();
   const porDefecto = v === 'suave' ? c.textoSuave : v === 'titulo' || v === 'subtitulo' || v === 'seccion' ? c.titulo : c.texto;
-  return <Text maxFontSizeMultiplier={1.6} {...props} style={[VARIANTES[v], { color: color ?? porDefecto }, style]} />;
+  // Los títulos crecen menos que el cuerpo con la fuente grande del sistema, para no perder la jerarquía.
+  const tope = v === 'titulo' || v === 'subtitulo' || v === 'seccion' ? 1.15 : 1.3;
+  return <Text maxFontSizeMultiplier={tope} {...props} style={[VARIANTES[v], { color: color ?? porDefecto }, style]} />;
 }
 
 type VarianteBoton = 'primario' | 'contorno' | 'texto' | 'peligro';
@@ -32,12 +34,14 @@ type BotonProps = Omit<PressableProps, 'style' | 'children'> & {
   icono?: NombreIcono;
   alto?: number;
   tamTexto?: number;
+  /** Texto en una sola línea (se achica un poco si no entra), para botones lado a lado. */
+  unaLinea?: boolean;
   /** Solo para botones sobre un fondo propio (el SOS): pisa el color del texto y del ícono. */
   colorTexto?: string;
   style?: StyleProp<ViewStyle>;
 };
 
-export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, colorTexto, style, ...props }: BotonProps) {
+export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, unaLinea, colorTexto, style, ...props }: BotonProps) {
   const { c } = useTema();
   const colores: Record<VarianteBoton, { fondo: string; texto: string; borde: string }> = {
     primario: { fondo: c.azul, texto: c.sobreAzul, borde: c.azul },
@@ -58,8 +62,8 @@ export function Boton({ texto, variante = 'primario', icono, alto, tamTexto, col
         style,
       ]}
     >
-      {icono ? <Icono nombre={icono} color={k.texto} tam={19} grosor={2.4} /> : null}
-      <Text maxFontSizeMultiplier={1.4} style={[estilos.botonTexto, { flexShrink: 1, textAlign: 'center' }, { color: k.texto, fontSize: tamTexto ?? (variante === 'texto' ? 15 : 16) }]}>{texto}</Text>
+      {icono ? <Icono nombre={icono} color={k.texto} tam={18} grosor={2.4} /> : null}
+      <Text maxFontSizeMultiplier={1.2} {...(unaLinea ? { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.8 } : {})} style={[estilos.botonTexto, { flexShrink: 1, textAlign: 'center' }, { color: k.texto, fontSize: tamTexto ?? (variante === 'texto' ? 15 : 15) }]}>{texto}</Text>
     </Pressable>
   );
 }

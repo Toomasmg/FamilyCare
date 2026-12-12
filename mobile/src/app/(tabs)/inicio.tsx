@@ -114,7 +114,7 @@ export default function Inicio() {
               {prox ? (
                 <View style={[estilos.horario, { backgroundColor: c.celeste }]}>
                   <T v="chico" color={c.textoSuave} style={{ fontSize: 11 }}>Horario</T>
-                  <T style={{ fontFamily: FUENTE.titulo, fontSize: 28, lineHeight: 32, color: c.titulo }}>{prox.med.hora}</T>
+                  <T style={{ fontFamily: FUENTE.titulo, fontSize: 26, lineHeight: 30, color: c.titulo }}>{prox.med.hora}</T>
                 </View>
               ) : null}
             </View>

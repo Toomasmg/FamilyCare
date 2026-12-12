@@ -30,7 +30,7 @@ export function PantallaCuenta({ titulo, detalle, pasos, onVolver, children }: P
             <Icono nombre="volver" color={SOBRE_HEROE.texto} grosor={2.4} />
             <T v="fuerte" color={SOBRE_HEROE.texto}>Volver</T>
           </Pressable>
-          <T v="titulo" accessibilityRole="header" color={SOBRE_HEROE.texto} style={{ fontSize: 28, lineHeight: 33, marginTop: 10 }}>{titulo}</T>
+          <T v="titulo" accessibilityRole="header" color={SOBRE_HEROE.texto} style={{ fontSize: 26, lineHeight: 31, marginTop: 10 }}>{titulo}</T>
           <T v="cuerpo" color={SOBRE_HEROE.suave} style={{ marginTop: 4 }}>{detalle}</T>
           {pasos ? (
             <View style={estilos.pasos}>

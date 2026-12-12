@@ -86,7 +86,7 @@ export function Hoja({ titulo, texto, children, principal, secundaria }: HojaPro
     <Vidrio intensidad={45} style={[estilos.hoja, { backgroundColor: c.fondo + 'F0', paddingBottom: Math.max(abajo, 12), borderColor: c.borde }]}>
       <View accessibilityViewIsModal style={{ flexShrink: 1 }}>
         <View style={[estilos.manija, { backgroundColor: c.plata }]} />
-        <T v="titulo" accessibilityRole="header" style={{ fontSize: 21, marginHorizontal: 22, marginTop: 8, marginBottom: 10 }}>{titulo}</T>
+        <T v="titulo" accessibilityRole="header" style={{ fontSize: 20, marginHorizontal: 22, marginTop: 8, marginBottom: 10 }}>{titulo}</T>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 22, gap: 9, paddingBottom: 6 }} keyboardShouldPersistTaps="handled" style={{ flexGrow: 0, flexShrink: 1 }}>
           {texto ? <T v="cuerpo" color={c.textoSuave} style={{ lineHeight: 22 }}>{texto}</T> : null}
           {children}

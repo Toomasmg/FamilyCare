@@ -61,7 +61,7 @@ export default function Agenda() {
                   <T v="chico" color={SOBRE_HEROE.insigniaTexto}>{cuantoFalta(hoy, destacado.fecha)}</T>
                 </View>
               </View>
-              <T style={{ fontFamily: FUENTE.titulo, fontSize: 21, lineHeight: 26, color: '#FFFFFF', marginTop: 10 }}>{destacado.titulo}</T>
+              <T style={{ fontFamily: FUENTE.titulo, fontSize: 20, lineHeight: 25, color: '#FFFFFF', marginTop: 10 }}>{destacado.titulo}</T>
               <T v="cuerpo" color="#CFE0F0" style={{ fontSize: 14, marginTop: 3 }}>{largo(destacado.fecha)}</T>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
                 <View style={estilos.dato}><Icono nombre="reloj" color="#FFFFFF" tam={16} grosor={2} /><T v="fuerte" color="#FFFFFF" style={{ fontSize: 14 }}>{partes[0]}</T></View>
@@ -87,7 +87,7 @@ export default function Agenda() {
                 {grupo ? <T v="rotulo" accessibilityRole="header" color={c.textoSuave} style={{ marginLeft: 58, marginBottom: 8, marginTop: 2 }}>{grupo}</T> : null}
                 <View style={{ flexDirection: 'row', gap: 10 }}>
                   <View style={{ width: 44, paddingTop: 10, alignItems: 'flex-end' }}>
-                    <T style={{ fontFamily: FUENTE.titulo, fontSize: 20, lineHeight: 22, color: c.titulo }}>{dia}</T>
+                    <T style={{ fontFamily: FUENTE.titulo, fontSize: 18, lineHeight: 22, color: c.titulo }}>{dia}</T>
                     <T v="chico" color={c.textoSuave}>{mes}</T>
                   </View>
                   <View style={{ width: 26, alignItems: 'center' }}>
@@ -102,7 +102,7 @@ export default function Agenda() {
                       </View>
                       <T v="fuerte" color={c.titulo} style={{ fontSize: 16, marginTop: 3 }}>{x.titulo}</T>
                       <T v="suave" style={{ marginTop: 2 }}>{x.detalle}</T>
-                      <T v="chico" color={c.azulTexto} style={{ textAlign: 'right', marginTop: 6 }}>Editar o eliminar ›</T>
+                      <T v="chico" color={c.textoSuave} style={{ textAlign: 'right', marginTop: 6 }}>Editar o eliminar ›</T>
                     </Tarjeta>
                   </Pressable>
                 </View>
@@ -120,8 +120,8 @@ export default function Agenda() {
         ) : null}
 
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          <Boton texto="Nuevo turno" icono="mas" variante="contorno" alto={48} style={{ flex: 1 }} onPress={() => hojas.abrir(<HojaEvento tipo="Turno" />)} />
-          <Boton texto="Nueva visita" icono="mas" variante="contorno" alto={48} style={{ flex: 1 }} onPress={() => hojas.abrir(<HojaEvento tipo="Visita" />)} />
+          <Boton texto="Nuevo turno" icono="mas" variante="contorno" alto={48} unaLinea tamTexto={14} style={{ flex: 1 }} onPress={() => hojas.abrir(<HojaEvento tipo="Turno" />)} />
+          <Boton texto="Nueva visita" icono="mas" variante="contorno" alto={48} unaLinea tamTexto={14} style={{ flex: 1 }} onPress={() => hojas.abrir(<HojaEvento tipo="Visita" />)} />
         </View>
       </ScrollView>
     </View>
