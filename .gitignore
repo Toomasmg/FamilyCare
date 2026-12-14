@@ -25,4 +25,5 @@ build/
 # Configuración local de herramientas
 .env
 .env.*
+!.env.example
 .claude/settings.local.json
