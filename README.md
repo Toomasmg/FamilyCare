@@ -4,7 +4,15 @@ Tablero para familias que cuidan a un adulto mayor a distancia: **medicación de
 
 Prototipo navegable del trabajo final de la Tecnicatura · *Diseño y Arquitectura de Software* (2026). Caso de uso: Marta, cuidada por su familia (Lucía, Tomy y Mateo).
 
-## Cómo abrirlo
+## App móvil
+
+La app para el teléfono (Expo / React Native) está en [`mobile/`](mobile/README.md): pantalla de carga, inicio de sesión, Inicio, Medicación, Agenda y Familia, con el diseño aprobado. El contrato con el servidor está en [`docs/api-mobile.md`](docs/api-mobile.md).
+
+```bash
+cd mobile && npm install && npx expo start
+```
+
+## Cómo abrirlo (prototipo web)
 
 No necesita instalar nada. Hacé **doble clic en [`prototipo/index.html`](prototipo/index.html)** y recorré las pantallas desde el menú de arriba.
 
@@ -40,7 +48,9 @@ Guardia-Arq/
 │   ├── css/styles.css         Colores (salen del logo), tipografía, grilla de 12 columnas y componentes
 │   ├── img/                   Símbolo del logo y favicon
 │   └── js/app.js              Datos de Marta, estados de las tomas, avisos y demo
+├── mobile/                    App móvil en Expo (ver mobile/README.md)
 └── docs/
+    ├── api-mobile.md          Contrato entre la app móvil y el servidor
     ├── sistema_visual.md      Concepto, logo, colores, tipografía, grilla e íconos (con su porqué)
     ├── decisiones-de-diseno.md  Decisiones de UX/UI del prototipo y su justificación
     ├── arquitectura.md        Capas MVC y patrones (Repository, State, Observer, Command)
@@ -68,4 +78,5 @@ Ver [`docs/sistema_visual.md`](docs/sistema_visual.md) y [`docs/decisiones-de-di
 - [x] Completar las secciones de Mateo en `docs/entrega/documentacion.html` y volver a exportar el PDF.
 - [x] Actualizar las capturas de `docs/entrega/img/` (cambiaron el logo, los colores, la tipografía y las fechas).
 - [x] Pasar la paleta azul del logo a la sección de colores de `docs/entrega/documentacion.html`.
-- [ ] "Anotar visita" y "Agendar turno" todavía son simulados.
+- [ ] "Anotar visita" y "Agendar turno" todavía son simulados en el prototipo web (en la app móvil ya funcionan).
+- [ ] App móvil: pantallas fuera del núcleo y conexión con el servidor en AWS.
