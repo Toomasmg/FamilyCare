@@ -4,7 +4,33 @@ Aplicación móvil para familias que cuidan a un adulto mayor a distancia. Junta
 
 Trabajo final de la Tecnicatura Superior en Desarrollo de Software (IES 9-023, 2026). Caso de uso: Marta (82 años), cuidada por su hija Lucía, con Tomás Muñoz y Mateo Gomez como familiares a distancia.
 
-![Inicio](docs/screenshots/inicio.png) ![Medicación](docs/screenshots/medicacion.png) ![Agenda](docs/screenshots/agenda.png) ![Familia](docs/screenshots/familia.png)
+## Pantallas principales
+
+Capturas tomadas en un celular Android con datos de ejemplo de Marta.
+
+### Inicio · dashboard del día
+
+<p align="center"><img src="docs/screenshots/inicio.png" width="280" alt="Pantalla Inicio de Familycare"></p>
+
+Muestra el avance del día (0 de 4 tomas), la toma atrasada con su botón **Marcar como administrado** y el tiempo de demora. Si la familia ya fue avisada, aparece la hora del aviso. Debajo están los medicamentos por terminarse y la barra para cambiar de sección.
+
+### Medicación · tomas de la semana
+
+<p align="center"><img src="docs/screenshots/medicacion.png" width="280" alt="Pantalla Medicación de Familycare"></p>
+
+Calendario semanal con las tomas administradas de cada día y el día seleccionado. Cada toma muestra horario, dosis, indicación (por ejemplo, «En ayunas») y su estado (**Atrasado**, **Pendiente** o **Administrado**), con el botón para marcarla.
+
+### Agenda · turnos y visitas
+
+<p align="center"><img src="docs/screenshots/agenda.png" width="280" alt="Pantalla Agenda de Familycare"></p>
+
+Destaca el próximo turno con fecha, hora e indicación, y lista los anteriores con su opción de editar o eliminar. Los filtros **Todo**, **Turnos** y **Visitas** separan la lista por tipo.
+
+### Familia · a cargo y avisos
+
+<p align="center"><img src="docs/screenshots/familia.png" width="280" alt="Pantalla Familia de Familycare"></p>
+
+Indica quién está a cargo del cuidado, con los botones **Llamar** y **Mensaje**. Debajo están los avisos prioritarios que ve todo el grupo y la lista de integrantes.
 
 ## Stack
 
