@@ -1,26 +1,67 @@
-# Familycare
+<p align="center">
+  <img src="mobile/assets/simbolo.png" width="110" alt="Logo de Familycare">
+</p>
 
-Aplicación móvil para familias que cuidan a un adulto mayor a distancia. Junta en un solo lugar la **medicación del día, los turnos médicos y quién está a cargo** de la persona cuidada, para que todos vean lo mismo.
+<h1 align="center">Familycare</h1>
 
-## El problema
+<h3 align="center">La medicación, los turnos y quién está a cargo de una persona mayor, en un solo lugar para toda la familia.</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Expo-SDK%2058-20364E?style=for-the-badge&labelColor=0d1117&logo=expo&logoColor=white" alt="Expo SDK 58">
+  <img src="https://img.shields.io/badge/React%20Native-0.88-2F5F8F?style=for-the-badge&labelColor=0d1117&logo=react&logoColor=white" alt="React Native 0.88">
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&labelColor=0d1117&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Android-app-3DDC84?style=for-the-badge&labelColor=0d1117&logo=android&logoColor=white" alt="Android">
+</p>
+
+<p align="center">
+  <a href="#en-30-segundos">⚡ En 30 segundos</a> ·
+  <a href="#el-problema">🩺 El problema</a> ·
+  <a href="#funciones">✨ Funciones</a> ·
+  <a href="#pantallas">📱 Pantallas</a> ·
+  <a href="#instalacion">🛠️ Instalación</a> ·
+  <a href="#equipo">👥 Equipo</a>
+</p>
+
+---
+
+<a id="en-30-segundos"></a>
+
+## ⚡ En 30 segundos
+
+1. **Entrá con tu cuenta** o creá una y el grupo familiar de la persona cuidada.
+2. **En Inicio** ves el avance del día y cuál es la próxima toma. La marcás como administrada con un toque.
+3. **Si una toma se atrasa**, la familia recibe un aviso. En **Familia** ves quién está a cargo esa semana y podés llamar o escribir desde ahí.
+
+> Caso de uso: Marta (82 años), cuidada por su hija Lucía, con familiares a distancia.
+
+<a id="el-problema"></a>
+
+## 🩺 El problema
 
 Cuidar a un familiar mayor a distancia obliga a coordinar medicación, turnos médicos y visitas entre varias personas. Hoy eso se hace con mensajes sueltos: se pierden avisos, nadie sabe si una toma ya se dio y no está claro quién está a cargo en cada semana.
 
-## Qué hace la aplicación
+**Familycare junta todo en una sola app**, para que todos vean lo mismo y nadie tenga que preguntar.
 
-- Muestra la medicación del día, con el estado de cada toma y el botón para marcarla. Si una toma se atrasa, avisa a la familia.
-- Lleva la agenda de turnos médicos y visitas.
-- Indica quién está a cargo del cuidado y permite llamar o escribir desde la misma pantalla.
-- Guarda la ficha médica, los números de emergencia y un resumen para llevar al médico.
-- Funciona en modo claro y oscuro, y respeta el tamaño de letra del teléfono.
+<a id="funciones"></a>
 
-Caso de uso: Marta (82 años), cuidada por su hija Lucía, con familiares a distancia.
+## ✨ Funciones
 
-Desarrollada por Tomás Muñoz y Mateo Gomez.
+| Función | Dónde está | Qué resuelve |
+|---|---|---|
+| **Medicación del día** | Inicio y Medicación | Saber qué se dio, qué falta y qué se atrasó |
+| **Recordatorios y avisos** | Notificaciones del teléfono | Aviso a la hora de cada toma, a los 30 minutos si no se marcó y la noche anterior a cada turno |
+| **Agenda de turnos y visitas** | Agenda | Próximo turno y turnos anteriores, con edición |
+| **Quién está a cargo** | Familia | Saber quién cuida esta semana, y llamar o escribir desde la misma pantalla |
+| **Ficha médica y emergencia** | Ficha y Emergencia | Datos médicos, alergias y los números de emergencia a mano |
+| **Resumen para el médico** | Resumen | Copiar o enviar un resumen con medicación y cumplimiento |
+| **Signos vitales e historial** | Signos e Historial | Registrar signos vitales y ver el mes de tomas |
+| **Modo claro y oscuro** | Menú | Sigue la preferencia del teléfono y respeta el tamaño de letra del sistema |
 
-## Pantallas principales
+<a id="pantallas"></a>
 
-Capturas tomadas en un celular Android con datos de ejemplo de Marta.
+## 📱 Pantallas
+
+Capturas tomadas en un celular Android, con datos de ejemplo de Marta.
 
 ### Inicio · dashboard del día
 
@@ -46,43 +87,42 @@ Destaca el próximo turno con fecha, hora e indicación, y lista los anteriores 
 
 Indica quién está a cargo del cuidado, con los botones **Llamar** y **Mensaje**. Debajo están los avisos prioritarios que ve todo el grupo y la lista de integrantes.
 
-## Stack
+---
 
-- **App:** Expo SDK 58 con React Native 0.88 y Expo Router (TypeScript).
-- **Diseño:** tipografías Bricolage Grotesque y Figtree; modo claro y oscuro.
-- **Notificaciones:** `expo-notifications` (recordatorios locales de cada toma).
-- **Servidor:** no está en este repo. Se conecta por la URL definida en `EXPO_PUBLIC_API_URL` (ver [`docs/api-mobile.md`](docs/api-mobile.md)).
+## 🧱 Stack
 
-## Requisitos
+| Capa | Tecnología |
+|---|---|
+| App | Expo SDK 58, React Native 0.88, Expo Router y TypeScript |
+| Diseño | Tipografías Bricolage Grotesque y Figtree; modo claro y oscuro |
+| Notificaciones | `expo-notifications`, recordatorios locales de cada toma |
+| Servidor | No está en este repo. Se conecta con `EXPO_PUBLIC_API_URL` ([contrato](docs/api-mobile.md)) |
 
-- Windows 10 u 11, macOS o Linux.
-- [Node.js](https://nodejs.org/) 20 o superior (probado con Node 24).
-- Git.
-- Para compilar en Android: JDK 17 y Android Studio con el SDK de Android.
-- Un celular Android con **depuración inalámbrica** activada, o un emulador.
+<details>
+<summary><b>🛠️ Instalación y ejecución en Windows</b></summary>
 
-## Instalación en Windows, paso a paso
+<a id="instalacion"></a>
 
-1. **Instalar Node.js.** Descargá la versión LTS desde nodejs.org y terminá el instalador con las opciones por defecto.
-2. **Clonar el repositorio.** Abrí PowerShell y ejecutá:
+**Requisitos:** Node.js 20 o superior (probado con Node 24), Git. Para compilar en Android: JDK 17 y Android Studio con el SDK. Un celular Android con depuración inalámbrica, o un emulador.
+
+1. **Instalar Node.js.** Descargá la versión LTS desde [nodejs.org](https://nodejs.org/) y dejá las opciones por defecto.
+2. **Clonar el repositorio** desde PowerShell:
    ```powershell
    git clone https://github.com/Toomasmg/FamilyCare.git
    cd FamilyCare\mobile
    ```
-3. **Instalar las dependencias.**
+3. **Instalar las dependencias:**
    ```powershell
    npm install
    ```
-4. **Verificar que todo funcione.**
+4. **Verificar que todo funcione:**
    ```powershell
    npm run typecheck
    npm test
    ```
 5. **Crear el archivo de entorno (opcional).** Copiá `.env.example` como `.env`. Si no definís la URL del servidor, la app guarda todo en el teléfono.
 
-## Cómo correrla
-
-Desde la carpeta `mobile/`:
+**Cómo correrla** (desde `mobile/`):
 
 | Qué querés | Comando |
 |---|---|
@@ -92,11 +132,14 @@ Desde la carpeta `mobile/`:
 
 Las notificaciones y otros módulos nativos **no funcionan en Expo Go**: para probarlas hace falta un build de desarrollo (`npx expo run:android`). En la versión web no hay notificaciones locales.
 
-Para pasar la app a un teléfono sin cable, activá la depuración inalámbrica en el celular y conectala con `adb pair` y `adb connect`.
+Para pasar la app a un teléfono sin cable, activá la depuración inalámbrica y conectala con `adb pair` y `adb connect`.
 
-## Variables de entorno
+</details>
 
-Se definen en `mobile/.env` (nunca se suben al repositorio). Están documentadas en `mobile/.env.example`.
+<details>
+<summary><b>⚙️ Variables de entorno</b></summary>
+
+Se definen en `mobile/.env`, que nunca se sube al repositorio. Están documentadas en `mobile/.env.example`.
 
 | Variable | Para qué sirve |
 |---|---|
@@ -104,7 +147,10 @@ Se definen en `mobile/.env` (nunca se suben al repositorio). Están documentadas
 
 No hay claves ni contraseñas en el código.
 
-## Estructura
+</details>
+
+<details>
+<summary><b>🗂️ Estructura del proyecto</b></summary>
 
 ```
 FamilyCare/
@@ -121,19 +167,24 @@ FamilyCare/
 │   ├── arquitectura.md        Capas y patrones de diseño
 │   ├── decisiones-de-diseno.md
 │   ├── sistema_visual.md      Logo, colores, tipografía, grilla e íconos
-│   ├── guion-defensa.md
 │   ├── screenshots/           Capturas de la app
 │   └── entrega/               Documentación del proyecto
 └── README.md
 ```
 
-Para el detalle de la app, ver [`mobile/README.md`](mobile/README.md).
+El detalle de la app está en [`mobile/README.md`](mobile/README.md).
 
-## Prototipo web
+</details>
+
+<details>
+<summary><b>🌐 Prototipo web</b></summary>
 
 En `prototipo/` está el diseño navegable original. Se abre con doble clic en `prototipo/index.html` en Chrome o Edge. No necesita instalar nada.
 
-## Cómo contribuir
+</details>
+
+<details>
+<summary><b>🤝 Cómo contribuir</b></summary>
 
 1. Creá una rama desde la base del trabajo, con un nombre que diga qué hace: `feature/nombre-corto` o `fix/nombre-corto`.
 2. Antes de subir los cambios, corré en `mobile/`:
@@ -141,14 +192,21 @@ En `prototipo/` está el diseño navegable original. Se abre con doble clic en `
    npm run typecheck
    npm test
    ```
-3. Escribí mensajes de commit en infinitivo o en pasado y que expliquen el porqué del cambio.
+3. Escribí mensajes de commit que expliquen el porqué del cambio.
 4. Abrí un pull request con una descripción corta: qué cambia, cómo se prueba y capturas si hay cambios visuales.
 
-Antes de tocar una pantalla, leé las decisiones de diseño en `docs/decisiones-de-diseno.md`: los colores significan estado, el texto es en trato de usted y ningún estado depende solo del color.
+Antes de tocar una pantalla, leé [`docs/decisiones-de-diseno.md`](docs/decisiones-de-diseno.md): los colores significan estado, el texto va en trato de usted y ningún estado depende solo del color.
 
-## Equipo
+</details>
 
-- Tomás Muñoz
-- Mateo Gomez
+<a id="equipo"></a>
+
+## 👥 Equipo
+
+Desarrollada por **Tomás Muñoz** y **Mateo Gomez**.
 
 Reparto de tareas en [`docs/LEEME_Mateo.md`](docs/LEEME_Mateo.md).
+
+---
+
+<p align="center"><sub>Familycare · cuidado y bienestar para la familia</sub></p>
