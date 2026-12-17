@@ -2,7 +2,21 @@
 
 Aplicación móvil para familias que cuidan a un adulto mayor a distancia. Junta en un solo lugar la **medicación del día, los turnos médicos y quién está a cargo** de la persona cuidada, para que todos vean lo mismo.
 
-Trabajo final de la Tecnicatura Superior en Desarrollo de Software (IES 9-023, 2026). Caso de uso: Marta (82 años), cuidada por su hija Lucía, con Tomás Muñoz y Mateo Gomez como familiares a distancia.
+## El problema
+
+Cuidar a un familiar mayor a distancia obliga a coordinar medicación, turnos médicos y visitas entre varias personas. Hoy eso se hace con mensajes sueltos: se pierden avisos, nadie sabe si una toma ya se dio y no está claro quién está a cargo en cada semana.
+
+## Qué hace la aplicación
+
+- Muestra la medicación del día, con el estado de cada toma y el botón para marcarla. Si una toma se atrasa, avisa a la familia.
+- Lleva la agenda de turnos médicos y visitas.
+- Indica quién está a cargo del cuidado y permite llamar o escribir desde la misma pantalla.
+- Guarda la ficha médica, los números de emergencia y un resumen para llevar al médico.
+- Funciona en modo claro y oscuro, y respeta el tamaño de letra del teléfono.
+
+Caso de uso: Marta (82 años), cuidada por su hija Lucía, con familiares a distancia.
+
+Desarrollada por Tomás Muñoz y Mateo Gomez.
 
 ## Pantallas principales
 
@@ -109,7 +123,7 @@ FamilyCare/
 │   ├── sistema_visual.md      Logo, colores, tipografía, grilla e íconos
 │   ├── guion-defensa.md
 │   ├── screenshots/           Capturas de la app
-│   └── entrega/               Documentación del trabajo final
+│   └── entrega/               Documentación del proyecto
 └── README.md
 ```
 
