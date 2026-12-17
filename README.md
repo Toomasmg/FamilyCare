@@ -1,10 +1,7 @@
 <p align="right"><b>🇪🇸 Español</b> · <a href="README.en.md">🇬🇧 English</a></p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-oscuro.svg">
-    <img src="docs/assets/logo-claro.svg" width="150" alt="Logo animado de Familycare">
-  </picture>
+  <img src="docs/assets/logo-animado.png" width="170" alt="Logo animado de Familycare">
 </p>
 
 <h1 align="center">Familycare</h1>
